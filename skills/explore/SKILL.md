@@ -1,9 +1,9 @@
 ---
 name: explore
-description: Use when you need read-only answers about the workspace knowledge graph without running anything — the AC→study gating matrix and unlinked-AC gaps, which studies cite a source, which findings measure an observable, a study's prerequisite DAG, the ranked "decisions needed" list for an investigation, or a quick workspace/server/git status check.
+description: Use when you need read-only answers about the workspace knowledge graph without running anything — the engine's closure/crank readout (the 5 closure states + the ranked frontier of what needs a decision next), the AC→study gating matrix and unlinked-AC gaps, which studies cite a source, which findings measure an observable, a study's prerequisite DAG, the ranked "decisions needed" list for an investigation, or a quick workspace/server/git status check.
 user-invocable: true
 allowed-tools: Bash(*) Read
-argument-hint: status | decisions <inv> | ac-gaps <inv> | source <bib_key> | finding-by-observable <token> | dag <inv> | observable <token> | composite <id>
+argument-hint: status | closure <inv> | decisions <inv> | ac-gaps <inv> | source <key> | finding-by-observable | dag <inv> | observable <tok> | composite <id>
 ---
 
 # /explore
@@ -16,23 +16,35 @@ observables ↔ sources ↔ findings ↔ acceptance ↔ study-DAG). It NEVER wri
 YAML and adds NO AI judgment: it surfaces the deterministic index the
 dashboard computes server-side so you don't have to grep.
 
-**Lead with `decisions <inv>`.** When you arrive at an investigation, the first
-question is "what needs my decision?" — so run the **decisions-needed scan**
-first. It aggregates the divergences/gaps the linkage index already computes into
-one ranked list (it makes no new judgment — it gathers + ranks existing signals).
-The other subcommands answer the follow-up "where does this link?" questions.
+**Lead with `closure <inv>`.** When you arrive at an investigation, the first
+question is "what kind of done is this, and what needs a decision next?" — so run
+the **closure/crank readout** first. It is the engine's primary state projection:
+the five explicit closure states (which *kind* of done the investigation is) plus
+the deterministic ranked frontier (`{priority, op, kind, target}`) and the single
+`next` action. It makes no new judgment — it is a pure projection the engine
+computes. Then `decisions <inv>` aggregates the divergences/gaps the linkage index
+already computes into one ranked list, and the remaining subcommands answer the
+follow-up "where does this link?" questions.
 
-Every subcommand calls the dashboard: `GET /api/linkage-index` (the linkage +
+`closure` reads the engine directly (an engine CLI call); `decisions` and the rest
+hit the dashboard's linkage index. Both are deterministic and AI-free — `explore`
+only *surfaces* the frontier; closing an item is `/harden`'s job, never this skill's.
+
+Most subcommands call the dashboard: `GET /api/linkage-index` (the linkage +
 navigate queries, param-dispatched) or `GET /api/needs-attention` (the
 decisions-needed scan) — the same deterministic derive the old in-process
 helpers computed, now TTL-cached server-side. This requires the dashboard
-server to be running (see preamble below).
+server to be running (see preamble below). The exceptions are `status` (degrades
+gracefully with no server) and `closure`, which calls the **engine CLI**
+(`python -m discovery_engine.discover … crank`) instead of the dashboard, so it
+needs `discovery_engine` importable in the workspace venv rather than a live server.
 
 ## Subcommands
 
 | Form | What it does |
 |---|---|
 | `/explore status` | Quick "is this a pbg workspace?" status check — workspace detection, server liveness, study count, git state. |
+| `/explore closure <inv>` | Closure/crank readout — the 5 closure states + the ranked frontier + the single next action. Engine CLI: `discover … crank <inv>`. |
 | `/explore decisions <inv>` | Ranked decisions-needed scan. `GET /api/needs-attention?investigation=<inv>`. |
 | `/explore ac-gaps <inv>` | AC→study gating matrix + unlinked-AC gaps. `GET /api/linkage-index?investigation=<inv>` → `ac_matrix`. |
 | `/explore source <bib_key>` | Studies that cite a bibliography key. `GET /api/linkage-index?source=<bib_key>` → `studies`. |
@@ -207,9 +219,81 @@ stale .pbg/server/server-info in cwd: yes (pid=60307 not running — safe to del
 
 ---
 
+## closure
+
+**Lead with this.** Print the engine's **closure/crank readout** — its primary
+state projection for an investigation. Unlike the other subcommands (which hit the
+dashboard's linkage index), this calls the engine CLI directly and prints what it
+emits. Read-only: it surfaces the frontier; it never runs an op (that is `/harden`).
+
+```bash
+INV="${1:?Usage: /explore closure <inv>}"
+python -m discovery_engine.discover --workspace "$DIR" crank "$INV"
+```
+
+(`$DIR` is the workspace root from the preamble. No dashboard server is needed, but
+`discovery_engine` must be importable in the workspace venv — if `python -m
+discovery_engine.discover --help` fails, the install is stale; see
+[`docs/conventions/discovery-crank.md`](../../docs/conventions/discovery-crank.md)'s
+precondition check. This is the same crank [`/harden`](../harden/SKILL.md) drives off.)
+
+The readout has three parts:
+
+**1. The five closure states** (`states:` line, each `✓`/`✗`). The single
+`closure: CLOSED/OPEN` boolean collapses "is it settled?"; these five say *which kind
+of done* it is (`discovery_engine/projection/closure_states.py`):
+
+| state | ✓ means |
+|---|---|
+| `workflow complete` | no open operational items — criteria met, gaps filled |
+| `evidence sufficient` | no claim rests on provisional-only evidence |
+| `model adequate` | no claim fails its model-adequacy gate (a declared `requires` mechanism is established) |
+| `scientifically resolved` | no open challenge, no inadequate claim, no provisional-only claim |
+| `discovery active` | a discovery is in progress (a pending finding candidate) |
+
+> The crank's `states:` line is the closure-derived view: `workflow complete` and
+> `scientifically resolved` are exact, while the evidence-dependent axes
+> (`evidence sufficient` / `model adequate` / `discovery active`) are refined from the
+> evidence state in the persisted `cycle_state` (`closure_states_from_cycle`).
+
+**2. The `next` action** — the single highest-value item `[op] kind on target — rationale`.
+
+**3. The ranked `top frontier`** — up to 8 items, each `priority [op] kind target`.
+The `op` names what *kind* of work the item needs; read-only, you only interpret it
+(point the user at `/harden` to actually close it):
+
+| `op` | what the item needs |
+|---|---|
+| `branch` | a new study (unaddressed acceptance criterion) or prose for a bare narrative gap |
+| `test` | run / evaluate an open question or a run-ready gate |
+| `synthesize` | adjudicate an open challenge into a finding |
+| `reconcile` | reconcile a divergence across studies |
+| `revise_model` | a proposed revision / model disagreement / anomaly on a model version |
+| `steer` | an open decision — an expert hand-back, not engine-actionable work |
+
+A whole frontier of one `op` suggests a systematic cause (e.g. every item `steer`
+→ the investigation is waiting on expert input, not on more runs). The full crank
+contract, verbs, and convergence rule live in
+[`docs/conventions/discovery-crank.md`](../../docs/conventions/discovery-crank.md).
+
+Example output:
+
+```text
+closure: OPEN  (unaddressed criteria 3, open gaps 0, open challenges 0, frontier 73)
+states: ✗ workflow complete · ✓ evidence sufficient · ✓ model adequate · ✓ scientifically resolved · ✗ discovery active
+next: [branch] unaddressed_criterion on mw-s1-wall-rupture-deformability-tradeoff  — acceptance criterion '…' not met (behavior: PENDING, verdict: unassessed)
+suggested studies: 9 (0 ready, 9 awaiting expert input) — run `discover suggest`
+top frontier:
+   90  [    branch] unaddressed_criterion  mw-s1-wall-rupture-deformability-tradeoff
+   90  [    branch] unaddressed_criterion  mw-s3-emergent-capability-vs-additive-benefit
+   60  [     steer] open_decision          Which initial ecology is the primary scenario for S2 …
+   58  [revise_model] revision_proposed      rp:s3-protrusions-to-enclosure:…
+   50  [ reconcile] divergence             claim:study-bidirectional-syntrophy
+```
+
 ## decisions
 
-**Lead with this.** Print the ranked **decisions-needed scan** for an
+Print the ranked **decisions-needed scan** for an
 investigation: every divergence/gap SP1–SP4 computed, gathered + ranked by
 severity (high → medium → low). One line per item:
 `kind · study/ref · action_hint`. Pure deterministic aggregation, AI-free, no
@@ -354,6 +438,7 @@ print("used by studies:", ", ".join(d["used_by_studies"]) or "(none)")
 
 ```text
 /explore status
+/explore closure chromosome-cycle-calibration
 /explore decisions chromosome-cycle-calibration
 /explore ac-gaps chromosome-cycle-calibration
 /explore source agmon-2022
@@ -365,12 +450,14 @@ print("used by studies:", ", ".join(d["used_by_studies"]) or "(none)")
 
 ## Notes
 
-- **Pure query, AI-free.** Every subcommand hits `/api/linkage-index` or
-  `/api/needs-attention` and prints the deterministic result. No model
-  judgment, no writes — the index is ephemeral and never persisted into YAML.
-- **Requires the dashboard server** — except `status`, which is designed to
-  work even when the server (or the workspace itself) is missing, since its
-  job is to diagnose exactly that. Every other subcommand has no in-process
-  fallback — if `.pbg/server/server-info` is missing, run `/workbench
-  start` first.
+- **Pure query, AI-free.** Every subcommand prints a deterministic result — the
+  linkage-index ones hit `/api/linkage-index` or `/api/needs-attention`; `closure`
+  calls the engine crank. No model judgment, no writes. `explore` only *surfaces*
+  the frontier/graph; closing a frontier item is `/harden`'s job, never this skill's.
+- **Requires the dashboard server** for the linkage-index subcommands — if
+  `.pbg/server/server-info` is missing, run `/workbench start` first. Two
+  exceptions: `status`, which degrades gracefully when the server (or the workspace)
+  is missing, and `closure`, which needs no server but requires `discovery_engine`
+  importable in the workspace venv (a stale install fails the crank — see
+  `docs/conventions/discovery-crank.md`).
 - Run from the workspace root (the preamble walks up to find it).

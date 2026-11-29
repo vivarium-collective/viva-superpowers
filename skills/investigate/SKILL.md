@@ -99,14 +99,16 @@ An Investigation slug is also a **git branch name** and a **worktree directory n
 
 ## Write strategy
 
-The vivarium-workbench exposes POST `/api/investigation-create` for the initial scaffold (it emits a v2-shape `investigation.yaml` with the narrative spine commented in as TODO placeholders — executive, scientific_argument, biological_story, at_a_glance, glossary, guidelines). Update subcommands write YAML directly to disk using an atomic tmp-file + rename pattern, because the dashboard doesn't yet expose mutation endpoints for the narrative-spine fields. Read paths use GET `/api/investigation-summaries` and GET `/api/investigation/<name>`.
+The vivarium-workbench exposes POST `/api/investigation-create` for the initial scaffold (it emits a v2-shape `investigation.yaml` with the narrative spine commented in as TODO placeholders — executive, scientific_argument, background, at_a_glance, glossary, guidelines). Update subcommands write YAML directly to disk using an atomic tmp-file + rename pattern, because the dashboard doesn't yet expose mutation endpoints for the narrative-spine fields. Read paths use GET `/api/investigation-summaries` and GET `/api/investigation/<name>`.
 
 ## Rigor (investigation level)
 
 An investigation should defend its claims against a skeptical reader; the
 dashboard computes an **evidence & rigor scorecard** and the report surfaces it.
-At the investigation level, declare `competing_frameworks: [{name, relation}]`
-(compare your interpretive lens to alternatives) and include at least one member
+Under the `scientific_argument` block, declare `competing_frameworks: [{name,
+relation}]` (compare your interpretive lens to alternatives — the engine reads
+`scientific_argument.competing_frameworks` first, legacy top-level
+`competing_frameworks` only as a fallback) and include at least one member
 study with `kind: adversarial` (a system that should NOT qualify — the metric
 passes by rejecting it), so **adversarial coverage**, **falsification exposure**,
 and **comparative framing** all read `ok`. Drive each member study toward 8/8 per
@@ -244,7 +246,11 @@ status: planning
 #   evidence_against: []
 #   key_figures: []
 #   caveats: []
-# biological_story: |
+#   competing_frameworks: []   # [{name, relation}] — compared interpretive lenses
+#                              #   (nested here; legacy top-level form still read as a fallback)
+#   claims: []                 # [{id, statement, cites}] — the consolidated claim ledger
+#                              #   (replaces the legacy top-level `key_claims`)
+# background: |            # (legacy alias: biological_story)
 #   (multi-paragraph plain-English mechanism narrative)
 # at_a_glance:         # one-line role per member study
 #   - {study: <slug>, role: ""}
@@ -436,7 +442,7 @@ Reconcile an investigation after a **structural edit** — studies removed, adde
    - `member_missing_on_disk` — a declared member whose study was removed;
    - `orphan_on_disk` — a study on disk not listed as a member;
    - `structured_ref_to_removed` — a removed study still named in `members`/`studies`, `at_a_glance`, `acceptance_criteria`, or a surviving study's `pipeline_gate.prerequisites`;
-   - `prose_ref_to_removed` — a removed study named in free-text narrative (`executive.verdict`/`what_is_this`, `scientific_argument.evidence_for`/`evidence_against`/`key_figures`, `biological_story`).
+   - `prose_ref_to_removed` — a removed study named in free-text narrative (`executive.verdict`/`what_is_this`, `scientific_argument.evidence_for`/`evidence_against`/`key_figures`, `background`).
    `--json` emits the report for tooling. Membership is resolved across both `members:` and `studies:`, so it works on pre- and post-canonicalization investigations.
 
 2. **Apply the mechanical drops (`--apply`):** the same command with `--apply` drops every `structured_ref_to_removed` and prunes dangling prerequisites in surviving studies, via a comment-preserving round-trip. It is idempotent and **never edits prose**.
@@ -444,7 +450,7 @@ Reconcile an investigation after a **structural edit** — studies removed, adde
 3. **Rewrite the prose (the agent's job):** for each `prose_ref_to_removed`, and for the newly-added members, author the narrative so it reflects the current study set:
    - rewrite `scientific_argument.evidence_for` (and `evidence_against` / `key_figures`) to cite the surviving plus newly-added studies, dropping the removed ones;
    - refresh `executive.verdict` / `verdict_status` to match the current member set and findings;
-   - reconcile mentions of removed studies in `biological_story`;
+   - reconcile mentions of removed studies in `background`;
    - add an `at_a_glance` role line for each added study;
    - when two studies were merged into one, record `reconciled_from: [<a>, <b>]` on the survivor so the lineage stays visible.
    Write prose in normal sentence case; use the atomic comment-preserving YAML-write helper.
@@ -868,12 +874,13 @@ def atomic_write_yaml(path: str, data: dict) -> None:
 ## Required investigation narrative (lint-gated)
 
 Every investigation report must carry three AUTHORED narrative sections —
-`executive`, `scientific_argument`, and `biological_story`. The linter
+`executive`, `scientific_argument`, and `background` (legacy alias:
+`biological_story`, still accepted during the deprecation window). The linter
 (`investigation_narrative_spine_required`) warns for each missing one. A
 genuinely slim investigation may opt out per-section:
 
 ```yaml
-narrative_spine_skip: [scientific_argument, biological_story]
+narrative_spine_skip: [scientific_argument, background]
 narrative_spine_skip_reason: "single-study screen; full narrative not warranted"
 ```
 
