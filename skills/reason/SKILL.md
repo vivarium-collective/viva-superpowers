@@ -67,21 +67,30 @@ context, value, provenance, gate }`. **Output** — one `GenerationResult`:
   "confidence": <0..1 or null> }
 ```
 
+The `GenerationResult` fields are `{ request_id, artifact, filler, rationale,
+confidence }`; the apply step sets the authoritative `status` and `applied_to`.
+
 A deterministic baseline filler exists (`viva_superpowers.filler` / the `viva-fill`
 console script) for the factual core of `interpret_finding`; this skill is the
 **judgment** layer — fill the kinds that need reasoning and enrich the templated
 ones. The engine applies the artifact through the canonical write op for the kind,
 so the artifact fields must match what that op expects:
 
-| kind | artifact | apply op (engine) | notes |
-|---|---|---|---|
-| `interpret_finding` | `{study, finding, statement?, explanation?, status?}` | writes the finding's prose slots | The numbers are already in `evidence.observed`. Write the **interpretation only** — what the measured value *means*. Seed from `viva_superpowers.filler.fill(request)` and enrich its `explanation`. |
-| `resolve_decision` | `{rationale}` (+ optional `choice`) | `record_resolution` | Choose the option that most advances the investigation; ground the rationale in `context` + provided inputs. |
-| `explain` | `{study, finding, explanation}` | finding prose | Plain-language meaning of a promoted claim + its caveats. |
-| `propose_study` | a `study.yaml/v4` spec (purpose/question, baseline composite, behavior_tests) | `build_seeded_study` | Ground in the frontier `context`; use only REAL registered composites. *(Note: under a drive this kind is applied, not generated — see Apply mode.)* |
-| `author_tests` | `{study, behavior_tests: [...]}` | writes `behavior_tests[]` | Each test: `name`, `measure{kind,path}`, `pass_if` band with provenance. |
-| `visualize` | a `viz_spec/v1` over the run's recorded observables | viz declare/build | Chart only recorded observables. *(Under a drive this is applied — see Apply mode.)* |
-| `acquire_model` | a `model_spec/v1` (route reuse/wrap/build + composite) | model-version binder | Prefer reuse of a catalogued composite; build only when nothing provides the mechanism. |
+The `produces` column is the engine contract the filled artifact must satisfy —
+it must stay identical to `discovery_engine.phases.generation_emit._PRODUCES`
+(the contract test `tests/test_reason_kinds_contract.py` fails loudly if this table
+drifts from the engine). These seven are the **filler-owned** kinds; the engine's
+own authoring skills own the remaining two engine KINDS (`hypothesize`, `critique`).
+
+| kind | produces | artifact | apply op (engine) | notes |
+|---|---|---|---|---|
+| `interpret_finding` | `finding/v1` | `{study, finding, statement?, explanation?, status?}` | writes the finding's prose slots | The numbers are already in `evidence.observed`. Write the **interpretation only** — what the measured value *means*. Seed from `viva_superpowers.filler.fill(request)` and enrich its `explanation`. |
+| `resolve_decision` | `decision/v1` | `{rationale}` (+ optional `choice`) | `record_resolution` | Choose the option that most advances the investigation; ground the rationale in `context` + provided inputs. |
+| `explain` | `explanation/v1` | `{study, finding, explanation}` | finding prose | Plain-language meaning of a promoted claim + its caveats. |
+| `propose_study` | `study.yaml/v4` | a `study.yaml/v4` spec (purpose/question, baseline composite, behavior_tests) | `build_seeded_study` | Ground in the frontier `context`; use only REAL registered composites. *(Note: under a drive this kind is applied, not generated — see Apply mode.)* |
+| `author_tests` | `behavior_tests[]` | `{study, behavior_tests: [...]}` | writes `behavior_tests[]` | Each test: `name`, `measure{kind,path}`, `pass_if` band with provenance. |
+| `visualize` | `viz_spec/v1` | a `viz_spec/v1` over the run's recorded observables | viz declare/build | Chart only recorded observables. *(Under a drive this is applied — see Apply mode.)* |
+| `acquire_model` | `model_spec/v1` | a `model_spec/v1` (route reuse/wrap/build + composite) | model-version binder | Prefer reuse of a catalogued composite; build only when nothing provides the mechanism. |
 
 ---
 
