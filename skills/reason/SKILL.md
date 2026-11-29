@@ -156,7 +156,10 @@ decline (`queued_for_review`).
 3. **Interpretation ≠ evidence.** You supply *meaning*; the *measurement* stays the
    engine's (a finding's `observed`, a run's `computed_outcomes`). Never overwrite
    numeric evidence.
-4. **Sentence case**, no ALL-CAPS emphasis, in all authored prose (per CLAUDE.md).
+4. **Sentence case + readable narrative** in all authored prose (per CLAUDE.md): no
+   ALL-CAPS emphasis, and write human-facing fields (a finding's `statement`, its
+   `explanation`, a `rationale`) as a short natural sentence or two that carries the
+   numbers and direction — not a terse, telegraphic label.
 
 ## Wiring the two seams
 
