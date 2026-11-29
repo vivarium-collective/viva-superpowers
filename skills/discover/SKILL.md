@@ -118,8 +118,20 @@ actually run them.
 
 6. **Report honestly.** State the goal, the budget, the stop reason, how many acts
    applied, and *what the goal actually biased* (which requests filled, which were
-   deferred). Point at the decision log (`decision_log[]` in the investigation) and
-   any new/updated studies, findings, or viz specs. If the engine abstained, say so
+   deferred). Point at where the drive's work landed in `investigation.yaml`:
+   - `decision_log[]` — the per-decision provenance trail (why each gated action was
+     allowed to run; append-only, written by `record_decision`). This is current, not
+     legacy.
+   - the three consolidated discovery containers the lifecycle now lands in, each **one
+     row per id** with the old per-array shapes read through a back-compat `*_view`:
+     - `discovery_ledger[]` — findings/discoveries/review decisions (consolidates the
+       legacy `finding_candidates[]` / `discoveries[]` / `review_decisions[]`);
+     - `cycle_proposals[]` — viz / capability / model-acquisition / revision proposals
+       (consolidates the four legacy `*_proposals[]` / `capability_gaps[]` arrays);
+     - `cycle_feedback[]` — staged scientist feedback + its applied marker (consolidates
+       the legacy `pending_feedback[]` / `applied_feedback[]`).
+
+   plus any new/updated studies, findings, or viz specs. If the engine abstained, say so
    plainly — do not manufacture activity to look productive.
 
 ## Human-in-the-loop vs autonomous
