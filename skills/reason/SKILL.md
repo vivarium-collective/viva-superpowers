@@ -44,6 +44,21 @@ The object's shape depends on the mode:
 - **generate** → a `GenerationResult` (satisfies `discovery_engine/schemas/generation-result.schema.json`).
 - **apply** → an outcome `{"status": "applied", "applied_to": [...]}` (or `"queued_for_review"` with an empty `applied_to` to decline).
 
+**The single most common failure is a markdown fence or preamble.** The engine runs `json.loads`
+on your *entire* final message, so every one of these is REJECTED at character 0:
+
+> <code>```json</code> … <code>```</code> — a code fence: the first character is `` ` ``, not `{`.
+> `Here is the result: {…}` — a prose preamble before the object.
+> `{…}  Hope this helps.` — a trailing sentence after the object.
+
+The ONLY accepted final message is the **bare object**: first character `{`, last character `}`,
+nothing before or after, no fence. **Pre-send self-check** — before you emit, confirm: (1) the
+message starts with `{` and ends with `}`, no fence/preamble/trailing text; (2) for a *generate*
+result, it echoes `request_id` from the request and carries a complete `artifact` with that kind's
+required target fields (e.g. `author_tests` → `{study, behavior_tests:[{name,…}]}`; the `study` is
+the request's `target`). If you cannot produce that object honestly, send a **completely empty**
+message — never a sentence explaining why.
+
 **Steering (`context.goal`).** When a drive sets a free-text goal (`discover
 investigate --goal` / `/discover`), every request carries it in `context["goal"]` —
 the user's standing instruction for *this* run. Let it shape emphasis, framing, and,
