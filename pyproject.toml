@@ -66,18 +66,18 @@ viva-scaffold = "discovery_engine.integration.scaffold:cli"
 # $VIVA_FILLER_CMD filler for the AI-drivable discovery cycle (request JSON in -> result JSON out).
 viva-fill = "viva_superpowers.filler:main"
 viva-feedback-import = "viva_superpowers.feedback_import:cli"
-viva-migrate-nested = "discovery_engine.migrate_nested:main"
-viva-migrate-inputs = "discovery_engine.migrate_inputs:main"
+viva-migrate-nested = "discovery_engine.migrations.nested:main"
+viva-migrate-inputs = "discovery_engine.migrations.inputs:main"
 viva-backfill-runs = "viva_superpowers.backfill_runs:main"
-viva-compute-outcomes = "discovery_engine.study_evaluator:compute_outcomes_cli"
+viva-compute-outcomes = "discovery_engine.study.evaluator.cli:compute_outcomes_cli"
 # Agent/CI-facing: run a study's Tests, print a pytest-style summary, exit 0/1
 # on the severity gate. Reads the shipped test_report/v1 (viz/tests/report.json).
 viva-test = "viva_superpowers.test_cli:main"
-viva-sync-runs = "discovery_engine.study_outcomes:main"
+viva-sync-runs = "discovery_engine.study.outcomes:main"
 # viva-citation-gaps removed: the citation-gap compute moved to the workbench
 # server (`GET /api/citation-gaps`); there is no `viva_superpowers.citation_gaps`
 # module, so the old entry point installed a script that tracebacked on invocation.
-viva-canonicalize-studies = "discovery_engine.study_canonicalize:main"
+viva-canonicalize-studies = "discovery_engine.study.canonicalize:main"
 viva-discover = "discovery_engine.discover:main"
 
 [build-system]
