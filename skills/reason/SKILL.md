@@ -85,6 +85,29 @@ context, value, provenance, gate }`. **Output** — one `GenerationResult`:
 The `GenerationResult` fields are `{ request_id, artifact, filler, rationale,
 confidence }`; the apply step sets the authoritative `status` and `applied_to`.
 
+### Contract version — the handshake (emit-only, never self-apply)
+
+You are an **emit-only** seam: print the `GenerationResult` and let the **engine
+apply** it. Do **not** write the artifact to disk yourself in generate mode (that is
+Apply mode's job, and only for the two CLI-verb kinds). A filler that self-applies
+corrupts what an autonomous drive measures and, under `claude -p`, degrades to prose
+when its writes are declined — the TRACE-013 failure.
+
+Emit **exactly** the version the engine advertises. The engine passes its
+generation-result contract version in the environment variable
+**`$VIVA_GENERATION_RESULT_CONTRACT`** when it shells out to you. Emit that version's
+schema:
+
+- **v1** (current): the bare object above — `{ request_id, artifact, filler,
+  rationale, confidence }` and nothing else. Do **not** add top-level keys the engine
+  did not ask for (no `produces`, `result`, `target`, `kind` — those live on the
+  *request*, not the result; a newer engine rejects them loudly as drift).
+- **unset / a version you don't recognize**: emit v1 (the shape above). The engine
+  normalizes/validates loudly, so an honest v1 object is the safe default.
+
+The engine drops a few benign request-echo keys but rejects any other unknown
+top-level key with a specific message — so keep the result to the advertised schema.
+
 A deterministic baseline filler exists (`viva_superpowers.filler` / the `viva-fill`
 console script) for the factual core of `interpret_finding`; this skill is the
 **judgment** layer — fill the kinds that need reasoning and enrich the templated
