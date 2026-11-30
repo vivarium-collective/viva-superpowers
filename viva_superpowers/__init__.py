@@ -1,5 +1,5 @@
 """Helpers shared by viva-superpowers skills."""
-__version__ = "0.30.1"
+__version__ = "0.31.0"
 
 # Light, import-safe contract (no process_bigraph): eager.
 from discovery_engine.reporting.test_contract import (  # noqa: E402,F401
