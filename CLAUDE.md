@@ -29,6 +29,8 @@ If either is missing, the skill should fail with a clear actionable error pointi
 
 Skills fill Study/Investigation fields with generated prose — `question`, `claim`, `biological_summary`, `conclusion`, `findings[].*`, verdicts, report text. Write that prose in **normal sentence case**. Do **not** use ALL-CAPS words for emphasis: it renders as shouting in the report and the dashboard. Reserve capitals for genuine acronyms (FBA, DNA, ATP, ODE), unit symbols, and enum/status values (`PASS`, `FAIL`, `MIXED`; the Design/Build/Simulate/Evaluate/Decide phases). When a word genuinely needs emphasis, use markdown *italics*, not capitals.
 
+**Write it as a short, readable narrative, not a telegraphic label.** A human reads these. The headline fields — `findings[].statement`, a study's one-line `summary`/`purpose`, the investigation `background`/`hypothesis` — should be a natural sentence or two that carries the key numbers and direction, a little longer than a bare label but never a wall of text. Prefer flowing clauses over stacked fragments and shouted connectives. For example, write *"On FOS, B. adolescentis roughly doubles F. prausnitzii's butyrate while drawing its acetate down — the co-culture far exceeds the F. prausnitzii monoculture"* rather than "On FOS, B. adolescentis raises F. prausnitzii butyrate (co-culture >> F.p-mono) with acetate drawn down." Same facts and numbers, just readable.
+
 The ALL-CAPS in these skills' *own* instructions (e.g. "BIAS TO EXECUTE", "HONEST OPEN QUESTION") is emphasis directed at **you, the agent** — it is not a style to copy into the content you author.
 
 ## Editing rules

@@ -90,9 +90,13 @@ def fill_interpret_finding(request: dict, ws_root: Path) -> "dict | None":
         verdict = ("is within" if passed else "is outside") if passed is not None else "was evaluated against"
         measure = ev.get("measure") or (test.get("measure") or {}).get("path") or from_test
         units = f" {ev['units']}" if ev.get("units") else ""
-        explanation = (f"The run-backed measurement of {measure} = {observed}{units} {verdict} the "
-                       f"acceptance band {_band_text(test)} for test '{from_test}' — a code-graded "
-                       f"result from the study's registered run, not an authored value.")
+        # Human-facing prose: a short, readable sentence or two that carries the numbers,
+        # not a terse mechanical label (keeps the facts + the evidence-not-claim framing).
+        explanation = (f"When the study's registered run was graded, {measure} came out at "
+                       f"{observed}{units} — which {verdict} the acceptance band {_band_text(test)} "
+                       f"that '{from_test}' pre-registered. Because that number is read straight "
+                       f"from the recorded run and code-graded, it stands as measured evidence "
+                       f"rather than an authored claim.")
         return {
             "request_id": request.get("id"),
             "artifact": {"study": slug, "finding": f.get("id") or f.get("name"),
