@@ -12,7 +12,8 @@
       "version": "0.33.0",
       "source": "./plugins/viva",
       "author": {
-        "name": "eagmon"
+        "name": "Vivarium Collective",
+        "url": "https://github.com/vivarium-collective"
       }
     }
   ]
