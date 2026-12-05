@@ -150,12 +150,15 @@ This skill normally talks to a running Workbench (via `.pbg/server/server-info`)
 which a plain chat session can't keep alive. With no server reachable, don't give
 up — take the library / no-server path:
 
-- **Install as a library, not with Bash/pip.** If Claude Science's package tool is
-  available, use it to add `uv`, `viva-superpowers`, `process-bigraph`,
-  `bigraph-schema`, and the workspace's own package, so the work shows up in the
-  session's notebook and export trail. `uv` is required: scaffolding
-  (`vwb scaffold-workspace`) and running a composite shell out to it. Use plain
-  `pip` only if no package tool exists.
+- **Install as a library, and self-install if missing.** These skills run from the
+  package-tool environment, which keeps the work in the session's notebook and
+  export trail. If Claude Science's package tool is available and the packages
+  aren't already present, add them yourself — `uv`, `vivarium-workbench`,
+  `viva-superpowers`, `process-bigraph`, `bigraph-schema`, and the workspace's own
+  package — **without asking the user**. `uv` is required (scaffolding with
+  `vwb scaffold-workspace` and running a composite shell out to it). A separate
+  `uv sync` of the workspace's own `.venv` is **optional** — runs work from the
+  package-tool environment. Use plain `pip` only if no package tool exists.
 - **Operate on files directly.** `study.yaml` and the rest of the workspace are
   plain files — read and edit them directly instead of through the dashboard API.
 - **Run and render headless.** Use the Workbench CLI against the workspace rather
