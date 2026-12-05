@@ -420,9 +420,11 @@ which a plain chat session can't keep alive. With no server reachable, don't giv
 up — take the library / no-server path:
 
 - **Install as a library, not with Bash/pip.** If Claude Science's package tool is
-  available, use it to add `viva-superpowers`, `process-bigraph`, `bigraph-schema`,
-  and the workspace's own package, so the work shows up in the session's notebook
-  and export trail. Use plain `pip` only if no package tool exists.
+  available, use it to add `uv`, `viva-superpowers`, `process-bigraph`,
+  `bigraph-schema`, and the workspace's own package, so the work shows up in the
+  session's notebook and export trail. `uv` is required: scaffolding
+  (`vwb scaffold-workspace`) and running a composite shell out to it. Use plain
+  `pip` only if no package tool exists.
 - **Operate on files directly.** `study.yaml` and the rest of the workspace are
   plain files — read and edit them directly instead of through the dashboard API.
 - **Run and render headless.** Use the Workbench CLI against the workspace rather
