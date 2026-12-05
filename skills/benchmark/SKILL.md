@@ -1,6 +1,6 @@
 ---
 name: benchmark
-description: Use when you want to measure the framework's ability to produce models — runs a suite of open-ended study questions through the autonomous model-building loop, scores each with the process-quality rubric, and writes a benchmark report you can diff across framework variants.
+description: Use when you want to measure the framework's ability to produce models — runs a suite of open-ended study questions through the autonomous model-building loop, scores each with the process-quality rubric, and writes a benchmark report you can diff across framework variants. Claude Code-only — it runs a long autonomous loop over many builds and runs against a local Workbench.
 user-invocable: true
 allowed-tools: Bash(*) Read Write Edit
 argument-hint: <suite> [--variant-label "<tag>"] [--max-iterations N] [--score-only]

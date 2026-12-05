@@ -1,6 +1,6 @@
 ---
 name: workbench
-description: Use when the interactive vivarium-workbench dashboard server needs to be started, stopped, checked, opened in a browser, or restarted — the server every dashboard-touching skill and the study reports depend on.
+description: Use when the interactive vivarium-workbench dashboard server needs to be started, stopped, checked, opened in a browser, or restarted — the server every dashboard-touching skill and the study reports depend on. Claude Code-only — it manages a long-lived local server process, which a plain chat session cannot keep alive.
 user-invocable: true
 allowed-tools: Bash(*) Read Write
 argument-hint: start|stop|status|open|restart [--port N] [--browser] [--investigation SLUG]

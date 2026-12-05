@@ -1,6 +1,6 @@
 ---
 name: init
-description: Use when setting up a machine so Claude can invoke the /* skills — a one-shot per-machine install of the skills into ~/.claude/skills/.
+description: Use when setting up a machine so Claude can invoke the /* skills — a one-shot per-machine install of the skills into ~/.claude/skills/. Claude Code-only — it writes to the local ~/.claude/skills/ directory on the machine.
 user-invocable: true
 allowed-tools: Bash(*) Read Write
 argument-hint: (no args)
