@@ -1,6 +1,6 @@
 ---
 name: workspace
-description: "Use when starting new process-bigraph modeling work and no workspace exists yet — bootstrapping a fresh research workspace by branching off an upstream model repo, cloning the template standalone, or promoting an existing git checkout in place."
+description: "Use when starting new process-bigraph modeling work and no workspace exists yet — bootstrapping a fresh research workspace by branching off an upstream model repo, cloning the template standalone, or promoting an existing git checkout in place. Also triggers on plain requests like \"start a new model\", \"set up a modeling project/workspace\", or \"build a multiscale model from scratch\"."
 user-invocable: true
 allowed-tools: Bash(*) Read Write Edit Glob
 argument-hint: <workspace-name> [target-dir] [--upstream <repo>] [--branch <name>] [--in-place]

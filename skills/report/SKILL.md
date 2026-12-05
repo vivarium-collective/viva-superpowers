@@ -1,6 +1,6 @@
 ---
 name: report
-description: Use when the dashboard or a per-investigation report needs to be regenerated after new results, or before sending a report to an external reviewer — runs a reviewer-readiness audit and a structural lint first, then renders.
+description: Use when the dashboard or a per-investigation report needs to be regenerated after new results, or before sending a report to an external reviewer — runs a reviewer-readiness audit and a structural lint first, then renders. Also triggers on "generate the report", "make it reviewer-ready", or "publish the dashboard".
 user-invocable: true
 allowed-tools: Bash(*) Read Write Edit Glob
 argument-hint: [model-name | --all | --audit | --lint | --force | --skip-audit]

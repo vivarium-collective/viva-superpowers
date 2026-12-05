@@ -1,6 +1,6 @@
 ---
 name: study
-description: Use when managing a Study through its lifecycle (Design → Build → Simulate → Evaluate → Decide) in the workbench — creating or editing baseline composites, variants, interventions, runs, findings, and conclusions on a study.yaml.
+description: Use when managing a Study through its lifecycle (Design → Build → Simulate → Evaluate → Decide) in the workbench — creating or editing baseline composites, variants, interventions, runs, findings, and conclusions on a study.yaml. Also triggers on "set up a study", "compare A vs B", "add a variant/intervention", or "record a finding".
 user-invocable: true
 allowed-tools: Bash(*) Read Write
 argument-hint: "<subcommand> [args] — full subcommand index in SKILL.md"

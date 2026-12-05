@@ -1,6 +1,6 @@
 ---
 name: tests
-description: Use when authoring, enriching, running, auditing, or citing evidence for a study's Tests — the graded report cards that compile a run into a pass/fail verdict AND a signed margin an agent reads to drive iterative model building. Covers scaffolding a TestStep, grading checks into cited bands, running for the report + diff, auditing Tests-sufficiency before a lock, citing acceptance-band provenance, and biology-forward finding authoring.
+description: Use when authoring, enriching, running, auditing, or citing evidence for a study's Tests — the graded report cards that compile a run into a pass/fail verdict AND a signed margin an agent reads to drive iterative model building. Covers scaffolding a TestStep, grading checks into cited bands, running for the report + diff, auditing Tests-sufficiency before a lock, citing acceptance-band provenance, and biology-forward finding authoring. Also triggers on "add acceptance tests", "does it match the data?", "grade the run", or "set a pass/fail bar".
 user-invocable: true
 allowed-tools: Bash(*) Read Write Edit
 argument-hint: "<author|enrich|run|audit|cite-bands|biology-forward> <study> — see SKILL.md"
