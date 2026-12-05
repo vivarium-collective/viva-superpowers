@@ -199,4 +199,4 @@ In active beta. APIs may change before 1.0.
 
 ## License
 
-MIT. See [`LICENSE`](LICENSE).
+Apache-2.0. See [`LICENSE`](LICENSE).
