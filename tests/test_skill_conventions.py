@@ -51,7 +51,8 @@ def _first_h1(body: str) -> str | None:
 
 
 def _skill_files(plugin_root: Path) -> list[Path]:
-    return sorted((plugin_root / "skills").glob("*/SKILL.md"))
+    # The shipped plugin lives under plugins/viva/ (see test_skill_manifests).
+    return sorted((plugin_root / "plugins" / "viva" / "skills").glob("*/SKILL.md"))
 
 
 def pytest_generate_tests(metafunc):
@@ -152,7 +153,7 @@ def test_argument_hint_within_budget(skill_path):
 
 def test_orient_body_within_budget():
     root = Path(__file__).resolve().parents[1]
-    _, body = _split((root / "skills" / "orient" / "SKILL.md").read_text())
+    _, body = _split((root / "plugins" / "viva" / "skills" / "orient" / "SKILL.md").read_text())
     words = len(body.split())
     assert words <= ORIENT_BODY_MAX_WORDS, (
         f"orient body is {words} words (budget {ORIENT_BODY_MAX_WORDS}). It is "

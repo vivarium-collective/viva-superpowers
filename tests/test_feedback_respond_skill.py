@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-SKILL = Path(__file__).resolve().parents[1] / "skills" / "study" / "SKILL.md"
+SKILL = Path(__file__).resolve().parents[1] / "plugins" / "viva" / "skills" / "study" / "SKILL.md"
 
 
 def _doc(skill_md: Path) -> str:

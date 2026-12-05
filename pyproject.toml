@@ -98,7 +98,7 @@ packages = ["viva_superpowers", "pbg_superpowers"]
 # so a non-editable install carries them. A dependent (e.g. vivarium-workbench's
 # chat) can then discover the skills from the installed package, rather than only
 # from a local checkout / Claude plugin.
-"skills" = "viva_superpowers/skills"
+"plugins/viva/skills" = "viva_superpowers/skills"
 
 [tool.ruff]
 # Minimal lint gate for the viva_superpowers package: pyflakes (F) catches

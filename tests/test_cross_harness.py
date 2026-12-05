@@ -14,13 +14,13 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 AGENTS = ROOT / "AGENTS.md"
-ORIENT = ROOT / "skills" / "orient" / "SKILL.md"
+ORIENT = ROOT / "plugins" / "viva" / "skills" / "orient" / "SKILL.md"
 CODEX_TOOLS = ROOT / "references" / "codex-tools.md"
 
 # Skills no longer carry a `viva-` prefix, so a bare `/word` regex would also catch
 # path fragments (docs/conventions, rigor-checklist.md, …). Match only real skill
 # commands, derived from the skills/ dir, by whole word.
-_SKILL_NAMES = sorted(p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md"))
+_SKILL_NAMES = sorted(p.parent.name for p in (ROOT / "plugins" / "viva" / "skills").glob("*/SKILL.md"))
 _SKILL_CMD = re.compile(r"/(?:" + "|".join(re.escape(n) for n in _SKILL_NAMES) + r")\b")
 
 # The 7 skills whose bodies assume subagent dispatch — codex-tools.md must give

@@ -23,7 +23,7 @@ import pytest
 from discovery_engine.phases import generation as _gen
 from discovery_engine.phases import generation_emit as _emit
 
-_SKILL = Path(__file__).resolve().parents[1] / "skills" / "reason" / "SKILL.md"
+_SKILL = Path(__file__).resolve().parents[1] / "plugins" / "viva" / "skills" / "reason" / "SKILL.md"
 
 
 @pytest.fixture

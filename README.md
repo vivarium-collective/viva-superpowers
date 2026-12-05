@@ -4,7 +4,7 @@
 
 A Claude Code plugin for building **multiscale models in the Process Bigraph framework**. Ships 18 `viva:` skills that scaffold the mechanical parts of compositional modeling — wrapping a simulator as a typed Process, composing Processes into a Composite, organizing the work as a reproducible workspace, and managing studies + runs + visualizations through a local dashboard.
 
-For **computational biologists** who want their models to be reusable, recombinable, and runnable by others — without writing the registry, packaging, schema, and report boilerplate by hand. Framework background: [Agmon & Spangler (2026)](docs/references/papers/agmon-spangler-2026-process-bigraphs-main.pdf).
+For **computational biologists** who want their models to be reusable, recombinable, and runnable by others — without writing the registry, packaging, schema, and report boilerplate by hand. Framework background: [Agmon & Spangler (2026)](plugins/viva/docs/references/papers/agmon-spangler-2026-process-bigraphs-main.pdf).
 
 ## New here? Five minutes to a first result
 
@@ -67,7 +67,7 @@ You drive the workspace by talking to Claude; Claude writes the typed Python, YA
 
 You interact in natural language — you don't write the boilerplate. Claude authors the typed Process/Composite Python, the study YAML, the Visualization Step, and the tests, while you steer at the level of "wrap this solver," "compose these two," "design a study around this question." Every dashboard mutation Claude makes lands as a commit on your active workstream branch, so you get a full git audit trail and can review or revert any change. You can fall back to the dashboard UI for any of these tasks at any time — both paths share the same files. A common first session: ask Claude to wrap a tool you already know (an ODE solver, a COBRA model, a custom integrator) → run a quick simulation → ask it to draft a Study around a question you care about → it proposes follow-up Studies after the first one completes. The overall loop is **Design → Build → Simulate → Evaluate → Decide**, and Claude helps at each phase.
 
-Full skill catalog: [`docs/skills.md`](docs/skills.md).
+Full skill catalog: [`docs/skills.md`](plugins/viva/docs/skills.md).
 
 ### Path B — Dashboard only (no AI)
 
@@ -84,7 +84,7 @@ Open the printed URL and browse the side-rail tabs — Workspace, Registry, Comp
 
 A concrete walkthrough from an empty machine to a two-study investigation with a report.
 You type the `viva:` commands (Path A); Claude writes the typed Python + YAML and the
-dashboard reflects each step. Full command reference: [`docs/skills.md`](docs/skills.md).
+dashboard reflects each step. Full command reference: [`docs/skills.md`](plugins/viva/docs/skills.md).
 
 **Prereqs.** `/init` once per machine, then boot the workbench (`/workbench
 start`) — every step below reads/writes through that server.
@@ -145,14 +145,14 @@ pruned to gate it. The mechanics — composites, draft processes, and templates/
 a runnable tutorial in the process-bigraph
 [README quickstart](https://github.com/vivarium-collective/process-bigraph#quickstart--composites-drafts--templates-in-code),
 and the full model is in
-[`docs/concepts/composites-templates-and-the-study-investigation-stack.md`](docs/concepts/composites-templates-and-the-study-investigation-stack.md).
+[`docs/concepts/composites-templates-and-the-study-investigation-stack.md`](plugins/viva/docs/concepts/composites-templates-and-the-study-investigation-stack.md).
 
 ## Concepts
 
 - **Workspace IS the model.** A git repo containing the model's Python package, tests, references, decisions log, and a `workspace.yaml`. The unit of reproducibility — clone a workspace, run it, get the same answer.
-- **Study.** A self-contained research unit — purpose, baseline composite(s), simulations, readouts, behavior tests, conclusion — moving through five phases (Design → Build → Simulate → Evaluate → Decide). Each phase has a distinct deliverable. See [`docs/concepts/vivarium-workbench-model.md`](docs/concepts/vivarium-workbench-model.md).
-- **Composite.** A typed graph of Processes wired to shared stores; itself a Process, so models compose recursively. JSON-serializable, so composites can be stored, exchanged, and executed across environments. See [`docs/conventions/composites.md`](docs/conventions/composites.md).
-- **Visualization.** A `Step` subclass auto-discovered alongside Processes; wireable into Composites and attachable to Studies. Generated from a natural-language description via `/viz`. See [`docs/conventions/visualizations.md`](docs/conventions/visualizations.md).
+- **Study.** A self-contained research unit — purpose, baseline composite(s), simulations, readouts, behavior tests, conclusion — moving through five phases (Design → Build → Simulate → Evaluate → Decide). Each phase has a distinct deliverable. See [`docs/concepts/vivarium-workbench-model.md`](plugins/viva/docs/concepts/vivarium-workbench-model.md).
+- **Composite.** A typed graph of Processes wired to shared stores; itself a Process, so models compose recursively. JSON-serializable, so composites can be stored, exchanged, and executed across environments. See [`docs/conventions/composites.md`](plugins/viva/docs/conventions/composites.md).
+- **Visualization.** A `Step` subclass auto-discovered alongside Processes; wireable into Composites and attachable to Studies. Generated from a natural-language description via `/viz`. See [`docs/conventions/visualizations.md`](plugins/viva/docs/conventions/visualizations.md).
 
 ### Workspace vs composite-only repo
 
@@ -180,7 +180,7 @@ Each skill is a **thin client** — a short set of instructions Claude follows t
 dashboard-touching skill assumes: a **workspace** (`/viva:workspace`) and a **running
 Workbench** (`/viva:workbench start`).
 
-18 skills, grouped by purpose (wrap & compose · workspace lifecycle · studies & runs · explore & rigor · model-building & discovery). See [`docs/skills.md`](docs/skills.md) for the full catalog.
+18 skills, grouped by purpose (wrap & compose · workspace lifecycle · studies & runs · explore & rigor · model-building & discovery). See [`docs/skills.md`](plugins/viva/docs/skills.md) for the full catalog.
 
 ## Companion repos
 
@@ -190,9 +190,9 @@ Workbench** (`/viva:workbench start`).
 ## Reference
 
 - [`CLAUDE.md`](CLAUDE.md) — agent entry point.
-- [`docs/concepts/`](docs/concepts/) — canonical data-model and terminology.
-- [`docs/conventions/`](docs/conventions/) — authoritative specs for composites, generators, discovery, distribution, visualizations.
-- [`docs/references/papers/`](docs/references/papers/) — the Process-Bigraph paper + supplement.
+- [`docs/concepts/`](plugins/viva/docs/concepts/) — canonical data-model and terminology.
+- [`docs/conventions/`](plugins/viva/docs/conventions/) — authoritative specs for composites, generators, discovery, distribution, visualizations.
+- [`docs/references/papers/`](plugins/viva/docs/references/papers/) — the Process-Bigraph paper + supplement.
 
 ## Tests
 

@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SKILLS = REPO_ROOT / "skills"
+SKILLS = REPO_ROOT / "plugins" / "viva" / "skills"
 
 
 def _read(skill: str) -> str:

@@ -55,7 +55,9 @@ def _frontmatter(text: str) -> dict:
 
 
 def _skill_files(plugin_root: Path) -> list[Path]:
-    return sorted((plugin_root / "skills").glob("*/SKILL.md"))
+    # The shipped plugin lives under plugins/viva/ (repo root holds the Python
+    # package, tests, and the marketplace manifest only).
+    return sorted((plugin_root / "plugins" / "viva" / "skills").glob("*/SKILL.md"))
 
 
 def test_at_least_one_skill_present(plugin_root):
@@ -103,7 +105,7 @@ def test_user_invocable_set_is_pinned(plugin_root):
 def test_docs_skill_count_matches(plugin_root):
     """docs/skills.md, README.md, CLAUDE.md must all cite the live count."""
     n = len(_VIVA_INVOCABLE) - 1  # exclude init (machine setup)
-    skills_md = (plugin_root / "docs" / "skills.md").read_text()
+    skills_md = (plugin_root / "plugins" / "viva" / "docs" / "skills.md").read_text()
     assert f"{n} user-facing skills" in skills_md, (
         f"docs/skills.md should say '{n} user-facing skills'")
     readme = (plugin_root / "README.md").read_text()
@@ -121,7 +123,7 @@ def test_manifest_version_matches_pyproject(plugin_root):
     assert m, "could not find version in pyproject.toml"
     version = m.group(1)
 
-    plugin = json.loads((plugin_root / ".claude-plugin" / "plugin.json").read_text())
+    plugin = json.loads((plugin_root / "plugins" / "viva" / ".claude-plugin" / "plugin.json").read_text())
     assert plugin["version"] == version, (
         f"plugin.json version {plugin['version']!r} != pyproject {version!r}")
 
