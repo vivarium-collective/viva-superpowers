@@ -195,3 +195,10 @@ workspaces as tabs off a single running workbench.
 Stage skills should NOT auto-start the workbench — it's user-facing UI, not part of
 any stage's lifecycle. Invoke `/workbench` only when the user wants to look at
 results, drive runs, or download reports.
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Workspaces & the Workbench](https://vivarium-collective.github.io/viva-docs/investigate/workspaces-and-workbench/)
+- [Install & deploy](https://vivarium-collective.github.io/viva-docs/reference/install-and-deploy/)

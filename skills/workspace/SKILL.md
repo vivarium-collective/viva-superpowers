@@ -141,3 +141,10 @@ the result needs the Workbench, i.e. Claude Code (`viva:workbench start`). In ch
   package tool.
 - **Use a workspace-local `.venv/`**, never `sudo` or a global install.
 - To build, run, and inspect the result interactively, continue in Claude Code.
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Workspaces & the Workbench](https://vivarium-collective.github.io/viva-docs/investigate/workspaces-and-workbench/)
+- [Install & deploy](https://vivarium-collective.github.io/viva-docs/reference/install-and-deploy/)

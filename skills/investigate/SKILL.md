@@ -886,3 +886,9 @@ narrative_spine_skip_reason: "single-study screen; full narrative not warranted"
 
 ("Decisions needed" and "Suggested additions" are framework-computed signals,
 not author-required.)
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Investigations](https://vivarium-collective.github.io/viva-docs/investigate/investigations/)

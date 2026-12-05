@@ -184,3 +184,9 @@ pipeline) and an SBC "PASS" proved **knife-edge** under a seed sweep — both ca
 re-deriving, not trusting the status. Landing exposed the base-gap trap (a branch diff falsely
 showing `ci.yml` deleted) — per-commit cherry-pick + a deliverables-only check kept main's newer
 work intact.
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Rigor & the evidence engine](https://vivarium-collective.github.io/viva-docs/investigate/rigor-and-evidence/)

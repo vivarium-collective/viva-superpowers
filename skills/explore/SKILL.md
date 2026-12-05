@@ -461,3 +461,9 @@ print("used by studies:", ", ".join(d["used_by_studies"]) or "(none)")
   importable in the workspace venv (a stale install fails the crank — see
   `docs/conventions/discovery-crank.md`).
 - Run from the workspace root (the preamble walks up to find it).
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Workspaces & the Workbench](https://vivarium-collective.github.io/viva-docs/investigate/workspaces-and-workbench/)

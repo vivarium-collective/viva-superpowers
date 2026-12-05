@@ -208,3 +208,9 @@ silently**, so a mistake surfaces rather than corrupting the study.
 - About to overwrite a finding's `observed` or a run's computed outcome → never; you write interpretation, not measurement.
 - (apply) A viz spec pointing at a figure you didn't render → render it, or use a `local:` address.
 - Unsure what the target resolves to, or a branch-point you shouldn't decide → emit empty / decline and let it queue.
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Working with AI agents](https://vivarium-collective.github.io/viva-docs/investigate/working-with-agents/)

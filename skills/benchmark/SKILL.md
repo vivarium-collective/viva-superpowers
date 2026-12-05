@@ -100,3 +100,9 @@ fast, AI-free deterministic signal — the LLM axes stay `ungraded`). Useful in 
   average it away — it is the headline failure the benchmark exists to surface.
 - Editing a study's locked Tests to make it pass mid-loop → an I1 violation the
   scorer already forces to `loop_outcome: mismatch`; never "help" the loop cheat.
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Working with AI agents](https://vivarium-collective.github.io/viva-docs/investigate/working-with-agents/)

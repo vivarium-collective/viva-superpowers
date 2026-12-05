@@ -221,3 +221,9 @@ class DnaATrajectory(Visualization):
             + ', {responsive:true, displayModeBar:false});</script>'
         )}
 ```
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Analyses, visualizations & report cards](https://vivarium-collective.github.io/viva-docs/investigate/analyses-visualizations-report-cards/)

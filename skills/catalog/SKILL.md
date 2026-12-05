@@ -149,3 +149,10 @@ Skills (11):
 
 - For an external `viva-*` repo audit (NOT a workspace module), use the
   maintainer script `python scripts/audit-pbg-repo.py <repo>`.
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Module catalog](https://vivarium-collective.github.io/viva-docs/catalog/)
+- [Ecosystem map](https://vivarium-collective.github.io/viva-docs/catalog/map/)

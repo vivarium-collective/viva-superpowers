@@ -346,3 +346,11 @@ the result needs the Workbench, i.e. Claude Code (`viva:workbench start`). In ch
   package tool.
 - **Use a workspace-local `.venv/`**, never `sudo` or a global install.
 - To build, run, and inspect the result interactively, continue in Claude Code.
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Processes & Steps](https://vivarium-collective.github.io/viva-docs/compute/processes-and-steps/)
+- [Composites & wiring](https://vivarium-collective.github.io/viva-docs/compute/composites-and-wiring/)
+- [Process contracts](https://vivarium-collective.github.io/viva-docs/compute/process-contracts/)

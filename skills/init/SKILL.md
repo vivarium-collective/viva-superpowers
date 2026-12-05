@@ -38,3 +38,9 @@ done
 Verify in any conversation: run `/catalog`; if the slash command resolves,
 install worked. If "skill not found", restart the conversation to refresh the
 skills cache.
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Skill reference](https://vivarium-collective.github.io/viva-docs/reference/skills/)

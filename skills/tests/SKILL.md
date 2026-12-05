@@ -751,3 +751,10 @@ margins trending up. The study dir — spec + tests + `report.json` + `test_diff
 - "Every axis should gate" → only `hard` axes gate; use `directional` for should-improve quantities so a not-yet-calibrated model isn't falsely failed.
 - "This gate passed, so the model is validated" → check its `gate_class`: a post-run threshold is a `regression_pin`, never acceptance evidence (§ Gate discipline).
 - "The surrogate matches, so they're substitutable" → only on a HELD-OUT condition it wasn't tuned on, with DoF vs constraints reported (§ Gate discipline).
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Rigor & the evidence engine](https://vivarium-collective.github.io/viva-docs/investigate/rigor-and-evidence/)
+- [Analyses, visualizations & report cards](https://vivarium-collective.github.io/viva-docs/investigate/analyses-visualizations-report-cards/)

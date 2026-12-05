@@ -604,3 +604,9 @@ up — take the library / no-server path:
   report bundle. Publish that HTML as an artifact for the user.
 - If none of that is available, say so plainly and point the user at Claude Code
   with `viva:workbench start`.
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Studies](https://vivarium-collective.github.io/viva-docs/investigate/studies/)

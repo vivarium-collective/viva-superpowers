@@ -198,3 +198,10 @@ behavior, a guessed param). So:
 - [`/run`](../run/SKILL.md) — local composite smoke-test (the fast, offline sibling).
 - [`/workbench`](../workbench/SKILL.md) — the interactive dashboard server a human drives.
 - `vivarium-workbench` `docs/dashboard-api-vs-viva-api.md` — the local-API ↔ viva-api boundary.
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [HTTP API reference](https://vivarium-collective.github.io/viva-docs/reference/http-api/)
+- [Install & deploy](https://vivarium-collective.github.io/viva-docs/reference/install-and-deploy/)
