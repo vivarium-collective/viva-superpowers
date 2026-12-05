@@ -413,3 +413,21 @@ For reviewer-ready snapshots (sending to an expert, attaching to a PR descriptio
 
 A full worked Pass A finding cascade (verdict→chart mismatch, numerical drift,
 suggested follow-ups) lives in [`reference.md`](reference.md).
+## In a chat session (Claude Science — no running server)
+
+This skill normally talks to a running Workbench (via `.pbg/server/server-info`),
+which a plain chat session can't keep alive. With no server reachable, don't give
+up — take the library / no-server path:
+
+- **Install as a library, not with Bash/pip.** If Claude Science's package tool is
+  available, use it to add `viva-superpowers`, `process-bigraph`, `bigraph-schema`,
+  and the workspace's own package, so the work shows up in the session's notebook
+  and export trail. Use plain `pip` only if no package tool exists.
+- **Operate on files directly.** `study.yaml` and the rest of the workspace are
+  plain files — read and edit them directly instead of through the dashboard API.
+- **Run and render headless.** Use the Workbench CLI against the workspace rather
+  than the server: `vwb run` / `vwb smoke` to execute, and
+  `vivarium-workbench-publish --workspace . --out <dir>` to render a static HTML
+  report bundle. Publish that HTML as an artifact for the user.
+- If none of that is available, say so plainly and point the user at Claude Code
+  with `viva:workbench start`.
