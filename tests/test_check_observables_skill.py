@@ -8,7 +8,7 @@ phantom observables again. Keep the wiring named in SKILL.md.
 """
 from pathlib import Path
 
-SKILL = Path(__file__).resolve().parent.parent / "skills" / "study" / "SKILL.md"
+SKILL = Path(__file__).resolve().parent.parent / "plugins" / "viva" / "skills" / "study" / "SKILL.md"
 
 
 def _doc(skill_md: Path) -> str:

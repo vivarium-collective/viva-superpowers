@@ -4,9 +4,9 @@ This is the Claude Code plugin that drives the [vivarium-workbench](https://gith
 
 ## Start here
 
-1. **Concept map: [`docs/concepts/vivarium-workbench-model.md`](docs/concepts/vivarium-workbench-model.md)** — canonical vocabulary (Workspace · Study · Baseline · Variant · Intervention · Run · Visualization), the 8-section canonical `study.yaml` (Pass 7), Decide-phase follow-up proposals (Pass 8), on-disk shapes, the dashboard API surface, and which skill controls which concept. **Read this before invoking any Study/Baseline/Variant skill.**
-2. **Conventions: [`docs/conventions/`](docs/conventions/)** — authoritative specs for composites, composite generators, discovery, distribution, visualizations, and bespoke runner scripts.
-3. **Skills catalog: [`docs/skills.md`](docs/skills.md)** — all 18 user-invocable skills with one-line descriptions.
+1. **Concept map: [`docs/concepts/vivarium-workbench-model.md`](plugins/viva/docs/concepts/vivarium-workbench-model.md)** — canonical vocabulary (Workspace · Study · Baseline · Variant · Intervention · Run · Visualization), the 8-section canonical `study.yaml` (Pass 7), Decide-phase follow-up proposals (Pass 8), on-disk shapes, the dashboard API surface, and which skill controls which concept. **Read this before invoking any Study/Baseline/Variant skill.**
+2. **Conventions: [`docs/conventions/`](plugins/viva/docs/conventions/)** — authoritative specs for composites, composite generators, discovery, distribution, visualizations, and bespoke runner scripts.
+3. **Skills catalog: [`docs/skills.md`](plugins/viva/docs/skills.md)** — all 18 user-invocable skills with one-line descriptions.
 4. **README: [`README.md`](README.md)** — install + quick start for humans.
 
 ## Working preconditions
@@ -19,7 +19,7 @@ If either is missing, the skill should fail with a clear actionable error pointi
 
 ## Skill design conventions
 
-- **Skill names** are kebab-case under `skills/<name>/SKILL.md`. Each skill is one file with YAML front-matter (`name`, `description`, `allowed-tools`, optionally `user-invocable: true` and `argument-hint`).
+- **Skill names** are kebab-case under `plugins/viva/skills/<name>/SKILL.md`. Each skill is one file with YAML front-matter (`name`, `description`, `allowed-tools`, optionally `user-invocable: true` and `argument-hint`).
 - **Vocabulary:** use **Study**, not "Investigation". The legacy term is kept only in on-disk v2 paths (`investigations/<name>/spec.yaml`) and one or two API body keys for back-compat.
 - **API calls:** prefer `/api/study-*` endpoints over the v2 `/api/investigation-*` aliases. New skill code targets v3.
 - **Body keys:** standardize on `study:` (not `investigation:`, not `name:` when the body has a separate entry-name field). The server's `_study_name_from_body` accepts all three but new code should send `study:`.
@@ -65,21 +65,31 @@ The ALL-CAPS in these skills' *own* instructions (e.g. "BIAS TO EXECUTE", "HONES
 | Propose a Decide-phase follow-up study | `/study propose-followup <study> --id <slug> --title '<t>' --motivation '<m>'` |
 | Seed a new study from a follow-up proposal | `/study seed-from-followup <parent-study> <proposal-id>` |
 
-For the full set of skill commands, see [`docs/concepts/vivarium-workbench-model.md`](docs/concepts/vivarium-workbench-model.md#skill--concept-map).
+For the full set of skill commands, see [`docs/concepts/vivarium-workbench-model.md`](plugins/viva/docs/concepts/vivarium-workbench-model.md#skill--concept-map).
 
 ## Repo layout
 
+The shipped Claude plugin lives in its **own subfolder** `plugins/viva/` (so the
+plugin download carries only plugin content — skills, hooks, docs — and NOT the
+Python package, tests, benchmarks, uv.lock, or this CLAUDE.md). The marketplace
+manifest stays at the repo root and points at it (`source: "./plugins/viva"`).
+
 ```
 viva-superpowers/
-├── .claude-plugin/        # plugin.json + marketplace.json (manifest format)
-├── viva_superpowers/       # Python package (schemas, visualizations, helpers)
-├── skills/                # user-invocable skills + `/init` (machine setup) + `/suggest` (internal dashboard callback)
-├── templates/             # Jinja templates for scaffolding workspaces + models
+├── .claude-plugin/        # marketplace.json ONLY (the catalog; points at plugins/viva)
+├── plugins/
+│   └── viva/              # THE PLUGIN (what the marketplace installs)
+│       ├── .claude-plugin/ # plugin.json + icon.png
+│       ├── skills/        # user-invocable skills + `/init` (machine setup) + `/suggest` (internal callback)
+│       ├── hooks/         # SessionStart hook (injects viva:orient)
+│       └── docs/
+│           ├── concepts/      # canonical data-model docs (THIS ENTRY POINT)
+│           ├── conventions/   # authoritative spec conventions
+│           └── references/     # PDF references (papers)
+├── viva_superpowers/      # Python package (schemas, visualizations, helpers)
+│                          #   (the wheel force-includes plugins/viva/skills here)
 ├── tests/                 # pytest suite for the Python package
-├── docs/
-│   ├── concepts/          # canonical data-model docs (THIS ENTRY POINT)
-│   ├── conventions/       # authoritative spec conventions
-│   └── references/        # PDF references (papers)
+├── benchmarks/            # model-building benchmark suites
 └── scripts/               # ops scripts (audit-pbg-repo, update-scaffold-snapshot)
 ```
 
@@ -114,6 +124,6 @@ this repo — that would recreate the fork the extraction removed.
 
 ## When in doubt
 
-- **What does this concept mean?** → `docs/concepts/vivarium-workbench-model.md`.
-- **How is a composite/generator/etc. structured?** → `docs/conventions/`.
+- **What does this concept mean?** → `plugins/viva/docs/concepts/vivarium-workbench-model.md`.
+- **How is a composite/generator/etc. structured?** → `plugins/viva/docs/conventions/`.
 - **What's the right endpoint to call?** → the concept map's API tables.

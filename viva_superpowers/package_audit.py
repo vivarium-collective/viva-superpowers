@@ -58,7 +58,7 @@ def _check_pypi(name: str) -> tuple[str, str]:
         if e.code == 404:
             return "WARN", (
                 "NOT published on PyPI — recommend publishing; "
-                "see docs/conventions/distribution.md"
+                "see plugins/viva/docs/conventions/distribution.md"
             )
         return "WARN", f"PyPI check failed: HTTP {e.code}"
     except Exception as e:
@@ -221,7 +221,7 @@ def audit_repo(repo_path: Path, run_install: bool = True) -> AuditReport:
             status,
             detail,
             fix=(
-                "See docs/conventions/distribution.md for trusted-publishing setup"
+                "See plugins/viva/docs/conventions/distribution.md for trusted-publishing setup"
                 if status == "WARN" else ""
             ),
         )

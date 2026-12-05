@@ -11,8 +11,8 @@ silently broken and the migration goes back to being orphaned plumbing.
 """
 from pathlib import Path
 
-STUDY_SKILL = Path(__file__).resolve().parent.parent / "skills" / "study" / "SKILL.md"
-REPORT_SKILL = Path(__file__).resolve().parent.parent / "skills" / "report" / "SKILL.md"
+STUDY_SKILL = Path(__file__).resolve().parent.parent / "plugins" / "viva" / "skills" / "study" / "SKILL.md"
+REPORT_SKILL = Path(__file__).resolve().parent.parent / "plugins" / "viva" / "skills" / "report" / "SKILL.md"
 
 
 def _doc(skill_md: Path) -> str:

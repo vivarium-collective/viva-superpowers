@@ -14,7 +14,7 @@ cite-bands was folded into /tests (skills/tests/SKILL.md,
 """
 from pathlib import Path
 
-SKILL = Path(__file__).resolve().parent.parent / "skills" / "tests" / "SKILL.md"
+SKILL = Path(__file__).resolve().parent.parent / "plugins" / "viva" / "skills" / "tests" / "SKILL.md"
 
 
 def test_skill_mentions_citation_gaps_surface():

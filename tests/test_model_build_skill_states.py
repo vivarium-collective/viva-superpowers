@@ -15,7 +15,7 @@ import pytest
 
 from viva_superpowers import loop_state as ls
 
-_SKILL = Path(__file__).resolve().parents[1] / "skills" / "model-build" / "SKILL.md"
+_SKILL = Path(__file__).resolve().parents[1] / "plugins" / "viva" / "skills" / "model-build" / "SKILL.md"
 
 
 @pytest.fixture

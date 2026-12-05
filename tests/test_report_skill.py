@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pytest
 
-_SKILL = Path(__file__).resolve().parents[1] / "skills" / "report" / "SKILL.md"
+_SKILL = Path(__file__).resolve().parents[1] / "plugins" / "viva" / "skills" / "report" / "SKILL.md"
 
 
 @pytest.fixture

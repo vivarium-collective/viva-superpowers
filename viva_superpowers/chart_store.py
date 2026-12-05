@@ -1,6 +1,6 @@
 """Run-tagged chart store + auto-prune of superseded-run charts.
 
-The recurring #1 expert friction (see ``v2e-invest`` docs/conventions/
+The recurring #1 expert friction (see ``v2e-invest`` plugins/viva/docs/conventions/
 expert-feedback-friction-analysis.md): a study's report renders EVERY chart
 file in its ``charts/`` dir (the dashboard's
 ``study_charts.discover_static_study_charts`` globs ``*.svg|png|gif``

@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SKILLS = REPO_ROOT / "skills"
+SKILLS = REPO_ROOT / "plugins" / "viva" / "skills"
 
 
 def _skill(name: str) -> str:
@@ -83,7 +83,7 @@ def test_pbg_investigation_documents_branch_worktree_equivalence():
 
 
 def test_concept_doc_documents_investigation_branch_worktree():
-    p = REPO_ROOT / "docs" / "concepts" / "vivarium-workbench-model.md"
+    p = REPO_ROOT / "plugins" / "viva" / "docs" / "concepts" / "vivarium-workbench-model.md"
     text = p.read_text()
     assert "Investigation ≡ branch ≡ worktree" in text, (
         "Concept doc must document the 1:1 slug/branch/worktree convention."
