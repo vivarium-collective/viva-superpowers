@@ -10,8 +10,7 @@ For **computational biologists** who want their models to be reusable, recombina
 
 You talk biology; Claude writes the typed plumbing. From inside [Claude Code](https://claude.com/claude-code):
 
-    /plugin marketplace add vivarium-collective/viva-superpowers
-    /plugin install viva-superpowers
+    /plugin install viva --marketplace vivarium-collective/viva-superpowers
     /reload-plugins
     pip install viva-superpowers        # the Python helpers the skills call
 
@@ -29,17 +28,17 @@ Two parts — the Claude Code plugin (the skills) and the Python package the ski
 
     # 1. Plugin (from inside Claude Code)
     /plugin marketplace add vivarium-collective/viva-superpowers
-    /plugin install viva-superpowers
+    /plugin install viva@viva-superpowers      # the plugin is named `viva`
     /reload-plugins
 
     # 2. Python package
     pip install viva-superpowers
 
-Verify with `/help` — the `viva:` skills should be listed. For local development, point Claude at a working tree with `claude --plugin-dir /path/to/viva-superpowers` and `pip install -e .`.
+The plugin's name is **`viva`** (the repo/marketplace is `viva-superpowers`), so install it as `viva@viva-superpowers` — or do both steps at once with `/plugin install viva --marketplace vivarium-collective/viva-superpowers`. Verify with `/help` — the `viva:` skills should be listed. For local development, point Claude at a working tree with `claude --plugin-dir /path/to/viva-superpowers` and `pip install -e .`.
 
 ### In the Claude app (desktop)
 
-The plugin also installs straight from the Claude desktop app — the marketplace lives on GitHub, no separate hosting needed. Go to **Customize → Plugins → Add → Add marketplace → Add from a repository**, enter `vivarium-collective/viva-superpowers`, then install the **viva-superpowers** plugin from it. The `viva:` skills then load in that app the same way they do in Claude Code.
+The plugin also installs straight from the Claude desktop app — the marketplace lives on GitHub, no separate hosting needed. Go to **Customize → Plugins → Add → Add marketplace → Add from a repository**, enter `vivarium-collective/viva-superpowers`, then install the **viva** plugin from it (it's named `viva`, not `viva-superpowers`). The `viva:` skills then load in that app the same way they do in Claude Code.
 
 > **Chat vs. Claude Code.** Most `viva:` skills drive a local dashboard server, so they run fully in **Claude Code** (or any surface with a long-lived local process). In a plain chat session the modeling and authoring skills still help, but anything that needs the running Workbench, a background process, or GovCloud (`viva:workbench`, `viva:remote-run`, `viva:benchmark`, `viva:init`) is Claude Code-only. See the docs page [Using viva in chat](https://vivarium-collective.github.io/viva-docs/using-in-chat/) for the per-skill matrix.
 
