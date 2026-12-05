@@ -128,3 +128,16 @@ This stage has no prereqs. If a partial scaffold exists, ask: delete-and-retry, 
   the dashboard's data model and `/api/*` endpoints. Read this to understand what
   `workspace.yaml`, study files, and expert-doc entries must contain before the
   dashboard can render them correctly.
+## In a chat session (Claude Science)
+
+This skill creates files (a workspace, or a wrapped-simulator repo), which works in
+a chat session as well as in Claude Code — but the interactive dashboard view of
+the result needs the Workbench, i.e. Claude Code (`viva:workbench start`). In chat:
+
+- **Install with the package tool, not Bash/pip.** If Claude Science's package tool
+  is available, use it to install `viva-superpowers`, `process-bigraph`,
+  `bigraph-schema` (and the workspace's own package) so the work is captured in the
+  session's notebook and export trail; fall back to `pip` only if there is no
+  package tool.
+- **Use a workspace-local `.venv/`**, never `sudo` or a global install.
+- To build, run, and inspect the result interactively, continue in Claude Code.
