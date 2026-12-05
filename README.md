@@ -37,6 +37,12 @@ Two parts — the Claude Code plugin (the skills) and the Python package the ski
 
 Verify with `/help` — the `viva:` skills should be listed. For local development, point Claude at a working tree with `claude --plugin-dir /path/to/viva-superpowers` and `pip install -e .`.
 
+### In the Claude app (desktop)
+
+The plugin also installs straight from the Claude desktop app — the marketplace lives on GitHub, no separate hosting needed. Go to **Customize → Plugins → Add → Add marketplace → Add from a repository**, enter `vivarium-collective/viva-superpowers`, then install the **viva-superpowers** plugin from it. The `viva:` skills then load in that app the same way they do in Claude Code.
+
+> **Chat vs. Claude Code.** Most `viva:` skills drive a local dashboard server, so they run fully in **Claude Code** (or any surface with a long-lived local process). In a plain chat session the modeling and authoring skills still help, but anything that needs the running Workbench, a background process, or GovCloud (`viva:workbench`, `viva:remote-run`, `viva:benchmark`, `viva:init`) is Claude Code-only. See the docs page [Using viva in chat](https://vivarium-collective.github.io/viva-docs/using-in-chat/) for the per-skill matrix.
+
 > Maintainers only: a few rigor features (band provenance) also need **investigation-contracts**, which isn't on PyPI yet — install it editable: `pip install -e /path/to/investigation-contracts`. Everyday modeling doesn't require it.
 
 ## Getting Started
