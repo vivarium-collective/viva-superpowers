@@ -1,6 +1,6 @@
 ---
 name: remote-run
-description: Use when running a workspace composite remotely on viva-api (the GovCloud simulation backend) — via the vivarium-workbench remote-run flow or the API directly, instead of locally. Covers connecting, choosing the run path (generic compose/run_pbg vs the legacy comparison view), submit params, the emit/store model, how a data-prep pipeline that is itself a composite dissolves cache-provisioning, and the API gotchas that each cost real debugging time. Claude Code-only — it needs GovCloud credentials and network access to viva-api that a plain chat session does not have.
+description: "Use when running a workspace composite remotely on viva-api (the GovCloud simulation backend) — via the vivarium-workbench remote-run flow or the API directly, instead of locally. Covers connecting, the run path, submit params, the emit/store model, and the API gotchas. Claude Code-only — it needs GovCloud credentials and network access to viva-api that a plain chat session does not have."
 user-invocable: true
 allowed-tools: Bash(*) Read
 argument-hint: connect | submit | status | fetch  (or just read it as a runbook)

@@ -1,6 +1,6 @@
 ---
 name: orient
-description: "Use at the start of any Vivarium / process-bigraph work, and whenever the user mentions Vivarium, viva-superpowers, process-bigraph, bigraph-schema, a composite or Composite, a Study/Investigation, or building, wrapping, composing, or running a simulation model — orients you to the viva: skills, the arc from a research question to generated, gated study content, and the two preconditions every skill assumes. Auto-injected at session start in Claude Code; in a plain chat session the session-start hook does not run, so invoke it yourself at the first mention of this work."
+description: "Use at the start of any Vivarium / process-bigraph work, and whenever the user mentions Vivarium, process-bigraph, bigraph-schema, a composite, or a Study — or asks to build, wrap, compose, or run a simulation model. Orients you to the viva: skills and the two preconditions every skill assumes. Auto-injected in Claude Code; in a plain chat session the session-start hook does not run, so invoke it yourself."
 ---
 
 <SUBAGENT-STOP>
@@ -81,10 +81,3 @@ pre-registration, held-out, conservation): `docs/conventions/rigor-checklist.md`
 | "I'll hand-write the findings / verdict / result" | They're DERIVED from the run — generate them (`findings --auto`, `set-verdicts`), don't paraphrase. |
 | "I'll read/edit the study YAML directly" / "I'll curl the API" | Use the skill — direct edits skip canonicalization, provenance, and the right endpoint. |
 | "The server's probably up" | Verify `.pbg/server/` first, or `/workbench start`. |
-
-## Reference docs
-
-Background and current reference for this skill in the Vivarium Users Guide:
-
-- [Start here](https://vivarium-collective.github.io/viva-docs/start-here/)
-- [Skill reference](https://vivarium-collective.github.io/viva-docs/reference/skills/)

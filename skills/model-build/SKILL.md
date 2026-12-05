@@ -1,6 +1,6 @@
 ---
 name: model-build
-description: Use when an open-ended study question should be turned into a validated model by an autonomous loop — authors acceptance-criteria Tests, audits their sufficiency, SELECTs where the model comes from (reuse / compose / build-new, under a sourcing audit), locks them, then builds/runs/evaluates and iterates the MODEL (never the locked Tests) until the severity gate passes or gives up honestly. Drives the agentic model-building protocol. Also triggers on plain research questions like "is X true?", "build a validated model of X", "test whether …", or a whole-cell/multiscale goal such as "E. coli whole-cell".
+description: "Use when an open-ended study question should be turned into a validated model by an autonomous loop — authors acceptance-criteria Tests, SELECTs where the model comes from (reuse / compose / build-new), locks them, then iterates the model (never the locked Tests) until the severity gate passes or gives up honestly. Also triggers on plain questions like \"is X true?\", \"build a validated model of X\", or \"E. coli whole-cell\"."
 user-invocable: true
 allowed-tools: Bash(*) Read Write Edit
 argument-hint: <study-slug> [--question "<text>"] [--max-iterations N] [--autonomous]
