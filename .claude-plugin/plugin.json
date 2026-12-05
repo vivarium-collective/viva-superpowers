@@ -13,5 +13,15 @@
     "simulation",
     "systems-biology",
     "research-workflow"
-  ]
+  ],
+  "network": {
+    "hosts": [
+      "127.0.0.1",
+      "localhost",
+      "github.com",
+      "pypi.org",
+      "files.pythonhosted.org",
+      "cdn.plot.ly"
+    ]
+  }
 }
