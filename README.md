@@ -42,7 +42,7 @@ The plugin also installs straight from the Claude desktop app — the marketplac
 
 > **Chat vs. Claude Code.** Most `viva:` skills drive a local dashboard server, so they run fully in **Claude Code** (or any surface with a long-lived local process). In a plain chat session the modeling and authoring skills still help, but anything that needs the running Workbench, a background process, or GovCloud (`viva:workbench`, `viva:remote-run`, `viva:benchmark`, `viva:init`) is Claude Code-only. See the docs page [Using viva in chat](https://vivarium-collective.github.io/viva-docs/using-in-chat/) for the per-skill matrix.
 
-> Maintainers only: a few rigor features (band provenance) also need **investigation-contracts**, which isn't on PyPI yet — install it editable: `pip install -e /path/to/investigation-contracts`. Everyday modeling doesn't require it.
+> Maintainers only: a few rigor features (band provenance) also need **investigation-contracts** — `pip install investigation-contracts` (it's on PyPI, and `vivarium-workbench` already resolves it). Everyday modeling doesn't require it.
 
 ## Getting Started
 
