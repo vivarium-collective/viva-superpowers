@@ -1,6 +1,6 @@
 ---
 name: remote-run
-description: Use when running a workspace composite remotely on viva-api (the GovCloud simulation backend) — via the vivarium-workbench remote-run flow or the API directly, instead of locally. Covers connecting, choosing the run path (generic compose/run_pbg vs the legacy comparison view), submit params, the emit/store model, how a data-prep pipeline that is itself a composite dissolves cache-provisioning, and the API gotchas that each cost real debugging time.
+description: "Use when running a workspace composite remotely on viva-api (the GovCloud simulation backend) — via the vivarium-workbench remote-run flow or the API directly, instead of locally. Covers connecting, the run path, submit params, the emit/store model, and the API gotchas. Claude Code-only — it needs GovCloud credentials and network access to viva-api that a plain chat session does not have."
 user-invocable: true
 allowed-tools: Bash(*) Read
 argument-hint: connect | submit | status | fetch  (or just read it as a runbook)
@@ -198,3 +198,10 @@ behavior, a guessed param). So:
 - [`/run`](../run/SKILL.md) — local composite smoke-test (the fast, offline sibling).
 - [`/workbench`](../workbench/SKILL.md) — the interactive dashboard server a human drives.
 - `vivarium-workbench` `docs/dashboard-api-vs-viva-api.md` — the local-API ↔ viva-api boundary.
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [HTTP API reference](https://vivarium-collective.github.io/viva-docs/reference/http-api/)
+- [Install & deploy](https://vivarium-collective.github.io/viva-docs/reference/install-and-deploy/)

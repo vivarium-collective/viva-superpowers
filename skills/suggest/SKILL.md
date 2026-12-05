@@ -64,3 +64,9 @@ Tailor the bullets to the commits — e.g., if commits added datasets, mention "
 - Don't commit anything — the dashboard handles git via the active-branch workstream
 - If the request file doesn't exist, report it and abort
 - If `kind` is something other than the three above, abort with a clear message
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Skill reference](https://vivarium-collective.github.io/viva-docs/reference/skills/)

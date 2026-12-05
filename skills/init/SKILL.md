@@ -1,6 +1,6 @@
 ---
 name: init
-description: Use when setting up a machine so Claude can invoke the /* skills — a one-shot per-machine install of the skills into ~/.claude/skills/.
+description: Use when setting up a machine so Claude can invoke the /* skills — a one-shot per-machine install of the skills into ~/.claude/skills/. Claude Code-only — it writes to the local ~/.claude/skills/ directory on the machine.
 user-invocable: true
 allowed-tools: Bash(*) Read Write
 argument-hint: (no args)
@@ -38,3 +38,9 @@ done
 Verify in any conversation: run `/catalog`; if the slash command resolves,
 install worked. If "skill not found", restart the conversation to refresh the
 skills cache.
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Skill reference](https://vivarium-collective.github.io/viva-docs/reference/skills/)

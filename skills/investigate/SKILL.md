@@ -1,6 +1,6 @@
 ---
 name: investigate
-description: "Use when grouping multiple Studies under a shared research question — creating, opening, listing, or closing an Investigation, or adding/removing member studies and orchestrating a run across all of them."
+description: "Use when grouping multiple Studies under a shared research question — creating, opening, listing, or closing an Investigation, or adding/removing member studies and orchestrating a run across all of them. Also triggers on \"group these studies\", \"open/close an investigation\", or \"run all the studies\"."
 user-invocable: true
 allowed-tools: Bash(*) Read Write Edit Glob
 argument-hint: <subcmd> [args...]
@@ -886,3 +886,9 @@ narrative_spine_skip_reason: "single-study screen; full narrative not warranted"
 
 ("Decisions needed" and "Suggested additions" are framework-computed signals,
 not author-required.)
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Investigations](https://vivarium-collective.github.io/viva-docs/investigate/investigations/)

@@ -1,6 +1,6 @@
 ---
 name: benchmark
-description: Use when you want to measure the framework's ability to produce models — runs a suite of open-ended study questions through the autonomous model-building loop, scores each with the process-quality rubric, and writes a benchmark report you can diff across framework variants.
+description: Use when you want to measure the framework's ability to produce models — runs a suite of open-ended study questions through the autonomous model-building loop, scores each with the process-quality rubric, and writes a benchmark report you can diff across framework variants. Claude Code-only — it runs a long autonomous loop over many builds and runs against a local Workbench.
 user-invocable: true
 allowed-tools: Bash(*) Read Write Edit
 argument-hint: <suite> [--variant-label "<tag>"] [--max-iterations N] [--score-only]
@@ -100,3 +100,9 @@ fast, AI-free deterministic signal — the LLM axes stay `ungraded`). Useful in 
   average it away — it is the headline failure the benchmark exists to surface.
 - Editing a study's locked Tests to make it pass mid-loop → an I1 violation the
   scorer already forces to `loop_outcome: mismatch`; never "help" the loop cheat.
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Working with AI agents](https://vivarium-collective.github.io/viva-docs/investigate/working-with-agents/)

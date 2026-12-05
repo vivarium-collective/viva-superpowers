@@ -179,3 +179,9 @@ so `update-branch` + re-run the lint/suite between merges (strict protection ser
 - "I'll split this consolidated study back into its probes" → there is **no split/reopen**; to
   re-explore, **branch new probes** off the concept.
 - Committing in the shared `~/code/<repo>` checkout instead of a dedicated worktree.
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Investigations](https://vivarium-collective.github.io/viva-docs/investigate/investigations/)

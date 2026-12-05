@@ -1,6 +1,6 @@
 ---
 name: catalog
-description: Use when the user wants to browse the workspace module catalog, or install or uninstall a workspace module — checking what's installed/available, adding a curated package to a workspace, or removing one.
+description: Use when the user wants to browse the workspace module catalog, or install or uninstall a workspace module — checking what's installed/available, adding a curated package to a workspace, or removing one. Also triggers on "what simulators/modules are available?", "install viva-cobra" (or another package), or "add a solver to my workspace".
 user-invocable: true
 allowed-tools: Bash(*) Read
 argument-hint: "[list | install <pkg> | uninstall <pkg>]"
@@ -149,3 +149,10 @@ Skills (11):
 
 - For an external `viva-*` repo audit (NOT a workspace module), use the
   maintainer script `python scripts/audit-pbg-repo.py <repo>`.
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Module catalog](https://vivarium-collective.github.io/viva-docs/catalog/)
+- [Ecosystem map](https://vivarium-collective.github.io/viva-docs/catalog/map/)

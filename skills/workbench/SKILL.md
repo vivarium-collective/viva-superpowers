@@ -1,6 +1,6 @@
 ---
 name: workbench
-description: Use when the interactive vivarium-workbench dashboard server needs to be started, stopped, checked, opened in a browser, or restarted — the server every dashboard-touching skill and the study reports depend on.
+description: Use when the interactive vivarium-workbench dashboard server needs to be started, stopped, checked, opened in a browser, or restarted — the server every dashboard-touching skill and the study reports depend on. Claude Code-only — it manages a long-lived local server process, which a plain chat session cannot keep alive.
 user-invocable: true
 allowed-tools: Bash(*) Read Write
 argument-hint: start|stop|status|open|restart [--port N] [--browser] [--investigation SLUG]
@@ -195,3 +195,10 @@ workspaces as tabs off a single running workbench.
 Stage skills should NOT auto-start the workbench — it's user-facing UI, not part of
 any stage's lifecycle. Invoke `/workbench` only when the user wants to look at
 results, drive runs, or download reports.
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Workspaces & the Workbench](https://vivarium-collective.github.io/viva-docs/investigate/workspaces-and-workbench/)
+- [Install & deploy](https://vivarium-collective.github.io/viva-docs/reference/install-and-deploy/)

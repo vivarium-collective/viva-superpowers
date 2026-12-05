@@ -1,6 +1,6 @@
 ---
 name: explore
-description: Use when you need read-only answers about the workspace knowledge graph without running anything — the engine's closure/crank readout (the 5 closure states + the ranked frontier of what needs a decision next), the AC→study gating matrix and unlinked-AC gaps, which studies cite a source, which findings measure an observable, a study's prerequisite DAG, the ranked "decisions needed" list for an investigation, or a quick workspace/server/git status check.
+description: "Use when you need read-only answers about the workspace knowledge graph without running anything — the engine's closure/crank readout, the AC→study gating matrix and unlinked-AC gaps, which studies cite a source, which findings measure an observable, or a study's prerequisite DAG. Also triggers on \"what's the status?\", \"what needs deciding next?\", or \"show me the graph\"."
 user-invocable: true
 allowed-tools: Bash(*) Read
 argument-hint: status | closure <inv> | decisions <inv> | ac-gaps <inv> | source <key> | finding-by-observable | dag <inv> | observable <tok> | composite <id>
@@ -461,3 +461,9 @@ print("used by studies:", ", ".join(d["used_by_studies"]) or "(none)")
   importable in the workspace venv (a stale install fails the crank — see
   `docs/conventions/discovery-crank.md`).
 - Run from the workspace root (the preamble walks up to find it).
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Workspaces & the Workbench](https://vivarium-collective.github.io/viva-docs/investigate/workspaces-and-workbench/)

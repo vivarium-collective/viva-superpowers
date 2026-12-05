@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "viva",
-      "description": "Claude Code plugin for building process-bigraph research projects: wrap simulators as composable process-bigraph units, compose them into larger models, and organize the work into research workspaces with a dashboard and HTML reports.",
+      "description": "Build and validate multiscale simulation models with Claude. Wrap any simulator — ODE, FBA, spatial, or agent-based — as a reusable process-bigraph component, compose components into larger models, and turn a research question into a gated, reproducible study with figures and shareable reports. The schema, packaging, registry, and report boilerplate is written for you. Richest in Claude Code (drives a local dashboard); the modeling and authoring skills also work in a plain chat session.",
       "version": "0.31.0",
       "source": "./",
       "author": {

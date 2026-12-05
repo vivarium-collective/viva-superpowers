@@ -153,3 +153,9 @@ actually run them.
   outcome defeats the point.
 - **A demonstration investigation is not a hypothesis test.** Steering it toward
   "exposition / showcase" shapes exposition; it does not license invented findings.
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Working with AI agents](https://vivarium-collective.github.io/viva-docs/investigate/working-with-agents/)

@@ -1,6 +1,6 @@
 ---
 name: workspace
-description: "Use when starting new process-bigraph modeling work and no workspace exists yet — bootstrapping a fresh research workspace by branching off an upstream model repo, cloning the template standalone, or promoting an existing git checkout in place."
+description: "Use when starting new process-bigraph modeling work and no workspace exists yet — bootstrapping a fresh research workspace by branching off an upstream model repo, cloning the template standalone, or promoting an existing git checkout in place. Also triggers on plain requests like \"start a new model\", \"set up a modeling project/workspace\", or \"build a multiscale model from scratch\"."
 user-invocable: true
 allowed-tools: Bash(*) Read Write Edit Glob
 argument-hint: <workspace-name> [target-dir] [--upstream <repo>] [--branch <name>] [--in-place]
@@ -128,3 +128,23 @@ This stage has no prereqs. If a partial scaffold exists, ask: delete-and-retry, 
   the dashboard's data model and `/api/*` endpoints. Read this to understand what
   `workspace.yaml`, study files, and expert-doc entries must contain before the
   dashboard can render them correctly.
+## In a chat session (Claude Science)
+
+This skill creates files (a workspace, or a wrapped-simulator repo), which works in
+a chat session as well as in Claude Code — but the interactive dashboard view of
+the result needs the Workbench, i.e. Claude Code (`viva:workbench start`). In chat:
+
+- **Install with the package tool, not Bash/pip.** If Claude Science's package tool
+  is available, use it to install `viva-superpowers`, `process-bigraph`,
+  `bigraph-schema` (and the workspace's own package) so the work is captured in the
+  session's notebook and export trail; fall back to `pip` only if there is no
+  package tool.
+- **Use a workspace-local `.venv/`**, never `sudo` or a global install.
+- To build, run, and inspect the result interactively, continue in Claude Code.
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Workspaces & the Workbench](https://vivarium-collective.github.io/viva-docs/investigate/workspaces-and-workbench/)
+- [Install & deploy](https://vivarium-collective.github.io/viva-docs/reference/install-and-deploy/)

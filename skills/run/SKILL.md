@@ -1,6 +1,6 @@
 ---
 name: run
-description: Use when the user wants to smoke-test a composite from the workspace catalog directly — run it for N steps and see what observables it emits — without creating or touching a Study.
+description: Use when the user wants to smoke-test a composite from the workspace catalog directly — run it for N steps and see what observables it emits — without creating or touching a Study. Also triggers on "run this composite", "simulate it for N steps", or "what does this model emit?".
 user-invocable: true
 allowed-tools: Bash(*) Read
 argument-hint: <composite-id> [--steps N] [--emit p1,p2,...]
@@ -141,3 +141,28 @@ observables (3):
 
 Next: /workbench open --composite viva_chromosome_rep1.composites.dnaa-binding  to inspect in the dashboard
 ```
+## In a chat session (Claude Science — no running server)
+
+This skill normally talks to a running Workbench (via `.pbg/server/server-info`),
+which a plain chat session can't keep alive. With no server reachable, don't give
+up — take the library / no-server path:
+
+- **Install as a library, not with Bash/pip.** If Claude Science's package tool is
+  available, use it to add `viva-superpowers`, `process-bigraph`, `bigraph-schema`,
+  and the workspace's own package, so the work shows up in the session's notebook
+  and export trail. Use plain `pip` only if no package tool exists.
+- **Operate on files directly.** `study.yaml` and the rest of the workspace are
+  plain files — read and edit them directly instead of through the dashboard API.
+- **Run and render headless.** Use the Workbench CLI against the workspace rather
+  than the server: `vwb run` / `vwb smoke` to execute, and
+  `vivarium-workbench-publish --workspace . --out <dir>` to render a static HTML
+  report bundle. Publish that HTML as an artifact for the user.
+- If none of that is available, say so plainly and point the user at Claude Code
+  with `viva:workbench start`.
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Composites & wiring](https://vivarium-collective.github.io/viva-docs/compute/composites-and-wiring/)
+- [Emitters](https://vivarium-collective.github.io/viva-docs/compute/emitters/)

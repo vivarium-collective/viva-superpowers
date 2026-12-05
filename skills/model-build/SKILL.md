@@ -1,6 +1,6 @@
 ---
 name: model-build
-description: Use when an open-ended study question should be turned into a validated model by an autonomous loop — authors acceptance-criteria Tests, audits their sufficiency, SELECTs where the model comes from (reuse / compose / build-new, under a sourcing audit), locks them, then builds/runs/evaluates and iterates the MODEL (never the locked Tests) until the severity gate passes or gives up honestly. Drives the agentic model-building protocol.
+description: "Use when an open-ended study question should be turned into a validated model by an autonomous loop — authors acceptance-criteria Tests, SELECTs where the model comes from (reuse / compose / build-new), locks them, then iterates the model (never the locked Tests) until the severity gate passes or gives up honestly. Also triggers on plain questions like \"is X true?\", \"build a validated model of X\", or \"E. coli whole-cell\"."
 user-invocable: true
 allowed-tools: Bash(*) Read Write Edit
 argument-hint: <study-slug> [--question "<text>"] [--max-iterations N] [--autonomous]
@@ -205,3 +205,28 @@ serially:
 - The audit still `fail` but you locked anyway → you skipped the AUDIT gate.
 - Locking a model whose `sourcing_gate` is `fail` (source_fit mismatch / reinvention) → you skipped the SELECT gate.
 - Building a new module when a catalogued one already covers `requires` → `reinvention` mismatch; reuse it instead.
+## In a chat session (Claude Science — no running server)
+
+This skill normally talks to a running Workbench (via `.pbg/server/server-info`),
+which a plain chat session can't keep alive. With no server reachable, don't give
+up — take the library / no-server path:
+
+- **Install as a library, not with Bash/pip.** If Claude Science's package tool is
+  available, use it to add `viva-superpowers`, `process-bigraph`, `bigraph-schema`,
+  and the workspace's own package, so the work shows up in the session's notebook
+  and export trail. Use plain `pip` only if no package tool exists.
+- **Operate on files directly.** `study.yaml` and the rest of the workspace are
+  plain files — read and edit them directly instead of through the dashboard API.
+- **Run and render headless.** Use the Workbench CLI against the workspace rather
+  than the server: `vwb run` / `vwb smoke` to execute, and
+  `vivarium-workbench-publish --workspace . --out <dir>` to render a static HTML
+  report bundle. Publish that HTML as an artifact for the user.
+- If none of that is available, say so plainly and point the user at Claude Code
+  with `viva:workbench start`.
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Working with AI agents](https://vivarium-collective.github.io/viva-docs/investigate/working-with-agents/)
+- [Rigor & the evidence engine](https://vivarium-collective.github.io/viva-docs/investigate/rigor-and-evidence/)

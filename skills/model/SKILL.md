@@ -1,10 +1,6 @@
 ---
 name: model
-description: >
-  Use when wrapping any simulation tool (ODE/FBA/particle/spatial solver, binary, or library) as a
-  process-bigraph Step/Process, or composing wrapped simulators into a Composite — including when
-  the build looks hard or you are tempted to reimplement or mock it instead of bridging the real
-  tool. Modes and fidelity rules are in the skill body.
+description: "Use when wrapping any simulation tool (ODE/FBA/particle/spatial solver, binary, or library) as a process-bigraph Step/Process, or composing wrapped simulators into a Composite — bridging the real tool, not a reimplementation or mock. Modes and fidelity rules are in the body. Also triggers on \"wrap an ODE or FBA solver\", \"turn this simulator into a process\", \"make a model of X\", or \"compose these simulators\"."
 user-invocable: true
 allowed-tools: Bash(*) Read Write Edit Glob Grep Agent WebFetch WebSearch
 effort: high
@@ -331,3 +327,24 @@ that builds, runs, renders an interactive viz, and logs to
 `.pbg/runs.jsonl`; publish the read-only bundle. Full step-by-step +
 `run.py` template in **reference.md**.
 
+## In a chat session (Claude Science)
+
+This skill creates files (a workspace, or a wrapped-simulator repo), which works in
+a chat session as well as in Claude Code — but the interactive dashboard view of
+the result needs the Workbench, i.e. Claude Code (`viva:workbench start`). In chat:
+
+- **Install with the package tool, not Bash/pip.** If Claude Science's package tool
+  is available, use it to install `viva-superpowers`, `process-bigraph`,
+  `bigraph-schema` (and the workspace's own package) so the work is captured in the
+  session's notebook and export trail; fall back to `pip` only if there is no
+  package tool.
+- **Use a workspace-local `.venv/`**, never `sudo` or a global install.
+- To build, run, and inspect the result interactively, continue in Claude Code.
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Processes & Steps](https://vivarium-collective.github.io/viva-docs/compute/processes-and-steps/)
+- [Composites & wiring](https://vivarium-collective.github.io/viva-docs/compute/composites-and-wiring/)
+- [Process contracts](https://vivarium-collective.github.io/viva-docs/compute/process-contracts/)

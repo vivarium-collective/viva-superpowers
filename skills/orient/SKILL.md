@@ -1,6 +1,6 @@
 ---
 name: orient
-description: Use when starting any viva-superpowers session or workspace task — orients you to the /* skills, the one automated arc from a research question to generated, gated study content, and the two preconditions every skill assumes. Auto-injected at session start; not a command to run.
+description: "Use at the start of any Vivarium / process-bigraph work, and whenever the user mentions Vivarium, process-bigraph, bigraph-schema, a composite, or a Study — or asks to build, wrap, compose, or run a simulation model. Orients you to the viva: skills and the two preconditions every skill assumes. Auto-injected in Claude Code; in a plain chat session the session-start hook does not run, so invoke it yourself."
 ---
 
 <SUBAGENT-STOP>

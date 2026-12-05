@@ -1,6 +1,6 @@
 ---
 name: viz
-description: Use when a study finding, run result, or composite state would be clearer as a figure — or when a study has runs but no attached Visualization.
+description: Use when a study finding, run result, or composite state would be clearer as a figure — or when a study has runs but no attached Visualization. Also triggers on "plot/chart this", "make a figure", or "visualize the run".
 user-invocable: true
 allowed-tools: Bash(*) Read Write Edit
 argument-hint: <visualization-name>
@@ -221,3 +221,9 @@ class DnaATrajectory(Visualization):
             + ', {responsive:true, displayModeBar:false});</script>'
         )}
 ```
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Analyses, visualizations & report cards](https://vivarium-collective.github.io/viva-docs/investigate/analyses-visualizations-report-cards/)

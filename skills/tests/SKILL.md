@@ -1,6 +1,6 @@
 ---
 name: tests
-description: Use when authoring, enriching, running, auditing, or citing evidence for a study's Tests — the graded report cards that compile a run into a pass/fail verdict AND a signed margin an agent reads to drive iterative model building. Covers scaffolding a TestStep, grading checks into cited bands, running for the report + diff, auditing Tests-sufficiency before a lock, citing acceptance-band provenance, and biology-forward finding authoring.
+description: "Use when authoring, enriching, running, auditing, or citing evidence for a study's Tests — the graded report cards that compile a run into a pass/fail verdict AND a signed margin an agent reads to drive model building. Covers scaffolding a TestStep, grading checks into cited bands, running for the report + diff, and auditing Tests-sufficiency before a lock. Also triggers on \"add acceptance tests\", \"does it match the data?\", or \"grade the run\"."
 user-invocable: true
 allowed-tools: Bash(*) Read Write Edit
 argument-hint: "<author|enrich|run|audit|cite-bands|biology-forward> <study> — see SKILL.md"
@@ -751,3 +751,10 @@ margins trending up. The study dir — spec + tests + `report.json` + `test_diff
 - "Every axis should gate" → only `hard` axes gate; use `directional` for should-improve quantities so a not-yet-calibrated model isn't falsely failed.
 - "This gate passed, so the model is validated" → check its `gate_class`: a post-run threshold is a `regression_pin`, never acceptance evidence (§ Gate discipline).
 - "The surrogate matches, so they're substitutable" → only on a HELD-OUT condition it wasn't tuned on, with DoF vs constraints reported (§ Gate discipline).
+
+## Reference docs
+
+Background and current reference for this skill in the Vivarium Users Guide:
+
+- [Rigor & the evidence engine](https://vivarium-collective.github.io/viva-docs/investigate/rigor-and-evidence/)
+- [Analyses, visualizations & report cards](https://vivarium-collective.github.io/viva-docs/investigate/analyses-visualizations-report-cards/)
