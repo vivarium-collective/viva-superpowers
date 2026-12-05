@@ -113,7 +113,7 @@ compose-api's Auth0 does the heavy lifting; two layers remain, both light:
 | **P1 — local prototype** | `viva-mcp` repo; FastMCP server over `compose-api-client`; `run_simulation` + `simulation_status` + `fetch_results` + `list_simulators` against `compose.cam.uchc.edu`; README + smoke test. | low |
 | **P2 — complete the surface** | `list_simulations` / `cancel`, `trace`/`events`, datasets, registry; typed inputs; result-summarization; map tools from the OpenAPI spec. | low |
 | **P3 — hosted transport** | streamable-HTTP transport; token-passthrough front door; small deploy (reuse compose-api's `kustomize`/K8s patterns) or co-host. | medium — token-passthrough review, not a new auth system |
-| **P4 — surface it** | declare the connector in the `viva` plugin so chat/Claude Science clients pick it up; update the docs chat matrix and each skill's no-server section to prefer the connector when present. | low |
+| **P4 — surface it** | declare the connector in the `viva` plugin so clients pick it up; update the docs chat matrix and each skill's no-server section to prefer the connector when present. **Shipped for stdio (Claude Code + Cowork) via `plugins/viva/.mcp.json` → `uvx viva-mcp`; claude.ai Chat picks it up only after P3 (hosted HTTP).** | low |
 
 P1 is independently useful (works from any MCP client against the live service) and
 de-risks the surface. Because compose-api is already hosted and authed, P3 is far

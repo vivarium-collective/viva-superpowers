@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "viva-mcp": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "viva-mcp==0.1.0"
+      ],
+      "env": {
+        "COMPOSE_API_URL": "https://compose.cam.uchc.edu"
+      }
+    }
+  }
+}
