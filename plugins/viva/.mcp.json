@@ -4,11 +4,24 @@
       "type": "stdio",
       "command": "uvx",
       "args": [
-        "viva-mcp==0.1.0"
+        "viva-mcp==0.1.1"
       ],
       "env": {
         "COMPOSE_API_URL": "https://compose.cam.uchc.edu"
       }
+    },
+    "viva-local": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--with",
+        "fastmcp>=4.0",
+        "vivarium-workbench",
+        "mcp",
+        "--workspace",
+        "."
+      ]
     }
   }
 }

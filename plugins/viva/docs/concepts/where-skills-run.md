@@ -12,7 +12,7 @@ on, then adapt.** Probing is self-correcting; guessing the surface is not.
 | Probe | How | What it means |
 |---|---|---|
 | **Server reachable?** | `.pbg/server/server-info` exists and its URL answers | Yes → the full dashboard skills work. No → `/workbench start`; if it won't stay up, use the headless path below. |
-| **Package tool?** | `uv --version` succeeds | Yes → you can install/sync and run composites. No → wheel-only `pip`; expect a sandbox. |
+| **Package tool?** | a package tool answers — in **Claude Science**, Claude's own **packages** tool; otherwise `uv --version` | Yes → you can install/sync and run composites. No → wheel-only `pip`; expect a sandbox. |
 | **Editable checkouts?** | `python -c "import vivarium_workbench as w; print(w.__file__)"` (repeat for `viva_superpowers`, `discovery_engine`) | A path under `site-packages` is a **pinned** install; a path in a working tree is **editable**. |
 | **Can host a long-lived server?** | after `/workbench start`, `server-info` appears and answers | Yes → the live dashboard (`/explore`, `/viz`). No → the **headless library path**. |
 
@@ -20,6 +20,9 @@ on, then adapt.** Probing is self-correcting; guessing the surface is not.
 
 - **Editable checkouts present** → iterate on the framework in place, and you may
   edit it; **don't clobber it** with a PyPI install over the top.
+- **Installing in Claude Science** → use Claude's own **packages** tool first: it
+  records the install in the session, so the environment stays reproducible. Fall
+  back to `uv` (or wheel-only `pip` in a sandbox) when that tool isn't available.
 - **No server and no package tool** (a hosted sandbox) → use the **headless
   library path**: run with `vwb run` / `vivarium-workbench-publish` and publish the
   report as an artifact. The live-dashboard skills (`/explore`, `/viz`) aren't
