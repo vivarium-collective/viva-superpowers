@@ -16,11 +16,9 @@ through the **vivarium-workbench** dashboard. The `viva:` skills are thin client
 over the `viva_superpowers` helpers and the workbench API. **The workbench is the
 backend — most skills do nothing without it.**
 
-This realizes the **six-stage discovery cycle** — Question → Hypothesize → Model →
-Experiment → Evaluate → Synthesize — on the study lifecycle (Design → Build →
-Simulate → Evaluate → Decide). Each skill serves a stage (and, when it is one, a
-service: Orchestrator · Reasoner · Strategist · Knowledge Base); the full cross-walk
-is [`docs/concepts/skills-and-the-discovery-cycle.md`](../../docs/concepts/skills-and-the-discovery-cycle.md).
+Each skill serves a stage of the **six-stage discovery cycle** (Question →
+Hypothesize → Model → Experiment → Evaluate → Synthesize); full cross-walk:
+[`skills-and-the-discovery-cycle.md`](../../docs/concepts/skills-and-the-discovery-cycle.md).
 
 ## The Rule
 
@@ -35,6 +33,12 @@ if a skill turns out wrong you needn't use it, but check first and announce
 
 1. A **workspace** (`workspace.yaml` + a `viva_<pkg>/` package). None? → `/workspace`.
 2. The **workbench running** (`.pbg/server/`). Not up? → `/workbench start`.
+
+## Where am I running?
+
+Don't assume the surface (Claude Code, a connected machine, a hosted sandbox) or
+trust env vars — **probe what you can do** (server reachable? `uv`? editable
+checkouts?) and adapt: [`where-skills-run.md`](../../docs/concepts/where-skills-run.md).
 
 ## The arc — a research question → generated study content
 
@@ -70,8 +74,8 @@ question, the tests, and the model; the loop produces the rest.
 | lost / just arrived | `/explore status`, then `/catalog` |
 
 Full skill catalog: `docs/skills.md`. Vocabulary + on-disk shapes:
-`docs/concepts/vivarium-workbench-model.md`. Rigor conventions (gate_class,
-pre-registration, held-out, conservation): `docs/conventions/rigor-checklist.md`.
+`docs/concepts/vivarium-workbench-model.md`. Rigor conventions:
+`docs/conventions/rigor-checklist.md`.
 
 ## Red flags — STOP
 
