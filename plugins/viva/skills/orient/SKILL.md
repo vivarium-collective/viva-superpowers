@@ -34,6 +34,11 @@ if a skill turns out wrong you needn't use it, but check first and announce
 1. A **workspace** (`workspace.yaml` + a `viva_<pkg>/` package). None? → `/workspace`.
 2. The **workbench running** (`.pbg/server/`). Not up? → `/workbench start`.
 
+**No local dashboard (Claude Science / any MCP client)?** Drive the workspace
+through the **viva-local** or hosted **viva-mcp** connector + its `orient` tool,
+not the dashboard — see
+[`where-skills-run.md`](../../docs/concepts/where-skills-run.md).
+
 ## Where am I running?
 
 Don't assume the surface (Claude Code, a connected machine, a hosted sandbox) or
@@ -57,10 +62,6 @@ then  /investigate (group studies) · /harden (rigor)
       · /consolidate (merge settled probes → one multi-arm study)
       · /report (publish) · /benchmark (score the loop)
 ```
-
-**Content is generated, not hand-written:** `findings`, verdicts, `key_metrics`
-and report prose are DERIVED from run outcomes + graded tests. You author the
-question, the tests, and the model; the loop produces the rest.
 
 ## Route by observable state
 

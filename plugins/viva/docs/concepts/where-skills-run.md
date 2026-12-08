@@ -36,3 +36,34 @@ on, then adapt.** Probing is self-correcting; guessing the surface is not.
 The point: a skill doesn't need to know "am I in Claude Science?" — it needs to
 know "is a server here, can I install, are these checkouts editable?" Those are
 answerable on the spot, and they're what actually decide how a skill should run.
+
+## No dashboard: drive the workspace through a connector (Claude Science / MCP)
+
+The `viva:` skills' default path is Claude Code with a running workbench, where
+they drive the dashboard's HTTP API. In **Claude Science** (claude.ai) or any
+other MCP client there is **no local dashboard** — so you drive the *same*
+workspace through an **MCP connector** instead of the dashboard. Two connectors
+expose the same capabilities as MCP tools:
+
+- **viva-local** — offline/local; serves the workspace directly. The workspace
+  ships a `.mcp.json` that declares it, so an MCP client picks it up
+  automatically. To add it by hand (e.g. in Claude Code):
+  `claude mcp add viva-local -- vwb mcp --workspace .`.
+- **viva-mcp** — the hosted connector (wraps compose-api at
+  `compose.cam.uchc.edu`).
+
+Connect one, then call its **`orient`** tool **first** — it returns the
+connector's full playbook, the MCP counterpart of the `viva:orient` skill.
+
+The connector tools are the MCP equivalents of the dashboard skills:
+
+| Capability (dashboard skill) | Connector tools |
+|---|---|
+| Run a composite (`/run`) | `list_composites` · `run_simulation` · `fetch_results` |
+| Studies & investigations (`/study`, `/investigate`) | `list_studies` · `study_detail` · `study_results` · `run_study` · `list_investigations` · `investigation_detail` · `run_investigation` |
+| The discovery loop (`/discover`) | `discovery_status` · `discovery_next` · `discovery_apply` — subject to the same honesty rules (no fabricated numbers, provided-mechanisms-only, interpretation is not evidence) |
+
+**The branch, restated:** workbench running → the dashboard skills (`/explore`,
+`/viz`, `/study`, …); no dashboard (Claude Science / an MCP client) → the
+viva-local or viva-mcp connector + its `orient` tool. Full guide:
+<https://github.com/vivarium-collective/vivarium-workbench/blob/main/docs/claude-science.md>.
