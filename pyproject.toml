@@ -32,7 +32,7 @@ dependencies = [
     # PyPI distribution is `viva-discovery-engine`; the import package stays
     # `discovery_engine`. Pinned to a PyPI semver range (not git branch=main) so
     # installs are coherent and bumps are visible Renovate PRs, not silent drift.
-    "viva-discovery-engine>=0.7,<0.8",
+    "viva-discovery-engine>=0.9.8,<0.10",
 ]
 
 [project.optional-dependencies]
@@ -51,7 +51,7 @@ events = ["investigation-contracts"]
 
 [tool.uv.sources]
 viva-workspace = { git = "https://github.com/vivarium-collective/viva-workspace.git", branch = "main" }
-# viva-discovery-engine: resolves from PyPI (>=0.7,<0.8 -> 0.7.0). The generation
+# viva-discovery-engine: resolves from PyPI (>=0.9.8,<0.10 -> 0.9.8). The generation
 # contract (generation / generation_apply) the filler consumes, the
 # consistent_with_zero evidence grading (DE #43), and the 0.4–0.6 additions
 # (generative cycle, engine-native CLI verbs, linkage relocation, versioned
