@@ -6,10 +6,27 @@ database::
     requests/<id> = {composite, short, params, steps, status: "queued", requested_at}
 
 A connected Claude session drains that queue: it reads the queued requests with the
-``mcp__claude-artifacts__db_*`` tools, marks each ``running``, runs it through the
-workspace's viva-local MCP connector, and writes the result back with this module's
+``mcp__claude-artifacts__db_*`` tools, marks each ``running``, runs it through one of
+the workspace's MCP connectors, and writes the result back with this module's
 :func:`build_result_document`. The database reads/writes are the agent's job (the
 artifact tools); the run and the series->summary reduction are the code here.
+
+**Which connector.** The run target is any ``mcpServers`` entry in the workspace's
+``.mcp.json``, chosen by name and defaulting to ``viva-local``:
+
+* ``viva-local`` (default) — the offline connector. Runs a *named workspace composite*
+  with parameter overrides; this is what ``vivarium_workbench.lib.mcp_client.run_sync``
+  drives (``run_simulation(composite_id=…, steps=…, params=…, wait=True)``).
+* ``viva-mcp`` — the hosted connector fronting compose-api. Honest caveat: its
+  ``run_simulation`` takes a composite *document path*, not a named workspace composite,
+  and authenticated runs need ``COMPOSE_API_TOKEN`` (else anonymous/public). So a
+  named-composite request is **not** a drop-in match for the hosted tool signature —
+  see the skill's "Hosted vs local" note.
+
+:func:`connector_config` reads the chosen ``.mcp.json`` entry and builds the config
+shape ``mcp_client`` already accepts as a ``Connector`` (``_client_target`` passes a
+ready-made config straight through), so the run reuses ``mcp_client.run_sync`` without
+forking it.
 
 :func:`build_result_document` is **pure** — it imports nothing from the workbench and
 does no IO, so it is unit-testable with a synthetic run result. The optional CLI at
@@ -17,15 +34,49 @@ the bottom is the one place that touches the real connector (lazy import), so th
 reducer stays importable even when the ``mcp`` extra is absent.
 
     python -I drain.py WORKSPACE '{"composite": "lotka-volterra", "steps": 20, "params": {"alpha": 1.3}}'
+    python -I drain.py WORKSPACE '<request-json>' --connector viva-mcp
 
 Honesty: every number in the document comes from the run result passed in. Nothing is
 synthesized, extrapolated, or filled in when a run fails.
 """
 from __future__ import annotations
 
+import json
+import os
+from pathlib import Path
 from typing import Any
 
+DEFAULT_CONNECTOR = "viva-local"
+
 MAX_POINTS = 101  # keep each document small; the artifact DB caps document size
+
+
+def connector_config(workspace: str | Path, name: str = DEFAULT_CONNECTOR) -> dict[str, Any]:
+    """The fastmcp ``Client`` config that launches a named ``.mcp.json`` connector.
+
+    This generalizes ``mcp_client.connector_config`` (hardcoded to ``viva-local``) so
+    the drain loop can target any ``mcpServers`` entry — e.g. the hosted ``viva-mcp``
+    connector — without forking the client. The returned shape is exactly what
+    ``mcp_client._client_target`` passes through as a ready-made ``Connector``, so the
+    run still goes through ``mcp_client.run_sync(config, …)``.
+
+    The full process environment is passed through (so proxies, CA bundles and PATH
+    survive into the spawned server), with the entry's own ``env`` layered on top —
+    that is how a hosted connector's ``COMPOSE_API_TOKEN`` in ``.mcp.json`` reaches the
+    server. Raises ``KeyError`` with the available names if ``name`` is not present.
+    """
+    ws = Path(workspace).expanduser().resolve()
+    servers = json.loads((ws / ".mcp.json").read_text()).get("mcpServers") or {}
+    if name not in servers:
+        raise KeyError(
+            f"connector {name!r} not in {ws / '.mcp.json'}; "
+            f"available: {sorted(servers)}"
+        )
+    entry = servers[name]
+    env = {**os.environ, **(entry.get("env") or {})}
+    return {"mcpServers": {name: {
+        "command": entry["command"], "args": entry.get("args") or [],
+        "cwd": str(ws), "env": env}}}
 
 
 def downsample_indices(n: int, max_points: int = MAX_POINTS) -> list[int]:
@@ -111,23 +162,34 @@ def build_result_document(run_out: dict, *, max_points: int = MAX_POINTS) -> dic
     }
 
 
-if __name__ == "__main__":  # the one impure path: run via the real viva-local connector
-    import json
-    import sys
-    from pathlib import Path
+if __name__ == "__main__":  # the one impure path: run via a real MCP connector
+    import argparse
 
-    if len(sys.argv) != 3:
-        sys.exit("usage: python -I drain.py WORKSPACE '<request-json>'")
-    ws = Path(sys.argv[1]).expanduser().resolve()
-    req = json.loads(sys.argv[2])
+    parser = argparse.ArgumentParser(description="Run one request through a workspace MCP connector.")
+    parser.add_argument("workspace", help="workspace directory (holds .mcp.json)")
+    parser.add_argument("request", help="request JSON: {composite, steps, params}")
+    parser.add_argument(
+        "--connector", default=DEFAULT_CONNECTOR,
+        help=f"which .mcp.json mcpServers entry to drive (default: {DEFAULT_CONNECTOR})",
+    )
+    ns = parser.parse_args()
+
+    ws = Path(ns.workspace).expanduser().resolve()
+    req = json.loads(ns.request)
     try:
         from vivarium_workbench.lib import mcp_client
 
+        # Reuse mcp_client's run loop, but select the connector here: build the config
+        # for the named .mcp.json entry (mcp_client.connector_config only knows
+        # viva-local) and pass it straight through as a ready-made Connector.
+        connector = connector_config(ws, ns.connector)
         out = mcp_client.run_sync(
-            ws, req["composite"], steps=int(req.get("steps", 20)),
+            connector, req["composite"], steps=int(req.get("steps", 20)),
             params=req.get("params") or {},
         )
         doc = build_result_document(out)
+        if doc.get("status") == "done":  # label the real source honestly
+            doc["source"] = ns.connector
     except Exception as exc:  # report; never leave a request stuck on "running"
         doc = {"status": "failed", "error": str(exc)[:300]}
     print(json.dumps(doc, separators=(",", ":")))

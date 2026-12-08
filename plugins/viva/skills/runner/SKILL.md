@@ -1,6 +1,6 @@
 ---
 name: runner
-description: Use when a published live-runner page (from `vwb publish-runner`) has visitor-queued simulation requests waiting in its artifact database — drain that `requests/` queue by running each composite through the workspace's viva-local MCP connector and writing the real results back. Also triggers on "drain the runner queue", "process the queued runs", or keeping a runner page answered under /loop.
+description: Use when a published live-runner page (from `vwb publish-runner`) has visitor-queued simulation requests waiting in its artifact database — drain that `requests/` queue by running each composite through the workspace's viva-local (or hosted viva-mcp) MCP connector and writing the real results back. Also triggers on "drain the runner queue", "process the queued runs", or keeping a runner page answered under /loop.
 user-invocable: true
 allowed-tools: Bash(*) Read mcp__claude-artifacts__db_list mcp__claude-artifacts__db_query mcp__claude-artifacts__db_get mcp__claude-artifacts__db_write mcp__claude-artifacts__db_str_replace
 argument-hint: <runner-page-slug-or-url> [--once] [--workspace .]
@@ -63,6 +63,8 @@ For a single drain pass over the page's database:
    python -I plugins/viva/skills/runner/drain.py <workspace> \
        '{"composite": "<composite-or-short>", "steps": <n>, "params": <json>}'
    # → prints the {status, run_id, source, result, summary} document (or {status:"failed", error}).
+   # Target a different .mcp.json connector with --connector (default viva-local):
+   python -I plugins/viva/skills/runner/drain.py <workspace> '<request-json>' --connector viva-mcp
    ```
 
    The CLI calls `vivarium_workbench.lib.mcp_client.run_sync(ws, composite, steps=…, params=…)`
@@ -81,6 +83,29 @@ For a single drain pass over the page's database:
 ≤101 points (keeping first + last), builds `result.series` keyed by observable, and
 computes `summary[obs] = {max, t_at_max, min, last}`.
 
+## Hosted vs local
+
+The drain loop can target any `mcpServers` entry in the workspace's `.mcp.json`,
+selected with `--connector` (default `viva-local`). `drain.py` reads the named entry
+and builds the connector config that `vivarium_workbench.lib.mcp_client` already
+drives, so the run path is reused, not forked.
+
+- **`viva-local` (default).** The offline connector. It runs a *named workspace
+  composite* with parameter overrides — exactly the request shape visitors queue
+  (`{composite, steps, params}`). This is the path these runner pages are built for.
+- **`viva-mcp` (hosted).** Fronts compose-api (hosted cosimulation at
+  compose.cam.uchc.edu). Use it only when the workspace's composites are registered
+  with compose-api and `COMPOSE_API_TOKEN` is set (without it, runs are anonymous /
+  public). **Honest caveat — this is not seamless parity:** the hosted
+  `run_simulation` submits a composite *document* (a local document path), not a named
+  workspace composite, and its result is keyed by `simulation_id`, so a bare
+  `{composite, steps, params}` request does not map one-to-one onto the hosted tool.
+  Treat hosted drains as experimental: expect to supply a document and a token, and
+  read a hosted failure as an honest "no match," never a reason to hand-write a result.
+
+Either way the series→summary reduction (`build_result_document`) is identical — it is
+connector-agnostic — and the honesty gate below applies unchanged.
+
 ## Continuous mode
 
 A runner page is answered by running this skill repeatedly. For a page that keeps
@@ -94,9 +119,10 @@ Each tick is one drain pass (step 1–5). `--once` forces a single pass and exit
 
 ## <HARD-GATE> Honesty — real runs only
 
-Every `result.series` point and every `summary` number comes from a **real viva-local
-run** of the requested composite. Never hand-write, estimate, interpolate, or
-"plausibly fill" a series or summary. If a run fails or the connector is unreachable,
+Every `result.series` point and every `summary` number comes from a **real connector
+run** (viva-local or viva-mcp) of the requested composite. Never hand-write, estimate,
+interpolate, or "plausibly fill" a series or summary. If a run fails or the connector
+is unreachable,
 write `status: "failed"` with the real error — a failed request is an honest outcome; a
 fabricated one is not. The letter is the spirit: do not route around this by
 "reconstructing" a result from the composite's expected behavior.
