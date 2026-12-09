@@ -7,6 +7,7 @@ module import time) for these tests to run without the `mcp` extra.
 from __future__ import annotations
 
 import importlib.util
+import json
 from pathlib import Path
 
 import pytest
@@ -105,3 +106,45 @@ def test_explicit_error_message_preserved():
     assert doc["status"] == "failed"
     assert doc["error"] == "connector unreachable"
     assert "run_id" not in doc
+
+
+# --- connector selection (no live MCP call; the SELECTION logic only) --------- #
+
+def _workspace_with_mcp(tmp_path) -> Path:
+    """A fake workspace whose .mcp.json has both a local and a hosted entry."""
+    (tmp_path / ".mcp.json").write_text(json.dumps({"mcpServers": {
+        "viva-local": {"command": "vwb", "args": ["mcp", "--workspace", "."]},
+        "viva-mcp": {
+            "command": "viva-mcp",
+            "args": ["serve"],
+            "env": {"COMPOSE_API_TOKEN": "tok-123"},
+        },
+    }}))
+    return tmp_path
+
+
+def test_connector_default_is_viva_local(tmp_path):
+    cfg = drain.connector_config(_workspace_with_mcp(tmp_path))
+    assert set(cfg["mcpServers"]) == {"viva-local"}
+    entry = cfg["mcpServers"]["viva-local"]
+    assert entry["command"] == "vwb"
+    assert entry["args"] == ["mcp", "--workspace", "."]
+    assert entry["cwd"] == str(tmp_path.resolve())
+
+
+def test_connector_selects_named_hosted_entry(tmp_path):
+    cfg = drain.connector_config(_workspace_with_mcp(tmp_path), "viva-mcp")
+    assert set(cfg["mcpServers"]) == {"viva-mcp"}
+    entry = cfg["mcpServers"]["viva-mcp"]
+    assert entry["command"] == "viva-mcp"
+    assert entry["args"] == ["serve"]
+    # The entry's own env (the hosted token) is layered on top of os.environ.
+    assert entry["env"]["COMPOSE_API_TOKEN"] == "tok-123"
+    assert "PATH" in entry["env"]  # process environment still passes through
+
+
+def test_connector_unknown_name_raises_with_choices(tmp_path):
+    with pytest.raises(KeyError) as exc:
+        drain.connector_config(_workspace_with_mcp(tmp_path), "nope")
+    msg = str(exc.value)
+    assert "viva-local" in msg and "viva-mcp" in msg
