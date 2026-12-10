@@ -73,6 +73,23 @@ def test_custom_base_path_and_interactive_url_are_honored(tmp_path: Path) -> Non
     assert "https://github.com/example/example" in script
 
 
+def test_script_honors_positional_base_path_and_interactive_url(tmp_path: Path) -> None:
+    # The CI workflow passes OUT/BASE_PATH/INTERACTIVE_URL as positional args so
+    # one script serves subpath AND root (hub) modes: an empty BASE_PATH must omit
+    # --base-path entirely (root-served bundle), not bake the per-workspace default.
+    emit(tmp_path, name="fenics", interactive_url="https://github.com/example/example")
+    text = (tmp_path / "scripts" / "publish_dashboard.sh").read_text()
+    # $2/$3 override the baked defaults, and use ${2-...} (no colon) so an
+    # explicitly empty arg (hub publish: "serve at root") is NOT clobbered by the
+    # baked default — only an UNSET arg falls back.
+    assert '${2-' in text and '${2:-' not in text
+    assert '${3-' in text
+    # --base-path is conditional on a non-empty value, so hub mode (empty $2) omits
+    # it and the bundle is served at the root instead of /<repo>/workbench.
+    assert '[ -n "$BASE_PATH" ]' in text and "--base-path" in text
+    assert '[ -n "$INTERACTIVE_URL" ]' in text
+
+
 def test_emit_creates_parent_dirs(tmp_path: Path) -> None:
     ws = tmp_path / "nested" / "workspace"
     ws.mkdir(parents=True)
