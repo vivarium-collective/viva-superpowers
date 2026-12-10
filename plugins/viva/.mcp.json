@@ -12,11 +12,12 @@
     },
     "viva-local": {
       "type": "stdio",
-      "command": "uv",
+      "command": "uvx",
       "args": [
-        "run",
         "--with",
         "fastmcp>=4.0",
+        "--from",
+        "vivarium-workbench>=0.6.19",
         "vivarium-workbench",
         "mcp",
         "--workspace",

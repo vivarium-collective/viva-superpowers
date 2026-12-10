@@ -42,6 +42,7 @@ announce **"Using /X to …"**.
 | "wrap X" / "use simulator X" / "add a solver" | `/model` (default bridges the REAL tool; `--lightweight` for in-workspace) |
 | "is X true?" / "compare A vs B" / any research question | `/study new` (group several under `/investigate`) |
 | "run this composite" / "what does it emit?" | `/run` (local) · `/remote-run` (viva-api / GovCloud) |
+| new, no workspace yet / "just simulate X" in plain words | `/simulate` (sets up viva-local, runs a real model, charts it) |
 | "what's here?" / lost / just arrived | `/explore status`, then `/catalog` |
 
 **First session, from nothing:** `/workspace my-model` → `/workbench start`
@@ -54,6 +55,7 @@ always means **workspace first**.
 |---|---|
 | **Wrap & compose** | `/model` (wrap a simulator as a Process, or compose several) |
 | **Workspace lifecycle** | `/workspace` (scaffold), `/workbench` (dashboard server), `/init` (machine setup) |
+| **First run** | `/simulate` (plain-language ask → local workspace + viva-local → a real run and chart in chat; the front door for newcomers) |
 | **Studies & runs** | `/study` (design→build→simulate→evaluate→decide), `/tests` (author/enrich/run graded tests → margin + diff feedback; also `audit` — Tests sufficiency before pre-registration lock — `cite-bands` — acceptance-band provenance — and `biology-forward` — author finding numbers + mechanism prose), `/model-build` (autonomous loop: question → author Tests → audit → lock → build/run/evaluate → iterate model until pass), `/benchmark` (run a suite through the loop → process-quality rubric → report diff-able across framework variants), `/run`, `/investigate`, `/report`, `/viz` |
 | **Navigate & status** | `/catalog`, `/explore` (read-only graph queries + "decisions needed"; also `status`) |
 | **Evidence & rigor** | `/harden` (verify source · triage the load-bearing gap · root-cause failing gates; biology-forward finding authoring is now `/tests biology-forward`), `/consolidate` (merge settled probe-studies → one multi-arm study; destructive, non-reversible) |

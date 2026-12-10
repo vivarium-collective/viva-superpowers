@@ -1,6 +1,6 @@
 ---
 name: run
-description: Use when the user wants to smoke-test a composite from the workspace catalog directly — run it for N steps and see what observables it emits — without creating or touching a Study. Also triggers on "run this composite", "simulate it for N steps", or "what does this model emit?".
+description: Use when the user wants to smoke-test a composite from the workspace catalog directly — run it for N steps and see what observables it emits — without creating or touching a Study. Also triggers on "run this composite", "simulate it for N steps", or "what does this model emit?", and on plain asks to simulate a workspace model — "simulate predator-prey for 300 time units", "rerun with alpha = 1.6", "plot prey against predator".
 user-invocable: true
 allowed-tools: Bash(*) Read
 argument-hint: <composite-id> [--steps N] [--emit p1,p2,...]

@@ -1,6 +1,6 @@
 ---
 name: model
-description: "Use when wrapping any simulation tool (ODE/FBA/particle/spatial solver, binary, or library) as a process-bigraph Step/Process, or composing wrapped simulators into a Composite — bridging the real tool, not a reimplementation or mock. Modes and fidelity rules are in the body. Also triggers on \"wrap an ODE or FBA solver\", \"turn this simulator into a process\", \"make a model of X\", or \"compose these simulators\"."
+description: "Use when wrapping any simulation tool (ODE/FBA/particle/spatial solver, binary, or library) as a process-bigraph Step/Process, or composing wrapped simulators into a Composite — bridging the real tool, not a reimplementation or mock. Modes and fidelity rules are in the body. Also triggers on \"wrap an ODE or FBA solver\", \"turn this simulator into a process\", \"make a model of X\", or \"compose these simulators\", or \"add tellurium/COPASI/CPM to my model\"."
 user-invocable: true
 allowed-tools: Bash(*) Read Write Edit Glob Grep Agent WebFetch WebSearch
 effort: high
