@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 import yaml
 
+import discovery_engine
 from discovery_engine.workspace_paths import WorkspacePaths
 
 
@@ -63,7 +64,10 @@ def test_scaffold_workspace_yaml_validates(tmp_path, plugin_root):
     ws = yaml.safe_load((target / "workspace.yaml").read_text())
     assert ws["name"] == "my-research"
     assert ws["schema_version"] == 2
-    assert ws["plugin_version"] == "0.4.16"
+    # The scaffold's _reconcile_plugin_version (INC-002) stamps the installed
+    # engine version authoritatively, so assert that invariant dynamically rather
+    # than freezing a magic number that drifts every time discovery_engine bumps.
+    assert ws["plugin_version"] == discovery_engine.__version__
 
 
 def test_scaffold_does_not_leak_template_dev_infra(tmp_path, plugin_root):

@@ -1,6 +1,6 @@
 ---
 name: orient
-description: "Use at the start of any Vivarium / process-bigraph work, and whenever the user mentions Vivarium, process-bigraph, bigraph-schema, a composite, or a Study — or asks to build, wrap, compose, or run a simulation model. Orients you to the viva: skills and the two preconditions every skill assumes. Auto-injected in Claude Code; in a plain chat session the session-start hook does not run, so invoke it yourself."
+description: "Use at the start of any Vivarium / process-bigraph work, and whenever the user mentions Vivarium, process-bigraph, bigraph-schema, a composite, or a Study — or asks to build, wrap, compose, or run a simulation model (a cell, tissue, colony or ecosystem). Orients you to the viva: skills and the two preconditions every skill assumes. Auto-injected in Claude Code; in a plain chat session the session-start hook does not run, so invoke it yourself."
 ---
 
 <SUBAGENT-STOP>
@@ -72,7 +72,7 @@ then  /investigate (group studies) · /harden (rigor)
 | "wrap X" / "use simulator X" | `/model` |
 | any research question ("is X true?", "compare A/B") | `/model-build` (drives the loop; creates the study) |
 | run one composite / "what does it emit?" | `/run` (local) · `/remote-run` (viva-api) |
-| lost / just arrived | `/explore status`, then `/catalog` |
+| new, no workspace yet | `/simulate`; lost: `/explore status`, `/catalog` |
 
 Full skill catalog: `docs/skills.md`. Vocabulary + on-disk shapes:
 `docs/concepts/vivarium-workbench-model.md`. Rigor conventions:

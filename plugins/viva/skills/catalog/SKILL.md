@@ -1,6 +1,6 @@
 ---
 name: catalog
-description: Use when the user wants to browse the workspace module catalog, or install or uninstall a workspace module — checking what's installed/available, adding a curated package to a workspace, or removing one. Also triggers on "what simulators/modules are available?", "install viva-cobra" (or another package), or "add a solver to my workspace".
+description: Use when the user wants to browse the workspace module catalog, or install or uninstall a workspace module — checking what's installed/available, adding a curated package to a workspace, or removing one. Also triggers on "what simulators/modules are available?", "install viva-cobra" (or another package), or "add a solver to my workspace" — including named tools ("can I run CompuCell3D, tellurium, COPASI or a cellular Potts model here?").
 user-invocable: true
 allowed-tools: Bash(*) Read
 argument-hint: "[list | install <pkg> | uninstall <pkg>]"

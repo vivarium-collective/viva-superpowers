@@ -2,9 +2,13 @@
 
 > _Renamed from **pbg-superpowers** (pbg→viva rebrand, now complete). Old repo/marketplace paths redirect and the `/pbg-*` alias skills have been removed — use `viva:`. The `pbg-superpowers` PyPI dist and the `pbg_superpowers` import both remain only as thin back-compat shims that re-export `viva-superpowers`._
 
-A Claude Code plugin for building **multiscale models in the Process Bigraph framework**. Ships 19 `viva:` skills that scaffold the mechanical parts of compositional modeling — wrapping a simulator as a typed Process, composing Processes into a Composite, organizing the work as a reproducible workspace, and managing studies + runs + visualizations through a local dashboard.
+A Claude plugin — for Claude chat, Claude Science and Claude Code — for building and running **multiscale models in the Process Bigraph framework**. Ships 20 `viva:` skills that scaffold the mechanical parts of compositional modeling — wrapping a simulator as a typed Process, composing Processes into a Composite, organizing the work as a reproducible workspace, and managing studies + runs + visualizations through a local dashboard.
 
 For **computational biologists** who want their models to be reusable, recombinable, and runnable by others — without writing the registry, packaging, schema, and report boilerplate by hand. Framework background: [Agmon & Spangler (2026)](plugins/viva/docs/references/papers/agmon-spangler-2026-process-bigraphs-main.pdf).
+
+## Use it in Claude chat or Claude Science
+
+Install the **viva** plugin (desktop app: **Customize → Plugins → Add marketplace →** `vivarium-collective/viva-superpowers`; Claude Code: `/plugin install viva@viva-superpowers`), then just ask: *"simulate a predator-prey system and show me the cycle"*. The `/simulate` skill sets up a local workspace with the bundled **viva-local** connector (no account) and brings a real run back as a chart. The bundled **viva-mcp** connector runs curated public models on the hosted compose-api. Step by step: [Use Vivarium in Claude](https://vivarium-collective.github.io/viva-docs/use-with-claude/).
 
 ## New here? Five minutes to a first result
 

@@ -36,7 +36,8 @@ _VIVA_CORE = {
     "viz", "workbench", "workspace",
 }
 _VIVA_EXTRA = {"harden", "model-build", "benchmark",
-               "consolidate", "reason", "discover", "runner"}
+               "consolidate", "reason", "discover", "runner",
+               "simulate"}
 _VIVA_INVOCABLE = _VIVA_CORE | _VIVA_EXTRA
 USER_INVOCABLE_SKILLS = _VIVA_INVOCABLE
 

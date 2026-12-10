@@ -8,8 +8,8 @@
   "plugins": [
     {
       "name": "viva",
-      "description": "Build and validate multiscale simulation models with Claude. Wrap any simulator — ODE, FBA, spatial, or agent-based — as a reusable process-bigraph component, compose components into larger models, and turn a research question into a gated, reproducible study with figures and shareable reports. The schema, packaging, registry, and report boilerplate is written for you. Richest in Claude Code (drives a local dashboard); the modeling and authoring skills also work in a plain chat session.",
-      "version": "0.33.2",
+      "description": "Simulate and model biological systems with Claude — from a plain-language ask to a real run and chart in the chat. Run predator-prey, metabolism (dynamic FBA), spatial diffusion, particle and cellular Potts models, or wrap any simulator (ODE, SBML, FBA, agent-based, spatial) as a reusable process-bigraph component and compose components into larger multiscale models. Turns a research question into a gated, reproducible study with graded tests, figures and shareable reports. Works in Claude chat and Claude Science through the bundled viva-local connector (no account) and the hosted viva-mcp connector; richest in Claude Code, which also drives the local dashboard.",
+      "version": "0.34.0",
       "source": "./plugins/viva",
       "author": {
         "name": "Vivarium Collective",

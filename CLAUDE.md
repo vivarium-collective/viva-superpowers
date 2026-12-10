@@ -6,7 +6,7 @@ This is the Claude Code plugin that drives the [vivarium-workbench](https://gith
 
 1. **Concept map: [`docs/concepts/vivarium-workbench-model.md`](plugins/viva/docs/concepts/vivarium-workbench-model.md)** — canonical vocabulary (Workspace · Study · Baseline · Variant · Intervention · Run · Visualization), the 8-section canonical `study.yaml` (Pass 7), Decide-phase follow-up proposals (Pass 8), on-disk shapes, the dashboard API surface, and which skill controls which concept. **Read this before invoking any Study/Baseline/Variant skill.**
 2. **Conventions: [`docs/conventions/`](plugins/viva/docs/conventions/)** — authoritative specs for composites, composite generators, discovery, distribution, visualizations, and bespoke runner scripts.
-3. **Skills catalog: [`docs/skills.md`](plugins/viva/docs/skills.md)** — all 19 user-invocable skills with one-line descriptions.
+3. **Skills catalog: [`docs/skills.md`](plugins/viva/docs/skills.md)** — all 20 user-invocable skills with one-line descriptions.
 4. **README: [`README.md`](README.md)** — install + quick start for humans.
 
 ## Working preconditions

@@ -1,6 +1,6 @@
 ---
 name: viz
-description: Use when a study finding, run result, or composite state would be clearer as a figure — or when a study has runs but no attached Visualization. Also triggers on "plot/chart this", "make a figure", or "visualize the run".
+description: Use when a study finding, run result, or composite state would be clearer as a figure — or when a study has runs but no attached Visualization. Also triggers on "plot/chart this", "make a figure", or "visualize the run" — and on "show me the cells over time", "make a movie of the run", or a spatial run (lattice, field, particles) that needs snapshots or an animation.
 user-invocable: true
 allowed-tools: Bash(*) Read Write Edit
 argument-hint: <visualization-name>
