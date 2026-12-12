@@ -32,7 +32,10 @@
     "agent-based-model",
     "computational-biology",
     "claude-science",
-    "biological-simulation"
+    "biological-simulation",
+    "biomodels",
+    "biosimulations",
+    "mcp"
   ],
   "network": {
     "hosts": [
