@@ -78,6 +78,21 @@ ENGINE_WRAPPERS = {
 }
 _IMPORT_RE = re.compile(r"^\s*(?:import|from)\s+([a-zA-Z_][\w]*)", re.MULTILINE)
 
+# Native engines that ship NO wheels (sdist-only) and source-build with system libs
+# (e.g. pymem3dg needs netcdf / netcdf-cxx4). Per the native-engine packaging contract
+# (viva-template docs/superpowers/specs/2026-12-15-native-engine-packaging-design.md),
+# such an engine must live in an opt-in [engine] extra and be imported LAZILY — never a
+# base dependency — so the wrapper and the read-only publish/report path install with
+# nothing compiled. Extend this set as new sdist-only compiled engines appear (engines
+# that already ship wheels, like readdy / lammps, are fine as base deps).
+SDIST_ONLY_ENGINES = {"pymem3dg"}
+
+
+def _module_level_import_re(mod: str) -> re.Pattern:
+    """Match an import of ``mod`` at module top level (column 0) — the eager-import
+    anti-pattern. A lazy import inside a method is indented, so it is not matched."""
+    return re.compile(rf"^(?:import|from)\s+{re.escape(mod)}\b", re.MULTILINE)
+
 
 def _reuse_findings(package_dirs, dep_names: set[str], project_name: str | None):
     """Raw engine imports in the package source that bypass an existing viva-* wrapper.
@@ -105,6 +120,39 @@ def _reuse_findings(package_dirs, dep_names: set[str], project_name: str | None)
         if wrapper in dep_names or wrapper.replace("-", "_") in dep_names:
             continue  # already reuses the wrapper
         out.append((raw, wrapper, example))
+    return out
+
+
+def _native_engine_findings(package_dirs, base_dep_names: set[str], dep_names: set[str]):
+    """Classify how each sdist-only native engine the repo references is packaged.
+
+    Returns a list of (engine, kind, example) where kind is:
+      'base-dep'     — the engine is a base dependency (should be an opt-in [engine] extra)
+      'eager-import' — the engine is imported at module top level (should be lazy); example=file
+      'ok'           — declared only as an extra and imported lazily (the compliant shape)
+    A repo that does not reference the engine at all contributes nothing for it, so the
+    check is silent for the vast majority of packages (those that wrap no native engine).
+    """
+    out = []
+    for eng in sorted(SDIST_ONLY_ENGINES):
+        in_base = eng in base_dep_names
+        eager = []
+        for pkg_dir in package_dirs:
+            for py in pkg_dir.rglob("*.py"):
+                try:
+                    text = py.read_text(encoding="utf-8")
+                except (UnicodeDecodeError, OSError):
+                    continue
+                if _module_level_import_re(eng).search(text):
+                    eager.append(py.name)
+        if not (in_base or eager or eng in dep_names):
+            continue  # this repo has nothing to do with this engine
+        if in_base:
+            out.append((eng, "base-dep", None))
+        if eager:
+            out.append((eng, "eager-import", eager[0]))
+        if not in_base and not eager:
+            out.append((eng, "ok", None))
     return out
 
 
@@ -271,6 +319,32 @@ def audit_repo(repo_path: Path, run_install: bool = True) -> AuditReport:
             )
     else:
         report.add("engine reuse", "PASS", "no raw engine bound that already has a viva-* wrapper")
+
+    # 7b. native-engine packaging — a compiled engine with no wheels must be an opt-in
+    #     [engine] extra + lazily imported, never a base dep, so a base install never
+    #     source-builds it (and the read-only publish/report path works without it).
+    base_dep_names = {re.split(r"[<>=!~\[ ]", s)[0].strip() for s in deps}
+    for eng, kind, example in _native_engine_findings(package_dirs, base_dep_names, dep_names):
+        if kind == "base-dep":
+            report.add(
+                f"native engine: {eng}", "WARN",
+                f"{eng} is a base dependency, but it ships no wheels and source-builds with "
+                f"system libs — every consumer (incl. the read-only publish/report CI) is forced "
+                f"to compile it",
+                fix=f'Move "{eng}" to an opt-in extra: [project.optional-dependencies] engine = ["{eng}"]',
+            )
+        elif kind == "eager-import":
+            report.add(
+                f"native engine import: {eng}", "WARN",
+                f"{eng} is imported at module top level ({example}) — the package and the "
+                f"read-only publish snapshot then fail to import when the compiled engine is absent",
+                fix=f"Import {eng} lazily inside the Process/Step methods that use it, not at module scope",
+            )
+        elif kind == "ok":
+            report.add(
+                f"native engine: {eng}", "PASS",
+                "opt-in [engine] extra, imported lazily",
+            )
 
     # 8. repo archetype — declared kind, purity (kind vs content), and reuse pressure
     declared = _declared_kind(pyproject)
