@@ -163,6 +163,28 @@ results = gather_emitter_results(composite)
 `requires.processes` is absent from the registry, giving a clear error before
 the Composite tries to wire up any ports.
 
+## Type-check the wiring (before you run)
+
+A composite is a wiring of typed processes. Each process declares a typed interface
+(its ports + contract), so a wiring can be **validated at design time** — catching a
+bad edge before a long run, not after. When you compose through the connector
+(`viva-local` / `viva-mcp`), use these tools as you build, in this order:
+
+1. **`describe_process(process)`** — read a process's typed face (`ports_schema`,
+   config) so you know exactly what each port requires and produces.
+2. **`check_wiring(process, provided)`** — before you commit an edge, confirm the
+   thing you're wiring into a process's port is provided at a type the port accepts
+   (the composition law). `provided` is `{"inputs": {port: type}, "outputs": {…}}`.
+3. **`check_composite(composite)`** — after the composite spec is assembled and
+   before `run_simulation`, type-check the **whole** wiring: the per-process contract
+   roll-up plus the inter-process check that ports sharing a store resolve to
+   compatible types. `ok: false` with `issues` means fix the spec before running.
+
+Treat a failing `check_composite` like a failing test: fix the wiring, re-check, and
+only then run. This turns composition from "wire, run, see if it breaks" into a
+checked, reasoned step. (The same audit backs the dashboard's composite Contract
+panel / `/api/composite-contract-audit`, so the connector and the UI agree.)
+
 ## Discovery
 
 `discover_composites` walks all installed distributions that depend on

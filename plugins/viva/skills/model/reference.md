@@ -118,6 +118,16 @@ When you map a tool's API to PBG ports, ask of every tool input: *"Could a sibli
 
 A bridge with no inputs (`def inputs(self): return {}`) is almost always wrong. It means the tool runs in a fixed configuration set at construction time, with nothing for the rest of the simulation to feed in. If the underlying tool genuinely has no time-varying inputs, prefer modeling it as a `Step` rather than a `Process` — the absence of inputs becomes a meaningful signal rather than a missed connection.
 
+**Type-check the wiring before you run — don't wire blind.** A process declares a
+typed interface, so a wiring can be validated at design time. Through the connector:
+read a process's face with `describe_process`, confirm a single edge with
+`check_wiring(process, provided)` before you commit it, and once the composite spec
+is assembled run `check_composite(<id>)` before `run_simulation` — it type-checks the
+whole wiring (per-process contracts + ports that share a store must resolve) and
+returns `{ok, issues}`. Treat a failing `check_composite` like a failing test: fix
+the spec, re-check, then run. See
+[docs/conventions/composites.md](../../docs/conventions/composites.md#type-check-the-wiring-before-you-run).
+
 #### 3. Type physical ports with UNITS — never a bare `float`
 
 A port that carries a physical quantity must carry its units. A bare `float`
