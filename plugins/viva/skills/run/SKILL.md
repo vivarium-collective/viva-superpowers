@@ -51,6 +51,15 @@ reporting are owned by `/study` (see its "bias to execute" house rule).
    - `/workbench open --composite <composite-id>` to inspect in the dashboard
    - `/catalog list` if the composite ID was wrong
 
+**Native-engine composites.** If the run fails with a missing-engine import, the
+composite wraps a compiled engine kept in an opt-in `[engine]` extra (base install
+compiles nothing — the native-engine packaging contract). To actually run it,
+install `viva-<x>[engine]` into the workspace venv **and** the engine's system
+libraries first. The wrapper's `[tool.viva.engine]` manifest lists them — `extra`
+names the group, `system_apt` / `system_brew` / `conda` the OS packages (e.g.
+pymem3dg needs `netcdf` / `netcdf-cxx4`). Surface that list to the user rather than
+silently assuming a source build will succeed.
+
 ## Implementation outline
 
 ```bash
