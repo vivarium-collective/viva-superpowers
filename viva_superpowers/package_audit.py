@@ -123,6 +123,19 @@ def _reuse_findings(package_dirs, dep_names: set[str], project_name: str | None)
     return out
 
 
+def read_engine_manifest(pyproject: dict) -> dict | None:
+    """The ``[tool.viva.engine]`` native-engine provisioning manifest, or None.
+
+    Declares what RUNNING the engine needs so the run / remote-run path can
+    provision an environment for it (the publish/report path never reads it).
+    Recognized keys: ``extra`` (the optional-dependencies group that installs the
+    engine), ``system_apt`` / ``system_brew`` / ``conda`` (OS packages, by manager),
+    and ``notes``. Returns the raw table; callers pick the keys they need.
+    """
+    manifest = ((pyproject.get("tool") or {}).get("viva") or {}).get("engine")
+    return manifest if isinstance(manifest, dict) else None
+
+
 def _native_engine_findings(package_dirs, base_dep_names: set[str], dep_names: set[str]):
     """Classify how each sdist-only native engine the repo references is packaged.
 
@@ -344,6 +357,22 @@ def audit_repo(repo_path: Path, run_install: bool = True) -> AuditReport:
             report.add(
                 f"native engine: {eng}", "PASS",
                 "opt-in [engine] extra, imported lazily",
+            )
+
+    # 7c. native-engine provisioning manifest — a wrapper of a wheel-less engine
+    #     should declare [tool.viva.engine] so run / remote-run know the system deps
+    #     to install (the publish path never needs it).
+    native_refs = sorted(e for e in SDIST_ONLY_ENGINES if e in dep_names)
+    if native_refs:
+        if read_engine_manifest(pyproject):
+            report.add("native engine manifest", "PASS", "declares [tool.viva.engine]")
+        else:
+            report.add(
+                "native engine manifest", "WARN",
+                f"wraps a native engine ({', '.join(native_refs)}) but declares no "
+                f"[tool.viva.engine] provisioning manifest — run/remote-run can't know the "
+                f"system libraries it needs",
+                fix='Add [tool.viva.engine] with extra="engine" and system_apt=[...] (see viva-mem3dg)',
             )
 
     # 8. repo archetype — declared kind, purity (kind vs content), and reuse pressure

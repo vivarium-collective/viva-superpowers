@@ -1,7 +1,11 @@
 """The native-engine packaging check: a compiled, wheel-less engine must be an opt-in
 [engine] extra + lazily imported, never a base dependency."""
 from pathlib import Path
-from viva_superpowers.package_audit import _native_engine_findings, SDIST_ONLY_ENGINES
+from viva_superpowers.package_audit import (
+    _native_engine_findings,
+    read_engine_manifest,
+    SDIST_ONLY_ENGINES,
+)
 
 
 def _pkg(tmp_path: Path, name: str, body: str) -> list[Path]:
@@ -58,3 +62,23 @@ def test_unrelated_package_is_silent(tmp_path):
 
 def test_pymem3dg_is_tracked():
     assert "pymem3dg" in SDIST_ONLY_ENGINES
+
+
+def test_read_engine_manifest_present():
+    pyproject = {
+        "tool": {"viva": {"engine": {
+            "extra": "engine",
+            "system_apt": ["libnetcdf-dev", "libnetcdf-c++4-dev"],
+        }}}
+    }
+    m = read_engine_manifest(pyproject)
+    assert m is not None
+    assert m["extra"] == "engine"
+    assert m["system_apt"] == ["libnetcdf-dev", "libnetcdf-c++4-dev"]
+
+
+def test_read_engine_manifest_absent():
+    assert read_engine_manifest({"tool": {"viva": {"kind": "simulator"}}}) is None
+    assert read_engine_manifest({}) is None
+    # a non-table value is not a manifest
+    assert read_engine_manifest({"tool": {"viva": {"engine": "yes"}}}) is None

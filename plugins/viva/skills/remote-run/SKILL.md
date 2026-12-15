@@ -138,6 +138,18 @@ Two provisioning realities:
   This dissolves "per-run cache selection" entirely and keeps **viva-api generic**
   — the capability lives in your composites, not the backend.
 
+- **Native-engine composites.** A wrapper of a compiled engine keeps that engine
+  in an opt-in `[engine]` extra (base install compiles nothing — the native-engine
+  packaging contract). So *running* it remotely needs two things the publish path
+  never does: (1) add `viva-<x>[engine]` (not bare `viva-<x>`) to `extra_pip_deps`
+  so the engine package is installed, and (2) ensure the compose image carries the
+  engine's **system libraries** — else its source build fails (e.g. pymem3dg needs
+  `netcdf` / `netcdf-cxx4`). Read the wrapper's `[tool.viva.engine]` manifest for
+  the exact list (`viva_superpowers.package_audit.read_engine_manifest`): `extra`
+  names the group, `system_apt` / `system_brew` / `conda` the OS packages. If the
+  image lacks those libs, that's deploy/infra work (baking them in) — surface the
+  `system_apt` list rather than assuming a source build will succeed.
+
 Cache cautions (when a cache *is* pre-staged rather than composite-built):
 - A config path that **404s can silently fall back to a default/basal template**
   → a run that looks successful but ran the wrong inputs. Pass a config path that
