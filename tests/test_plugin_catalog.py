@@ -29,7 +29,7 @@ def test_canonical_plugins_loads_as_package_resource():
 
 def test_canonical_plugins_has_known_plugins():
     names = {p["name"] for p in canonical_plugins()}
-    assert {"knowledge-layer", "v2ecoli", "blueprint-studio"} <= names
+    assert {"knowledge-layer", "viva-wholecell-explorer", "blueprint-studio"} <= names
 
 
 def test_load_plugins_without_workspace_is_canonical():
