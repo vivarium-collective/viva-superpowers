@@ -3,6 +3,7 @@ name: suggest
 description: Internal dashboard callback — invoked by the vivarium-workbench "Suggest" button to draft a repo name, PR title, or PR body in response to a request file. Not part of the user-facing catalog; do not invoke directly. The dashboard prints the exact `/suggest <id>` to run when needed.
 user-invocable: false
 argument-hint: <request-id>
+allowed-tools: Read Write
 ---
 
 # /suggest <request-id>
