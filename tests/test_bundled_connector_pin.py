@@ -9,6 +9,7 @@ no-network guard; the scheduled `upstream-drift-canary` checks the range against
 PyPI's latest.
 """
 import json
+import re
 from pathlib import Path
 
 _MCP_JSON = Path(__file__).resolve().parents[1] / "plugins" / "viva" / ".mcp.json"
@@ -29,6 +30,17 @@ def test_bundled_viva_mcp_is_a_range_not_an_exact_pin():
     )
     assert ">=" in spec and "<" in spec, (
         f"the bundled viva-mcp must be a '>=X,<Y' range, got {spec!r}"
+    )
+
+
+def test_bundled_viva_mcp_never_allows_a_connector_older_than_the_hardened_one():
+    # 0.4.0 is the first viva-mcp with the connector hardening (no silent anonymous runs, downloads confined to
+    # the workspace, run results tagged as untrusted data). A range whose floor is older lets uvx keep a plugin
+    # user on a connector without it, which is how a stale ceiling kept them off it before.
+    floor = re.search(r">=\s*([0-9]+)\.([0-9]+)", _viva_mcp_spec())
+    assert floor, f"the bundled viva-mcp range has no '>=X.Y' floor: {_viva_mcp_spec()!r}"
+    assert (int(floor.group(1)), int(floor.group(2))) >= (0, 4), (
+        f"the bundled viva-mcp floor {floor.group(0)!r} allows a connector older than 0.4.0 (the hardened release)"
     )
 
 
