@@ -36,3 +36,16 @@ def test_viva_local_bundle_entry_is_present():
     # The one-install front door bundles BOTH connectors; guard the local one too.
     servers = json.loads(_MCP_JSON.read_text())["mcpServers"]
     assert set(servers) >= {"viva-mcp", "viva-local"}
+
+
+def test_bundled_viva_mcp_can_use_the_stored_login():
+    # Without the extra the connector cannot act as the user's `compose-api auth login`: every run is anonymous.
+    assert _viva_mcp_spec().startswith("viva-mcp[login]"), _viva_mcp_spec()
+
+
+def test_bundled_viva_local_can_export_a_composite():
+    # export_composite (writing the document compose-api runs) arrived in vivarium-workbench 0.6.34.
+    args = json.loads(_MCP_JSON.read_text())["mcpServers"]["viva-local"]["args"]
+    spec = next(a for a in args if a.startswith("vivarium-workbench>="))
+    assert tuple(int(x) for x in spec.split(">=")[1].split(",")[0].split(".")) >= (0, 6, 34), spec
+
