@@ -40,6 +40,14 @@ Two parts — the Claude Code plugin (the skills) and the Python package the ski
 
 The plugin's name is **`viva`** (the repo/marketplace is `viva-superpowers`), so install it as `viva@viva-superpowers` — or do both steps at once with `/plugin install viva --marketplace vivarium-collective/viva-superpowers`. Verify with `/help` — the `viva:` skills should be listed. For local development, point Claude at a working tree with `claude --plugin-dir /path/to/viva-superpowers` and `pip install -e .`.
 
+### Pinning on shared or student machines (security)
+
+The `viva:` skills act with your tools and can reach a compose-api sign-in, so on a shared lab or student machine install a **reviewed release** and keep updates deliberate, rather than tracking the latest automatically (security audit 15 Dec 2026, finding #8 — an unpinned, auto-updating plugin would carry a tampered upstream straight to where the login is stored):
+
+- Review the release before rolling it out: `/plugin` shows `viva` and its installed version (currently **0.35.0**); check the `v<version>` tag it maps to.
+- Turn **off** plugin auto-update on these machines and update only to a release you've reviewed.
+- Each skill declares the tools it may use in its `allowed-tools` front-matter; the command-free skills (`orient`, auto-injected every session, and `suggest`, an internal dashboard callback) carry **no** command access, so even a tampered copy of them cannot run a shell command.
+
 ### In the Claude app (desktop)
 
 The plugin also installs straight from the Claude desktop app — the marketplace lives on GitHub, no separate hosting needed. Go to **Customize → Plugins → Add → Add marketplace → Add from a repository**, enter `vivarium-collective/viva-superpowers`, then install the **viva** plugin from it (it's named `viva`, not `viva-superpowers`). The `viva:` skills then load in that app the same way they do in Claude Code.

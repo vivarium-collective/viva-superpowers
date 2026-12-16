@@ -155,3 +155,27 @@ def test_pbg_suggest_remains_for_dashboard_callback():
     assert "internal" in text.lower(), (
         "suggest frontmatter/body should flag it as an internal dashboard callback"
     )
+
+
+# -------------------------------------- command-free skills carry no shell access
+
+
+def _front_matter(skill: str) -> str:
+    text = (SKILLS / skill / "SKILL.md").read_text()
+    assert text.startswith("---\n"), f"{skill}: SKILL.md must open with YAML front-matter"
+    end = text.find("\n---\n", 4)
+    assert end != -1, f"{skill}: front-matter not closed"
+    return text[4:end]
+
+
+@pytest.mark.parametrize("skill", ["orient", "suggest"])
+def test_read_only_skills_have_no_command_access(skill):
+    """Security audit 15 Dec 2026, finding #8 / step 9: a skill that only reads must not be able to
+    run shell commands, so a tampered copy can't execute where a compose-api sign-in is stored.
+    orient (auto-injected every session) and suggest (an internal dashboard callback that only reads
+    a request file and writes a response) need no commands; both must pin allowed-tools without Bash.
+    """
+    fm = _front_matter(skill)
+    allowed = next((ln for ln in fm.splitlines() if ln.strip().startswith("allowed-tools:")), None)
+    assert allowed is not None, f"{skill}: must declare allowed-tools (least privilege), not inherit every tool"
+    assert "Bash" not in allowed, f"{skill}: a command-free skill must not grant Bash — {allowed!r}"
