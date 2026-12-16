@@ -44,8 +44,8 @@ def test_bundled_viva_mcp_can_use_the_stored_login():
 
 
 def test_bundled_viva_local_can_export_a_composite():
-    # export_composite (writing the document compose-api runs) arrived in vivarium-workbench 0.6.33.
+    # export_composite (writing the document compose-api runs) arrived in vivarium-workbench 0.6.34.
     args = json.loads(_MCP_JSON.read_text())["mcpServers"]["viva-local"]["args"]
     spec = next(a for a in args if a.startswith("vivarium-workbench>="))
-    assert tuple(int(x) for x in spec.split(">=")[1].split(",")[0].split(".")) >= (0, 6, 33), spec
+    assert tuple(int(x) for x in spec.split(">=")[1].split(",")[0].split(".")) >= (0, 6, 34), spec
 

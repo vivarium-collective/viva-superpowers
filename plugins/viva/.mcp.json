@@ -17,7 +17,7 @@
         "--with",
         "fastmcp>=4.0",
         "--from",
-        "vivarium-workbench>=0.6.33",
+        "vivarium-workbench>=0.6.34",
         "vivarium-workbench",
         "mcp",
         "--workspace",
