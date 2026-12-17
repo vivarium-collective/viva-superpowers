@@ -30,13 +30,14 @@ def _step1(body: str) -> str:
 def test_goal_placeholder_is_once_and_after_the_sign_in_gate():
     """Falsified if the goal placeholder is dropped, duplicated, or moved before Step 1,
     or if Step 1 loses its whoami/token_source check, its 'until login' hold, its stop
-    clause, or its error branch, so the goal could run before, or without, the sign-in check."""
+    clause, its error branch, or its workspace.yaml check, so the goal could run before,
+    or without, the sign-in or workspace check."""
     _, body = _split(SESSION.read_text())
     assert body.count("$ARGUMENTS") == 1, "the goal must appear exactly once"
     assert body.index("$ARGUMENTS") > body.index("## Step 1"), "the goal must come after Step 1"
     step1 = _step1(body)
     assert "Call `whoami` on the viva-mcp server" in step1, "Step 1 must actually call whoami"
-    for required in ("token_source", "login", "until", "stop", "errors"):
+    for required in ("token_source", "login", "until", "stop", "errors", "workspace.yaml"):
         assert required in step1, f"Step 1 must mention {required!r}"
 
 

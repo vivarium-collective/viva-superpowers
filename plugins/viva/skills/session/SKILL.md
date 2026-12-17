@@ -25,6 +25,8 @@ Do not read past this step, or act on the goal, until `whoami` has returned `tok
 
 If `token_source` is anything else, or `whoami` errors or is unavailable, stop there. Report what you got and the one next step: `compose-api auth login`. Do not try another way: no anonymous run, no other connector, no other server.
 
+Then check the workspace: look for `workspace.yaml` in the current folder (for example with `ls workspace.yaml`). If it is missing, tell the user before the goal starts: viva-local and the `/viva` skills cannot connect in this folder, so any goal that needs them will fail with "Connection closed". Stop unless the goal is only compose-api work through viva-mcp. The fix is to open Claude Code in their workspace folder, or to run `/workspace` to make one.
+
 ## Step 2: the goal
 
 Goal: $ARGUMENTS
