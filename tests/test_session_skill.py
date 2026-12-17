@@ -37,7 +37,7 @@ def test_goal_placeholder_is_once_and_after_the_sign_in_gate():
     assert body.index("$ARGUMENTS") > body.index("## Step 1"), "the goal must come after Step 1"
     step1 = _step1(body)
     assert "Call `whoami` on the viva-mcp server" in step1, "Step 1 must actually call whoami"
-    for required in ("token_source", "login", "until", "stop", "errors", "workspace.yaml"):
+    for required in ("token_source", "login", "until", "stop", "errors", "workspace.yaml", "viva_<name>/"):
         assert required in step1, f"Step 1 must mention {required!r}"
 
 
