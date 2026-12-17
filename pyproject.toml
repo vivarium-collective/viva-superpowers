@@ -1,6 +1,6 @@
 [project]
 name = "viva-superpowers"
-version = "0.36.0"
+version = "0.37.0"
 description = "The viva Claude plugin and helpers: multiscale biology simulation — wrap and compose simulators (SBML, process-bigraph, FBA, cellular Potts) into validated, reproducible studies."
 readme = "README.md"
 license = "Apache-2.0"
