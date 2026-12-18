@@ -1,15 +1,5 @@
 [
   {
-    "name": "viva-biomodels-bundle",
-    "display_name": "viva-biomodels-bundle",
-    "description": "Regression harness for BioModels: runs each model under multiple simulators (COPASI, Tellurium) and renders an interactive comparison report.",
-    "source": "https://github.com/vivarium-collective/viva-biomodels-bundle.git",
-    "ref": "main",
-    "package": "pbg_biomodels_bundle",
-    "homepage": "https://github.com/vivarium-collective/viva-biomodels-bundle",
-    "tags": []
-  },
-  {
     "name": "viva-idynomics2",
     "display_name": "viva-idynomics2",
     "description": "Process-bigraph wrapper for IDynoMiCS 2.0, the Kreft lab's Java-based individual-based biofilm simulator",
@@ -60,7 +50,7 @@
   {
     "name": "viva-biomodels",
     "display_name": "viva-biomodels",
-    "description": "Process-bigraph workspace: BIOMODELS regression \u2014 installs pbg-biomodels-bundle and drives investigations against the BioModels corpus",
+    "description": "Process-bigraph workspace: BioModels regression \u2014 runs the BioModels corpus under multiple simulators (COPASI, Tellurium) and drives investigations against it.",
     "source": "https://github.com/vivarium-collective/viva-biomodels.git",
     "ref": "main",
     "package": "viva_biomodels",
