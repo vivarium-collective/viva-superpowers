@@ -1,6 +1,6 @@
 # viva-superpowers
 
-> _Renamed from **pbg-superpowers** (pbg→viva rebrand, now complete). Old repo/marketplace paths redirect and the `/pbg-*` alias skills have been removed — use `viva:`. The `pbg-superpowers` PyPI dist and the `pbg_superpowers` import both remain only as thin back-compat shims that re-export `viva-superpowers`._
+> _Renamed from **pbg-superpowers** (pbg→viva rebrand, now complete). Old repo/marketplace paths redirect and the `/pbg-*` alias skills have been removed — use `viva:`. The old `pbg-superpowers` PyPI dist and `pbg_superpowers` import shims have been retired — install `viva-superpowers` and import `viva_superpowers`._
 
 A Claude plugin — for Claude chat, Claude Science and Claude Code — for building and running **multiscale models in the Process Bigraph framework**. Ships 21 `viva:` skills that scaffold the mechanical parts of compositional modeling — wrapping a simulator as a typed Process, composing Processes into a Composite, organizing the work as a reproducible workspace, and managing studies + runs + visualizations through a local dashboard.
 
