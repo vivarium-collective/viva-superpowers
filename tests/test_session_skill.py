@@ -53,10 +53,10 @@ def test_workspace_check_reports_and_does_not_stop_the_goal():
 
 def test_authoring_says_how_to_write_a_composite_and_that_no_build_happens():
     """Falsified if the authoring section loses the manifest step, the local:<module>.<name>
-    address form, or the statement that this server builds no environment."""
+    address form, the statement that this server builds no environment, or the .omex route for a model."""
     _, body = _split(SESSION.read_text())
     authoring = _section(body, "## Authoring", "## Step 3")
-    for required in ("environment_manifest", "local:<module>.<name>", "does not build environments", "run_simulation"):
+    for required in ("environment_manifest", "local:<module>.<name>", "does not build environments", "run_simulation", ".omex", "document_path", "check the run's status"):
         assert required in authoring, f"authoring must mention {required!r}"
 
 

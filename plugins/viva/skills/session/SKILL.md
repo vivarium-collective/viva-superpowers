@@ -40,6 +40,8 @@ A composite is a `.pbg` JSON document of classes and wiring, run in one environm
 3. Write each class's address as `local:<module>.<name>`, from the manifest's `module` and `name`. The manifest's own `local:!` form is never accepted.
 4. Run it: `run_simulation(document=<the JSON text>, environment=<name>)`. Then poll `simulation_status` and `fetch_results`.
 
+   A model the composite points to is fetched by the compute node when the run starts. To avoid that fetch, bundle the composite and the model's file in one `.omex` archive, set `model_source` to the file's name inside the archive, and run `run_simulation(document_path=<the .omex>, environment=<name>)`. `document_path` works only where this server runs locally (stdio). A model URL in the JSON can also run, but one attempt failed and an identical attempt then completed, so check the run's status before reporting it.
+
 Use only classes that the chosen environment provides. If the goal needs a class that no environment has, say so and stop that part: this server does not build environments, and composing one is done with the compose-api CLI or the workbench.
 
 ## Step 3: the goal
