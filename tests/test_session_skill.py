@@ -23,22 +23,41 @@ def _split(text: str) -> tuple[dict, str]:
     return yaml.safe_load(text[4:end]) or {}, text[end + 5 :]
 
 
-def _step1(body: str) -> str:
-    return body[body.index("## Step 1") : body.index("## Step 2")]
+def _section(body: str, start: str, end: str | None) -> str:
+    i = body.index(start)
+    return body[i:] if end is None else body[i : body.index(end)]
 
 
 def test_goal_placeholder_is_once_and_after_the_sign_in_gate():
-    """Falsified if the goal placeholder is dropped, duplicated, or moved before Step 1,
-    or if Step 1 loses its whoami/token_source check, its 'until login' hold, its stop
-    clause, its error branch, or its workspace.yaml check, so the goal could run before,
-    or without, the sign-in or workspace check."""
+    """Falsified if the goal placeholder is dropped, duplicated, or moved before Step 3, or if
+    Step 1 loses its whoami/token_source check, its 'until login' hold, its stop clause, or its
+    error branch, so the goal could run before, or without, the sign-in check."""
     _, body = _split(SESSION.read_text())
     assert body.count("$ARGUMENTS") == 1, "the goal must appear exactly once"
-    assert body.index("$ARGUMENTS") > body.index("## Step 1"), "the goal must come after Step 1"
-    step1 = _step1(body)
+    assert body.index("$ARGUMENTS") > body.index("## Step 3"), "the goal must come after Step 3"
+    step1 = _section(body, "## Step 1", "## Step 2")
     assert "Call `whoami` on the viva-mcp server" in step1, "Step 1 must actually call whoami"
-    for required in ("token_source", "login", "until", "stop", "errors", "workspace.yaml", "viva_<name>/"):
+    for required in ("token_source", "login", "until", "stop", "errors"):
         assert required in step1, f"Step 1 must mention {required!r}"
+
+
+def test_workspace_check_reports_and_does_not_stop_the_goal():
+    """Falsified if the workspace check goes back to stopping the whole goal (a compose-api-only
+    goal can run in any folder), or stops checking for both workspace.yaml and a viva_<name>/ package."""
+    _, body = _split(SESSION.read_text())
+    step2 = _section(body, "## Step 2", "## Authoring")
+    for required in ("workspace.yaml", "viva_<name>/", "Do not stop here"):
+        assert required in step2, f"Step 2 must mention {required!r}"
+    assert "Stop unless" not in step2, "Step 2 must not stop the goal"
+
+
+def test_authoring_says_how_to_write_a_composite_and_that_no_build_happens():
+    """Falsified if the authoring section loses the manifest step, the local:<module>.<name>
+    address form, or the statement that this server builds no environment."""
+    _, body = _split(SESSION.read_text())
+    authoring = _section(body, "## Authoring", "## Step 3")
+    for required in ("environment_manifest", "local:<module>.<name>", "does not build environments", "run_simulation"):
+        assert required in authoring, f"authoring must mention {required!r}"
 
 
 def test_public_run_prohibition_is_absolute():
