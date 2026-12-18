@@ -33,6 +33,29 @@ def _measure_path(t: dict) -> str:
     return str(m.get("path") or m.get("field") or m.get("formula") or "").strip()
 
 
+def _measure_coverage_text(t: dict) -> str:
+    """ALL of a test's measure identifiers plus its cites, as one lowercased
+    blob for mechanism-coverage matching (#458).
+
+    Distinct from :func:`_measure_path`, which returns a single canonical path
+    for redundancy grouping. Objective-coverage must not miss a mechanism that
+    a test measures through a field :func:`_measure_path` doesn't surface:
+    - ``measure.observable`` / ``measure.description`` were never read — a test
+      that deliberately carries no ``measure.path`` (so the chart code doesn't
+      draw an unpinned auto-chart) and names the mechanism only in
+      ``observable`` read as uncovered;
+    - only the FIRST of ``path`` / ``field`` / ``formula`` was used, so a test
+      with a ``path`` had its ``formula`` ignored.
+    All of them are unioned here so the coverage check sees everything the test
+    actually measures or cites.
+    """
+    m = t.get("measure") or {}
+    parts = [m.get("path"), m.get("field"), m.get("formula"),
+             m.get("observable"), m.get("description")]
+    parts += [str(c) for c in (t.get("cites") or [])]
+    return " ".join(str(p) for p in parts if p).strip()
+
+
 def band_too_wide(spec: dict, *, frac: float = 0.5) -> list:
     """Numeric-band tests whose half-width exceeds `frac` of the band midpoint's
     magnitude — a band so wide a wrong model likely also passes.
@@ -108,8 +131,7 @@ def uncovered_mechanisms(spec: dict) -> list:
     """Mechanisms with no PRIMARY test measuring or citing them (a deterministic
     scaffold — the skill closes the semantic gap for near-misses)."""
     tests = [t for t in _tests(spec) if str(t.get("classification", "")) == "primary"]
-    haystack = " ".join(_measure_path(t) + " " + " ".join(map(str, t.get("cites") or []))
-                        for t in tests).lower()
+    haystack = " ".join(_measure_coverage_text(t) for t in tests).lower()
     return [m for m in objective_mechanisms(spec) if m.lower() not in haystack]
 
 
