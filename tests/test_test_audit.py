@@ -35,6 +35,45 @@ def test_uncovered_mechanisms_when_no_test_touches_a_mechanism():
     assert "dnaA_atp_titration" in ta.uncovered_mechanisms(spec)
 
 
+def test_coverage_reads_measure_observable():
+    # #458: a mechanism measured through measure.observable (a test that
+    # deliberately carries no measure.path) must count as covered, not uncovered.
+    spec = _spec(
+        [{"name": "oric", "classification": "primary",
+          "measure": {"observable": "listeners.replication_data.number_of_oric"}}],
+        purpose={"mechanism": "number_of_oric"})
+    assert "number_of_oric" not in ta.uncovered_mechanisms(spec)
+
+
+def test_coverage_reads_measure_description():
+    # measure.description also carries the mechanism name for coverage.
+    spec = _spec(
+        [{"name": "t", "classification": "primary",
+          "measure": {"description": "titration of dnaA_atp_titration over the cycle"}}],
+        purpose={"mechanism": "dnaA_atp_titration"})
+    assert "dnaA_atp_titration" not in ta.uncovered_mechanisms(spec)
+
+
+def test_coverage_unions_path_and_formula():
+    # #458: when a test has BOTH a path and a formula, the formula must still be
+    # read (previously only the first of path/field/formula was used).
+    spec = _spec(
+        [{"name": "t", "classification": "primary",
+          "measure": {"path": "mass.growth", "formula": "force_constant_ppgpp / k"}}],
+        purpose={"mechanism": "force_constant_ppgpp"})
+    assert "force_constant_ppgpp" not in ta.uncovered_mechanisms(spec)
+
+
+def test_uncovered_still_flags_a_truly_unmeasured_mechanism():
+    # The fix must not make the check vacuous: a mechanism named nowhere in any
+    # test's measure block or cites is still reported uncovered.
+    spec = _spec(
+        [{"name": "growth", "classification": "primary",
+          "measure": {"observable": "mass.growth"}}],
+        purpose={"mechanism": "dnaA_atp_titration"})
+    assert "dnaA_atp_titration" in ta.uncovered_mechanisms(spec)
+
+
 def test_has_discriminating_control():
     assert ta.has_discriminating_control(_spec(
         [{"name": "c", "classification": "diagnostic",
