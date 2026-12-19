@@ -4,7 +4,7 @@
       "type": "stdio",
       "command": "uvx",
       "args": [
-        "viva-mcp[login]>=0.5.2,<0.6"
+        "viva-mcp[login]>=0.6.0,<0.7"
       ],
       "env": {
         "COMPOSE_API_URL": "https://compose.cam.uchc.edu"
