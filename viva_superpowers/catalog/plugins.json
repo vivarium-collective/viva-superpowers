@@ -50,5 +50,18 @@
     "requires": ["3d_pack"],
     "status": "active",
     "tags": ["3d", "structure", "parsimony"]
+  },
+  {
+    "name": "claude-panel",
+    "display_name": "Claude Code",
+    "description": "An optional plugin that docks a real Claude Code terminal as a workbench side panel — the actual claude CLI (full tools, slash commands, its own permission prompts) running in the tab's workspace; start a new session, continue the latest here, or resume a past session. Loopback-only.",
+    "repo": "https://github.com/vivarium-collective/viva-claude-panel",
+    "package": "viva_claude_panel",
+    "pip": "viva-claude-panel",
+    "entry_point": "viva_claude_panel.plugin:ClaudePanelPlugin",
+    "adds": ["Claude Code terminal side panel"],
+    "requires": [],
+    "status": "active",
+    "tags": ["claude", "terminal", "agent"]
   }
 ]
