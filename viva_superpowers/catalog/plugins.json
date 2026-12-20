@@ -31,7 +31,7 @@
     "description": "Interactive multicell Blueprint Studio panel for authoring and visualizing blueprint composites.",
     "repo": "https://github.com/vivarium-collective/viva-multicell-blueprint-sim",
     "package": "viva_multicell_blueprint",
-    "pip": "viva-multicell-blueprint",
+    "pip": "viva-multicell-blueprint-sim",
     "entry_point": "viva_multicell_blueprint.plugin:BlueprintStudioPlugin",
     "adds": ["Blueprint Studio authoring panel"],
     "requires": [],
