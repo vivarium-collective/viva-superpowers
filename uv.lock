@@ -1949,7 +1949,7 @@ parquet = [
 
 [[package]]
 name = "viva-superpowers"
-version = "0.38.2"
+version = "0.38.3"
 source = { editable = "." }
 dependencies = [
     { name = "bigraph-schema" },
