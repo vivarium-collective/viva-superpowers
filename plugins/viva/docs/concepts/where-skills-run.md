@@ -41,29 +41,37 @@ answerable on the spot, and they're what actually decide how a skill should run.
 
 The `viva:` skills' default path is Claude Code with a running workbench, where
 they drive the dashboard's HTTP API. In **Claude Science** (claude.ai) or any
-other MCP client there is **no local dashboard** — so you drive the *same*
-workspace through an **MCP connector** instead of the dashboard. Two connectors
-expose the same capabilities as MCP tools:
+other MCP client there is **no local dashboard**, so you use an **MCP connector**.
+The plugin bundles two, and they do different jobs:
 
-- **viva-local** — offline/local; serves the workspace directly. The workspace
-  ships a `.mcp.json` that declares it, so an MCP client picks it up
-  automatically. To add it by hand (e.g. in Claude Code):
+| | **viva-local** | **viva-mcp** |
+|---|---|---|
+| Runs on | a machine that holds a workspace (stdio) | the person's computer (stdio, as the plugin ships it); a hosted version at `https://mcp.compose.cam.uchc.edu/mcp` is not live yet |
+| Simulations execute | locally, in the workspace's environment | on the compose-api cluster |
+| Account | none | the person's compose-api login |
+| Tools | composites, studies, investigations, the discovery loop | runs, status, results, environments and the catalog; **no** study, investigation or discovery tools |
+
+- **viva-local** never talks to compose-api. The workspace ships a `.mcp.json`
+  that declares it. To add it by hand (e.g. in Claude Code):
   `claude mcp add viva-local -- vwb mcp --workspace .`.
-- **viva-mcp** — the hosted connector (wraps compose-api at
-  `compose.cam.uchc.edu`).
+- **viva-mcp** is the route to compose-api from a session. See `/remote-run`.
 
 Connect one, then call its **`orient`** tool **first** — it returns the
 connector's full playbook, the MCP counterpart of the `viva:orient` skill.
 
-The connector tools are the MCP equivalents of the dashboard skills:
+viva-local's tools are the MCP equivalents of the dashboard skills:
 
-| Capability (dashboard skill) | Connector tools |
+| Capability (dashboard skill) | viva-local tools |
 |---|---|
 | Run a composite (`/run`) | `list_composites` · `run_simulation` · `fetch_results` |
 | Studies & investigations (`/study`, `/investigate`) | `list_studies` · `study_detail` · `study_results` · `run_study` · `list_investigations` · `investigation_detail` · `run_investigation` |
 | The discovery loop (`/discover`) | `discovery_status` · `discovery_next` · `discovery_apply` — subject to the same honesty rules (no fabricated numbers, provided-mechanisms-only, interpretation is not evidence) |
 
+Studies are planned to move to compose-api, so viva-mcp can offer them too. The
+discovery loop's generative steps will still run in the session (no agents run on
+compose-api); until those routes ship, studies and discovery are viva-local's.
+
 **The branch, restated:** workbench running → the dashboard skills (`/explore`,
-`/viz`, `/study`, …); no dashboard (Claude Science / an MCP client) → the
-viva-local or viva-mcp connector + its `orient` tool. Full guide:
+`/viz`, `/study`, …); no dashboard → viva-local + its `orient` tool for a local
+workspace, viva-mcp for runs on compose-api. Full guide:
 <https://github.com/vivarium-collective/vivarium-workbench/blob/main/docs/claude-science.md>.

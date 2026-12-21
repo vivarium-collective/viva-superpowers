@@ -36,8 +36,8 @@ if a skill turns out wrong you needn't use it, but check first and announce
 2. The **workbench running** (`.pbg/server/`). Not up? → `/workbench start`.
 
 **No local dashboard (Claude Science / any MCP client)?** Drive the workspace
-through the **viva-local** or hosted **viva-mcp** connector + its `orient` tool,
-not the dashboard — see
+through the **viva-local** connector + its `orient` tool; runs on compose-api go
+through **viva-mcp** (runs only, no studies) — see
 [`where-skills-run.md`](../../docs/concepts/where-skills-run.md).
 
 ## Where am I running?
@@ -72,7 +72,7 @@ then  /investigate (group studies) · /harden (rigor)
 | Workspace but no `.pbg/server/` | `/workbench start` |
 | "wrap X" / "use simulator X" | `/model` |
 | any research question ("is X true?", "compare A/B") | `/model-build` (drives the loop; creates the study) |
-| run one composite / "what does it emit?" | `/run` (local) · `/remote-run` (viva-api) |
+| run one composite / "what does it emit?" | `/run` (local) · `/remote-run` (compose-api) |
 | new, no workspace yet | `/simulate`; lost: `/explore status`, `/catalog` |
 
 Full skill catalog: `docs/skills.md`. Vocabulary + on-disk shapes:

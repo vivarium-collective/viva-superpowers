@@ -1,6 +1,6 @@
 ---
 name: runner
-description: Use when a published live-runner page (from `vwb publish-runner`) has visitor-queued simulation requests waiting in its artifact database — drain that `requests/` queue by running each composite through the workspace's viva-local (or hosted viva-mcp) MCP connector and writing the real results back. Also triggers on "drain the runner queue", "process the queued runs", or keeping a runner page answered under /loop.
+description: Use when a published live-runner page (from `vwb publish-runner`) has visitor-queued simulation requests waiting in its artifact database — drain that `requests/` queue by running each composite through the workspace's viva-local MCP connector (or viva-mcp, for runs on compose-api) and writing the real results back. Also triggers on "drain the runner queue", "process the queued runs", or keeping a runner page answered under /loop.
 user-invocable: true
 allowed-tools: Bash(*) Read mcp__claude-artifacts__db_list mcp__claude-artifacts__db_query mcp__claude-artifacts__db_get mcp__claude-artifacts__db_write mcp__claude-artifacts__db_str_replace
 argument-hint: <runner-page-slug-or-url> [--once] [--workspace .]

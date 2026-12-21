@@ -741,7 +741,7 @@ Grouped by the six-stage discovery cycle (see [`skills-and-the-discovery-cycle.m
 | `/investigate <subcmd>` | Knowledge Base (Question + Synthesize) | Investigation | Investigation YAML | Investigation CRUD + scaffold-from-plan + run + close. Writes YAML directly. |
 | `/consolidate <slug> --studies a,b` | Synthesize | Studies | one multi-arm Study | Merge settled probe-studies (destructive, non-reversible). |
 | `/run <composite>` | Experiment (local execute) | Composite | Run record | Smoke-test a composite (no Study). |
-| `/remote-run <composite>` | Experiment (remote execute) | Composite | Run record (remote) | Run on viva-api / GovCloud. |
+| `/remote-run <composite>` | Experiment (remote execute) | Composite | Run record (remote) | Run on compose-api (via viva-mcp or the workbench's remote dispatch). |
 | `/viz <study> <name>` | Evaluate/Synthesize | Study runs | Visualization | Generate + attach a Visualization; renders in Evidence › Visualizations. |
 | `/report <study>` | Synthesize (publication) | Study | Report file | Reviewer audit + lint + render. |
 | `/harden [slug]` | Evaluate (+ Synthesize) | Investigation/Study | rigor fixes | Make conclusions survive scrutiny; crank the frontier. |

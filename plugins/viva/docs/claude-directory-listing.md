@@ -5,9 +5,10 @@ Two listings, submitted separately from the developer portal at
 a paid plan with GitHub connected:
 
 1. **Plugin bundle** — this repository, folder `plugins/viva`.
-2. **MCP connector** — the hosted viva-mcp server, once it is live at its public
-   URL. A remote server is always submitted as its own connector, even though the
-   plugin already references it.
+2. **MCP connector** — the hosted viva-mcp server, once it is live at
+   `https://mcp.compose.cam.uchc.edu/mcp`. A remote server is always submitted as its
+   own connector, even though the plugin already bundles viva-mcp (which it runs
+   locally, over stdio).
 
 Only a directory listing makes Vivarium discoverable inside Claude, and only
 directory connectors are eligible for in-chat *Suggested Connectors*. Listings
@@ -68,36 +69,16 @@ recorded-vs-rerun test table; the study browser page.
 
 ## 2. MCP connector (hosted viva-mcp)
 
-| Field | Value |
-|---|---|
-| Name | Vivarium (viva-mcp) |
-| Server URL | `https://compose.cam.uchc.edu/mcp` (streamable HTTP) — **confirm live before submitting** |
-| Authentication | None for curated public models; bearer token (compose-api account) to run your own composites. OAuth sign-in planned (`deploy/OAUTH.md`) |
-| Tagline | Run process-bigraph simulations and curated public biology models |
-| Docs | https://github.com/vivarium-collective/viva-mcp#readme |
-| Support | https://github.com/vivarium-collective/viva-mcp/issues |
-| Privacy policy | **TODO** — same page as above, connector section |
-| Icon | 512×512 PNG, transparent background |
-
-**Description**
-
-> Runs biological simulations on compose-api, a hosted process-bigraph
-> cosimulation service. Search and run curated public models from BioModels and
-> BioSimulations with no account, or submit your own composite. Results come back
-> as structured data (simulation ids, status, numeric series and data files), so
-> Claude can chart and compare them in the chat. Tool names match the local
-> viva-local connector, so the same workflow runs locally or hosted.
-
-**Tool annotations to check** (reviewers read them): mark read-only tools
-(`orient`, `whoami`, `catalog`, `list_*`, `search_*`, `simulation_status`,
-`simulation_detail`, `simulation_events`, `simulation_trace`, `fetch_results`,
-`fetch_dataset`) with `readOnlyHint: true`; `run_*` create public runs when
-anonymous — say so in their descriptions; `cancel_simulation` is destructive.
+The connector's listing copy lives with the connector, in viva-mcp's
+[`deploy/DIRECTORY.md`](https://github.com/vivarium-collective/viva-mcp/blob/main/deploy/DIRECTORY.md)
+(server URL `https://mcp.compose.cam.uchc.edu/mcp`, sign-in, description, tool
+annotations). Keep it there, not here, so the two cannot drift. Submit it only once
+the hosted server is live.
 
 ## 3. Links to put everywhere
 
 - Directory listing (after approval): `https://claude.ai/directory/connectors/<slug>`
-- Until then, one-click custom connector:
-  `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Vivarium%20%28viva-mcp%29&connectorUrl=https%3A%2F%2Fcompose.cam.uchc.edu%2Fmcp`
+- Until then, once the hosted server is live, one-click custom connector:
+  `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Vivarium%20%28viva-mcp%29&connectorUrl=https%3A%2F%2Fmcp.compose.cam.uchc.edu%2Fmcp`
 - Plugin install (desktop app): Customize → Plugins → Add marketplace → `vivarium-collective/viva-superpowers`
 - Plugin install (Claude Code): `/plugin install viva@viva-superpowers`
