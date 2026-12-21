@@ -49,3 +49,10 @@ def test_bundled_viva_local_can_export_a_composite():
     spec = next(a for a in args if a.startswith("vivarium-workbench>="))
     assert tuple(int(x) for x in spec.split(">=")[1].split(",")[0].split(".")) >= (0, 6, 34), spec
 
+
+def test_bundled_viva_mcp_turns_on_the_build_switch():
+    """Falsifies: the plugin's viva-mcp server starts without VIVA_MCP_ALLOW_ENVIRONMENT_BUILDS=1, so a plugin
+    session can never start the build the plugin was released to test; or the switch is set on another server."""
+    servers = json.loads(_MCP_JSON.read_text())["mcpServers"]
+    assert servers["viva-mcp"]["env"].get("VIVA_MCP_ALLOW_ENVIRONMENT_BUILDS") == "1"
+    assert "VIVA_MCP_ALLOW_ENVIRONMENT_BUILDS" not in servers["viva-local"].get("env", {})
