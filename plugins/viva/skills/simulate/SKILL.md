@@ -29,9 +29,11 @@ first run.
 
   In a session that cannot load a new MCP server mid-chat (Claude Science cells,
   CI), call the same tools one-shot: `uvx vivarium-workbench mcp call <tool> k=v --workspace .`.
-- The hosted **viva-mcp** connector (compose-api) runs curated public models
-  (BioModels, BioSimulations) with no local install; prefer it for "run
-  BIOMD0000000012" style asks.
+- The **viva-mcp** connector (bundled with the plugin; it runs on the person's
+  computer and signs in with their compose-api login) runs curated public models
+  (BioModels, BioSimulations) and composites on the compose-api cluster, with no
+  workspace; prefer it for "run BIOMD0000000012" style asks. It has no study or
+  discovery tools: those are viva-local's.
 
 ## 2. Run something real, then show it
 

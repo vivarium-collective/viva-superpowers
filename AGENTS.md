@@ -41,7 +41,7 @@ announce **"Using /X to …"**.
 | Workspace exists, but `.pbg/server/` is missing/stale (no dashboard) | `/workbench start` |
 | "wrap X" / "use simulator X" / "add a solver" | `/model` (default bridges the REAL tool; `--lightweight` for in-workspace) |
 | "is X true?" / "compare A vs B" / any research question | `/study new` (group several under `/investigate`) |
-| "run this composite" / "what does it emit?" | `/run` (local) · `/remote-run` (viva-api / GovCloud) |
+| "run this composite" / "what does it emit?" | `/run` (local) · `/remote-run` (compose-api) |
 | new, no workspace yet / "just simulate X" in plain words | `/simulate` (sets up viva-local, runs a real model, charts it) |
 | "what's here?" / lost / just arrived | `/explore status`, then `/catalog` |
 

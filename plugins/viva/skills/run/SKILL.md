@@ -17,7 +17,7 @@ the emitted observables. Wraps `/api/composite-test-run`.
 
 The **Experiment** stage (Simulate), in its fast, ad-hoc form: smoke-test one
 composite outside any study — the local sibling to `/study`'s `run-baseline` /
-`run-variant`, with `/remote-run` the viva-api (GovCloud) sibling. What a run emits
+`run-variant`, with `/remote-run` the compose-api sibling. What a run emits
 is an *Observation*; turning it into a *Finding* belongs to a study, not here.
 
 <!-- Cross-skill house rule from a study-feedback friction review. General. -->
