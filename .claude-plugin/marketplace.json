@@ -9,7 +9,7 @@
     {
       "name": "viva",
       "description": "Simulate and model biological systems with Claude — from a plain-language ask to a real run and chart in the chat. Run predator-prey, metabolism (dynamic FBA), spatial diffusion, particle and cellular Potts models, or wrap any simulator (ODE, SBML, FBA, agent-based, spatial) as a reusable process-bigraph component and compose components into larger multiscale models. Turns a research question into a gated, reproducible study with graded tests, figures and shareable reports. Works in Claude chat and Claude Science through two bundled connectors: viva-local runs models in a local workspace (no account), and viva-mcp runs them on the compose-api cluster as you, with your compose-api login. Richest in Claude Code, which also drives the local dashboard.",
-      "version": "0.38.3",
+      "version": "0.38.4",
       "source": "./plugins/viva",
       "author": {
         "name": "Vivarium Collective",
