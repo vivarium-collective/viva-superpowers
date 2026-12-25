@@ -87,13 +87,15 @@ gates:
     part: II-core
     repos: [viva-compiler]
     prereqs: [C03]
-    status: proposed
+    status: in-progress   # C04a (first fixture) done; broader load_model/plan front end still open
     issue: vivarium-collective/viva-compiler#10   # C04a first fixture
     evidence: >
       pilot build()/compile_native exist on draft native branches. The PBML load_model language
       loader is the Spatial v0.1 prototype — "port its syntax/fixtures into viva-compiler; do not
       copy its private native-shaped resolver into production."
     acceptance: a domain front end returns the same open native graph + explicit source mapping; translation is a registered, inspectable elaboration; no hidden Python/LLM calls in the pure construction pass
+    subtasks:
+      - {id: C04a, title: "versioned Model/BuildRequest parser on the checked native assembly (first fixture = reusable open cell/field graph + receipt)", status: done, issue: vivarium-collective/viva-compiler#10, pr: "vivarium-collective/viva-compiler#13 MERGED. Prereq releases cut: bigraph-schema 1.12.0 (match_select C01a + normal_form C01b) and process-bigraph 1.14.0 (contract_static C02a), both on PyPI. build_request.py: BuildRequest/parse_build_request -> build() -> BuildReceipt(resolved/blocked/rejected) composing reduce_to_normal_form (C01b elaborate) -> compile_composite (C03a bind) -> static_audit (C02a check), with explicit source map, open-path validation, and canonicalized minted edges (deterministic). Adversarial review caught+fixed a false determinism claim (fresh LinkVar edges from a process-global counter), an over-claimed 'executable' resolved status (audit is contract-gated), and two untested receipt outcomes."}
 
   - id: C04-C05
     title: Build & realization interface (P0 parse/resolve -> P5 plan/execute)
