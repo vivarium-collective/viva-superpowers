@@ -87,7 +87,7 @@ gates:
     part: II-core
     repos: [viva-compiler]
     prereqs: [C03]
-    status: in-progress   # C04a (first fixture) done; broader load_model/plan front end still open
+    status: done   # C04a parser + C04b load_model front end merged; `plan` is C05-C06 (native)
     issue: vivarium-collective/viva-compiler#10   # C04a first fixture
     evidence: >
       pilot build()/compile_native exist on draft native branches. The PBML load_model language
@@ -96,6 +96,7 @@ gates:
     acceptance: a domain front end returns the same open native graph + explicit source mapping; translation is a registered, inspectable elaboration; no hidden Python/LLM calls in the pure construction pass
     subtasks:
       - {id: C04a, title: "versioned Model/BuildRequest parser on the checked native assembly (first fixture = reusable open cell/field graph + receipt)", status: done, issue: vivarium-collective/viva-compiler#10, pr: "vivarium-collective/viva-compiler#13 MERGED. Prereq releases cut: bigraph-schema 1.12.0 (match_select C01a + normal_form C01b) and process-bigraph 1.14.0 (contract_static C02a), both on PyPI. build_request.py: BuildRequest/parse_build_request -> build() -> BuildReceipt(resolved/blocked/rejected) composing reduce_to_normal_form (C01b elaborate) -> compile_composite (C03a bind) -> static_audit (C02a check), with explicit source map, open-path validation, and canonicalized minted edges (deterministic). Adversarial review caught+fixed a false determinism claim (fresh LinkVar edges from a process-global counter), an over-claimed 'executable' resolved status (audit is contract-gated), and two untested receipt outcomes."}
+      - {id: C04b, title: "PBML load_model source-language front end (lowers to a BuildRequest, inspectable derivation)", status: done, pr: "vivarium-collective/viva-compiler#15 MERGED. model_frontend.py: load_model(doc) lowers a declarative {pbml_model, stores, processes, expose} v0.1 document to a BuildRequest (store->typed node; process kind->local:<kind> address + handler->build binding; bare store-name wire->[name] path) + derivation (reference-path mapping source->native path, ADR-A1 inspectable derivation). Reuses the WHOLE existing pipeline, so a PBML doc and the hand-written native request build to the same graph+graph_digest (one source of truth, A1). build_model(doc, core) lowers+builds. Fails closed (PBMLModelError) per A1 reject-not-reinterpret. examples/secreting_cell.py: full PBML doc that lowers, binds draft->real Secretor, and RUNS as a Composite (field 2->10 over 5 steps). Adversarial review caught+fixed: ghost-wire-to-undeclared-store resolving silently (now validated against declared stores), non-mapping inputs/outputs raising raw AttributeError not PBMLModelError, unsound per-process init/refine surface (native per-kind; dropped from v0.1), request aliasing the input doc (deep-copied), + _set_leaf non-mapping-override guard (CompileError not ValueError)."}
 
   - id: C04-C05
     title: Build & realization interface (P0 parse/resolve -> P5 plan/execute)
