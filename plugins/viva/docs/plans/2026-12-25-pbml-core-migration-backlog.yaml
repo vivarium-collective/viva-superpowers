@@ -152,7 +152,9 @@ gates:
     repos: [viva-cpm, viva-grammar, viva-expressions, viva-tellurium, viva-smoldyn, viva-maboss, viva-openmm, viva-readdy, viva-fenics, viva-compucell3d, viva-artistoo, viva-showcase]
     prereqs: [D01]
     status: proposed
-    evidence: "evidence anchors (viva-cpm/grammar/expressions/showcase) are proposed adoption work, not a claim of audited internals." Note most wrappers are backend-bound (native lowering helps executor overhead only).
+    evidence: >
+      evidence anchors (viva-cpm/grammar/expressions/showcase) are proposed adoption work, not a claim
+      of audited internals. Note most wrappers are backend-bound (native lowering helps executor overhead only).
     acceptance: publish contract manifests + typed faces per provider; verify same outputs/motifs in existing studies; provider conformance gate before catalog promotion; do NOT assert trajectory equivalence across formalisms
 
 # ------------------------------------------------------------- ECOSYSTEM (IV)
