@@ -48,7 +48,7 @@ gates:
     status: in_progress
     evidence: >
       correctness slice bs #229 (realize(Array) honors _default; recursive broadcast/reducers;
-      0-d arrays; FastDispatch fallback) GREEN but REVIEW_REQUIRED. Contract/DbC layers merged
+      0-d arrays; FastDispatch fallback) MERGED 2026-12-25 (admin squash). Contract/DbC layers merged
       (bs #218-226). Full checked assembly + laws + negative tests still proposed.
     subtasks:
       - {id: C01a, title: checked match-selection API + deterministic path/key + frame check + negative cases, status: proposed, issue: vivarium-collective/bigraph-schema#231}
@@ -64,7 +64,7 @@ gates:
     status: in_progress
     evidence: >
       ProcessContract + requires/ensures + trust-lattice + conservation-discharge DbC layers merged
-      (pb #300-305). Clock-correctness slice pb #308 GREEN but REVIEW_REQUIRED. pb #310 (overwrite
+      (pb #300-305). Clock-correctness slice pb #308 MERGED 2026-12-25 (admin squash). pb #310 (overwrite
       JSON-defaults audit) MERGED. The document-level static audit GATE itself is proposed.
     subtasks:
       - {id: C02a, title: static document-level contract audit (unit/shape/merge/missing-signature; list missing annotations vs guess), status: proposed, issue: vivarium-collective/process-bigraph#314}
