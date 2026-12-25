@@ -51,7 +51,7 @@ gates:
       0-d arrays; FastDispatch fallback) MERGED 2026-12-25 (admin squash). Contract/DbC layers merged
       (bs #218-226). Full checked assembly + laws + negative tests still proposed.
     subtasks:
-      - {id: C01a, title: checked match-selection API + deterministic path/key + frame check + negative cases, status: in_progress, issue: vivarium-collective/bigraph-schema#231, pr: "vivarium-collective/bigraph-schema#234 (match_select: match_key/select_match/frame_check/checked_fire; missing|ambiguous|stale|fresh-name; CI green)"}
+      - {id: C01a, title: checked match-selection API + deterministic path/key + frame check + negative cases, status: done, issue: vivarium-collective/bigraph-schema#231, pr: "vivarium-collective/bigraph-schema#234 MERGED (match_select: match_key/select_match/frame_check/checked_fire; missing|ambiguous|stale|fresh-name; adversarial review caught+fixed nested-redex frame check + pass-through collision)"}
       - {id: C01b, title: exact build trace + explicit normal-form stopping + native-fixture laws; no auto-selection in strict v1, status: proposed, issue: vivarium-collective/bigraph-schema#232}
     acceptance: well-sorted graph tests (identity/assoc/tensor-interchange), context+fresh-name preservation, invalid/stale/ambiguous/missing-site/nontermination diagnostics; checked vs legacy agree on admissible examples
 
@@ -67,7 +67,7 @@ gates:
       (pb #300-305). Clock-correctness slice pb #308 MERGED 2026-12-25 (admin squash). pb #310 (overwrite
       JSON-defaults audit) MERGED. The document-level static audit GATE itself is proposed.
     subtasks:
-      - {id: C02a, title: static document-level contract audit (unit/shape/merge/missing-signature; list missing annotations vs guess), status: in_progress, issue: vivarium-collective/process-bigraph#314, pr: "vivarium-collective/process-bigraph#316 (coverage+wiring-discharge increment; CI green; unit/shape checks follow-up)"}
+      - {id: C02a, title: static document-level contract audit (unit/shape/merge/missing-signature; list missing annotations vs guess), status: done, issue: vivarium-collective/process-bigraph#314, pr: "vivarium-collective/process-bigraph#316 MERGED (static_audit mirrors runtime audit from the document; adversarial review caught+fixed false-OK on default port wiring + dropped dead writers block)"}
     acceptance: static/runtime contract parity; negative tests for mismatched shape/quantity/units, stale wiring, incompatible merge, missing port, config-dependent port, unknown required obligation
 
   - id: C03
