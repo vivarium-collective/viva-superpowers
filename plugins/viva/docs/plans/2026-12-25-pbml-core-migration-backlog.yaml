@@ -79,7 +79,7 @@ gates:
     status: proposed
     evidence: binding stage exists (reaction adapter); "intentionally not yet a complete compiler". Hardening proposed.
     subtasks:
-      - {id: C03a, title: fail-closed signature introspection, wire-pair identity, strict override/conflict validation; legacy fixtures preserved, status: proposed, issue: vivarium-collective/viva-compiler#9}
+      - {id: C03a, title: fail-closed signature introspection, wire-pair identity, strict override/conflict validation; legacy fixtures preserved, status: done, issue: vivarium-collective/viva-compiler#9, pr: "vivarium-collective/viva-compiler#12 MERGED (fail-closed _ports; interface_of wire-pair identity; strict required-handler; override path/conflict validation; adversarial review caught+fixed non-leaf override acceptance)"}
     acceptance: regression tests for wire-set aliasing, missing handlers, introspection errors, unknown/conflicting override paths, nested scopes, config-dependent contracts
 
   - id: C04
@@ -225,7 +225,7 @@ gates:
 # --------------------------------------------------------------- ROLLOUT (V)
 rollout:
   - {id: R0, title: Baseline, prereqs: [], gate: pin versions + inventory APIs/studies + run suites + replay spatial reference; no production change, status: in_progress, maps: [B00]}
-  - {id: R1, title: Core algebra, prereqs: [R0], gate: checked assembly/rewrites + static contracts + hardened binding; laws + conformance negatives in native packages; old tests pass, status: in_progress, maps: [C01, C02, C03]}
+  - {id: R1, title: Core algebra, prereqs: [R0], gate: checked assembly/rewrites + static contracts + hardened binding; laws + conformance negatives in native packages; old tests pass, status: done, maps: [C01, C02, C03]}
   - {id: R2, title: Compile & execute, prereqs: [R1], gate: PBML loader/elaboration + immutable build artifacts + native plan/schedule + pilot; two native spatial realizations + build/run receipts; parity/conservation, status: pilot, maps: [C04, C04-C05, C05-C06, D01]}
   - {id: R3, title: Domain adoption, prereqs: [R2], gate: pilot multicell + Spatio-Flux; register spatial profile + provider contracts; prior studies reproduce; model transformations shown, status: proposed, maps: [D02, D03, D04]}
   - {id: R4, title: Tool/service adoption, prereqs: [R3], gate: catalog/builders/viz/workspace/executor/emitters-uq/workbench-skills/hosted; one source + receipt across authoring and run surfaces, status: proposed, maps: [E01, E02, E03, E04, E05, E06-E07]}
