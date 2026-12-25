@@ -67,7 +67,7 @@ gates:
       (pb #300-305). Clock-correctness slice pb #308 MERGED 2026-12-25 (admin squash). pb #310 (overwrite
       JSON-defaults audit) MERGED. The document-level static audit GATE itself is proposed.
     subtasks:
-      - {id: C02a, title: static document-level contract audit (unit/shape/merge/missing-signature; list missing annotations vs guess), status: proposed, issue: vivarium-collective/process-bigraph#314}
+      - {id: C02a, title: static document-level contract audit (unit/shape/merge/missing-signature; list missing annotations vs guess), status: in_progress, issue: vivarium-collective/process-bigraph#314, pr: "vivarium-collective/process-bigraph#316 (coverage+wiring-discharge increment; CI green; unit/shape checks follow-up)"}
     acceptance: static/runtime contract parity; negative tests for mismatched shape/quantity/units, stale wiring, incompatible merge, missing port, config-dependent port, unknown required obligation
 
   - id: C03
