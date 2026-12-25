@@ -102,9 +102,11 @@ gates:
     part: II-core
     repos: [viva-compiler, process-bigraph]
     prereqs: [C04]
-    status: pilot
+    status: in-progress   # serialize+pin+drift slice landed (vc #14); native plan/schedule (P5) is C05-C06
     evidence: Realization/BuildReceipt/NativePlan exist in the pilot; not the ecosystem-wide artifact protocol.
     acceptance: deterministic builds + receipts; authorization/dependency drift caught; all compiler outcomes serializable; full-vs-incremental compare is an eventual optimization
+    subtasks:
+      - {id: C04-C05a, title: "serializable pinned build receipts + dependency-drift detection", status: done, pr: "vivarium-collective/viva-compiler#14 MERGED. BuildReceipt.to_dict/from_dict (JSON round-trip, object-equal, all 3 statuses incl blocked counterexample); BuildPin fingerprint per parsed build = request_digest + rules_digest + dependency_identities ({handler:<draft>, address:<path>:<X>} -> module:qualname) + tool_versions (bs/pb/vc) + graph_digest (deterministic, stable across rebuilds incl minted-edge paths); check_drift(pin, request, core, *, rules) -> DriftReport catches request/rules/dependency-class/tool-version drift WITHOUT rebuild. Adversarial review caught+fixed: vacuous round-trip test hiding tuple->list counterexample loss (now normalized at construction, object-equal), unstable pin on blocked-minting path (canonicalize before pin), and a false-negative in drift for directly-addressed (non-handler) process classes (now pinned). NOT DONE: native plan/schedule (-> C05-C06), full-vs-incremental compare (eventual)."}
 
   - id: C05-C06
     title: "Native execution: numerical and structural semantics (7-stage tick, parity)"
