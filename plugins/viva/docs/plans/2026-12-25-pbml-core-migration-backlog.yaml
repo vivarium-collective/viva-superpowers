@@ -52,7 +52,7 @@ gates:
       (bs #218-226). Full checked assembly + laws + negative tests still proposed.
     subtasks:
       - {id: C01a, title: checked match-selection API + deterministic path/key + frame check + negative cases, status: done, issue: vivarium-collective/bigraph-schema#231, pr: "vivarium-collective/bigraph-schema#234 MERGED (match_select: match_key/select_match/frame_check/checked_fire; missing|ambiguous|stale|fresh-name; adversarial review caught+fixed nested-redex frame check + pass-through collision)"}
-      - {id: C01b, title: exact build trace + explicit normal-form stopping + native-fixture laws; no auto-selection in strict v1, status: proposed, issue: vivarium-collective/bigraph-schema#232}
+      - {id: C01b, title: exact build trace + explicit normal-form stopping + native-fixture laws; no auto-selection in strict v1, status: done, issue: vivarium-collective/bigraph-schema#232, pr: "vivarium-collective/bigraph-schema#235 MERGED (normal_form: reduce_to_normal_form; quiescence|no_match|ambiguity|budget|blocked + build trace; support-overlap conflict detection; adversarial review caught+fixed critical path-based-site bug)"}
     acceptance: well-sorted graph tests (identity/assoc/tensor-interchange), context+fresh-name preservation, invalid/stale/ambiguous/missing-site/nontermination diagnostics; checked vs legacy agree on admissible examples
 
   - id: C02
