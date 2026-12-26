@@ -4,7 +4,6 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import pytest
 
 from discovery_engine.viz import freshness as viz_freshness
 from viva_superpowers import chart_store
