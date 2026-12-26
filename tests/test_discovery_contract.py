@@ -11,13 +11,11 @@ See docs/conventions/discovery.md for the full convention.
 
 import types
 
-import pytest
 
 from process_bigraph import Process, allocate_core
 from bigraph_schema.package.discover import (
     recursive_dynamic_import,
     find_edges,
-    find_types,
 )
 
 

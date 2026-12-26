@@ -16,11 +16,8 @@ Run with:
 """
 from __future__ import annotations
 
-import os
-import textwrap
 from pathlib import Path
 
-import polars as pl
 import pytest
 import yaml
 
