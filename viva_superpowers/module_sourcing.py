@@ -16,7 +16,11 @@ subset-match rule (``requires ⊆ capabilities``, same as
 """
 from __future__ import annotations
 
-from discovery_engine.reporting.test_contract import TestBuilder, check, value
+from discovery_engine.reporting.test_contract import TestBuilder
+
+# _axis is the shared sufficiency-axis builder; this module extends test_audit,
+# so it reuses that one definition rather than keeping its own copy.
+from viva_superpowers.test_audit import _axis
 
 _BUILD = {"build-new", "build_new", "build", "new"}
 
@@ -45,12 +49,6 @@ def covers(requires, chosen, catalog: dict) -> bool:
 
 def missing_capabilities(requires, chosen, catalog: dict) -> list:
     return sorted(set(requires or []) - _union(chosen, catalog))
-
-
-def _axis(axis_id, label, ok: bool, severity, detail):
-    verdict = "within_tol" if ok else ("mismatch" if severity == "hard" else "drift")
-    return check(axis_id, label, None, value(1.0, op=">="), severity=severity,
-                 verdict=verdict, detail=detail)
 
 
 def build_sourcing_report(spec: dict, catalog: dict) -> dict:
