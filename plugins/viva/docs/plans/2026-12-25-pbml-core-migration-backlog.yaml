@@ -1,0 +1,255 @@
+# PBML Core & Ecosystem Migration — machine-readable backlog
+#
+# Operationalizes "A model-building algebra for the Viva ecosystem / Core-first
+# migration from procedural construction to declarative compilation" (27-pp plan,
+# 24 Dec 2026). The plan is a PROPOSAL: no production repo was modified by it, and
+# only the standalone PBML Spatial v0.1 reference was verified.
+#
+# status values:
+#   done        - merged and usable in production
+#   in_progress - partially landed; PR(s) open or some slices merged
+#   pilot       - proven to parity on a draft branch; DO-NOT-MERGE, not usable
+#   proposed    - design only; no implementation
+#
+# status assessed 2026-12-25 from the team-helper session (native-ABI pilot
+# investigation + connector-convergence merges + merge-train state). VERIFY each
+# against live repos before acting; PR numbers are a Dec-2026 snapshot.
+
+meta:
+  source: Vivarium_PBML_Core_and_Ecosystem_Migration_Plan.pdf (27 pp, 24 Dec 2026)
+  assessed: 2026-12-25
+  critical_path: [R0, R1, R2, R3, R4]        # R5/R6 follow; "no downstream migration may demand a new core abstraction before producing a failing representative fixture"
+  start_here: [B00, C01, C02, C03]           # first sprint = core work only
+  pinned_heads_date: 2026-12-24               # see plan p.27 for per-repo commit prefixes
+  definition_of_done: >
+    A scientist specifies a heterogeneous model without hand-written wiring, inspects
+    every construction operation, executes a verified native realization, and
+    reproduces or revises an investigation without losing the evidence trail.
+
+# ---------------------------------------------------------------- CORE (Part II)
+gates:
+  - id: B00
+    title: Baseline fixture bundle + lock matrix
+    part: V-rollout/R0
+    repos: [all-core]
+    prereqs: []
+    status: in_progress
+    issue: vivarium-collective/viva-superpowers#481
+    evidence: this backlog + the version matrix are the B00 deliverable in flight
+    outputs: [integration-fixture-bundle, version/compatibility-matrix, test-log, spatial-reference-NPZ+manifest-hashes]
+    acceptance: pinned heads check out, existing suites run, versions/test-log captured, spatial reference preserved; production behavior unchanged
+
+  - id: C01
+    title: "bigraph-schema: strengthen the algebra first"
+    part: II-core
+    repos: [bigraph-schema]
+    sources: [assembly.py, compile.py, contract.py]
+    prereqs: [B00]
+    status: in_progress
+    evidence: >
+      correctness slice bs #229 (realize(Array) honors _default; recursive broadcast/reducers;
+      0-d arrays; FastDispatch fallback) MERGED 2026-12-25 (admin squash). Contract/DbC layers merged
+      (bs #218-226). Full checked assembly + laws + negative tests still proposed.
+    subtasks:
+      - {id: C01a, title: checked match-selection API + deterministic path/key + frame check + negative cases, status: done, issue: vivarium-collective/bigraph-schema#231, pr: "vivarium-collective/bigraph-schema#234 MERGED (match_select: match_key/select_match/frame_check/checked_fire; missing|ambiguous|stale|fresh-name; adversarial review caught+fixed nested-redex frame check + pass-through collision)"}
+      - {id: C01b, title: exact build trace + explicit normal-form stopping + native-fixture laws; no auto-selection in strict v1, status: done, issue: vivarium-collective/bigraph-schema#232, pr: "vivarium-collective/bigraph-schema#235 MERGED (normal_form: reduce_to_normal_form; quiescence|no_match|ambiguity|budget|blocked + build trace; support-overlap conflict detection; adversarial review caught+fixed critical path-based-site bug)"}
+    acceptance: well-sorted graph tests (identity/assoc/tensor-interchange), context+fresh-name preservation, invalid/stale/ambiguous/missing-site/nontermination diagnostics; checked vs legacy agree on admissible examples
+
+  - id: C02
+    title: "process-bigraph: contracts and static graph audit"
+    part: II-core
+    repos: [process-bigraph]
+    sources: [CompositeSpec, contract_wiring, ProcessContract]
+    prereqs: [B00]
+    status: in_progress
+    evidence: >
+      ProcessContract + requires/ensures + trust-lattice + conservation-discharge DbC layers merged
+      (pb #300-305). Clock-correctness slice pb #308 MERGED 2026-12-25 (admin squash). pb #310 (overwrite
+      JSON-defaults audit) MERGED. The document-level static audit GATE itself is proposed.
+    subtasks:
+      - {id: C02a, title: static document-level contract audit (unit/shape/merge/missing-signature; list missing annotations vs guess), status: done, issue: vivarium-collective/process-bigraph#314, pr: "vivarium-collective/process-bigraph#316 MERGED (static_audit mirrors runtime audit from the document; adversarial review caught+fixed false-OK on default port wiring + dropped dead writers block)"}
+    acceptance: static/runtime contract parity; negative tests for mismatched shape/quantity/units, stale wiring, incompatible merge, missing port, config-dependent port, unknown required obligation
+
+  - id: C03
+    title: "viva-compiler: harden the existing binding stage"
+    part: II-core
+    repos: [viva-compiler]
+    sources: [compiler.py, tests/test_compiler.py, reactions.py]
+    prereqs: [C01, C02]
+    status: proposed
+    evidence: binding stage exists (reaction adapter); "intentionally not yet a complete compiler". Hardening proposed.
+    subtasks:
+      - {id: C03a, title: fail-closed signature introspection, wire-pair identity, strict override/conflict validation; legacy fixtures preserved, status: done, issue: vivarium-collective/viva-compiler#9, pr: "vivarium-collective/viva-compiler#12 MERGED (fail-closed _ports; interface_of wire-pair identity; strict required-handler; override path/conflict validation; adversarial review caught+fixed non-leaf override acceptance)"}
+    acceptance: regression tests for wire-set aliasing, missing handlers, introspection errors, unknown/conflicting override paths, nested scopes, config-dependent contracts
+
+  - id: C04
+    title: "viva-compiler: elaboration front end (load_model/build/plan), not a new graph"
+    part: II-core
+    repos: [viva-compiler]
+    prereqs: [C03]
+    status: done   # C04a parser + C04b load_model front end merged; `plan` is C05-C06 (native)
+    issue: vivarium-collective/viva-compiler#10   # C04a first fixture
+    evidence: >
+      pilot build()/compile_native exist on draft native branches. The PBML load_model language
+      loader is the Spatial v0.1 prototype — "port its syntax/fixtures into viva-compiler; do not
+      copy its private native-shaped resolver into production."
+    acceptance: a domain front end returns the same open native graph + explicit source mapping; translation is a registered, inspectable elaboration; no hidden Python/LLM calls in the pure construction pass
+    subtasks:
+      - {id: C04a, title: "versioned Model/BuildRequest parser on the checked native assembly (first fixture = reusable open cell/field graph + receipt)", status: done, issue: vivarium-collective/viva-compiler#10, pr: "vivarium-collective/viva-compiler#13 MERGED. Prereq releases cut: bigraph-schema 1.12.0 (match_select C01a + normal_form C01b) and process-bigraph 1.14.0 (contract_static C02a), both on PyPI. build_request.py: BuildRequest/parse_build_request -> build() -> BuildReceipt(resolved/blocked/rejected) composing reduce_to_normal_form (C01b elaborate) -> compile_composite (C03a bind) -> static_audit (C02a check), with explicit source map, open-path validation, and canonicalized minted edges (deterministic). Adversarial review caught+fixed a false determinism claim (fresh LinkVar edges from a process-global counter), an over-claimed 'executable' resolved status (audit is contract-gated), and two untested receipt outcomes."}
+      - {id: C04b, title: "PBML load_model source-language front end (lowers to a BuildRequest, inspectable derivation)", status: done, pr: "vivarium-collective/viva-compiler#15 MERGED. model_frontend.py: load_model(doc) lowers a declarative {pbml_model, stores, processes, expose} v0.1 document to a BuildRequest (store->typed node; process kind->local:<kind> address + handler->build binding; bare store-name wire->[name] path) + derivation (reference-path mapping source->native path, ADR-A1 inspectable derivation). Reuses the WHOLE existing pipeline, so a PBML doc and the hand-written native request build to the same graph+graph_digest (one source of truth, A1). build_model(doc, core) lowers+builds. Fails closed (PBMLModelError) per A1 reject-not-reinterpret. examples/secreting_cell.py: full PBML doc that lowers, binds draft->real Secretor, and RUNS as a Composite (field 2->10 over 5 steps). Adversarial review caught+fixed: ghost-wire-to-undeclared-store resolving silently (now validated against declared stores), non-mapping inputs/outputs raising raw AttributeError not PBMLModelError, unsound per-process init/refine surface (native per-kind; dropped from v0.1), request aliasing the input doc (deep-copied), + _set_leaf non-mapping-override guard (CompileError not ValueError)."}
+
+  - id: C04-C05
+    title: Build & realization interface (P0 parse/resolve -> P5 plan/execute)
+    part: II-core
+    repos: [viva-compiler, process-bigraph]
+    prereqs: [C04]
+    status: in-progress   # serialize+pin+drift slice landed (vc #14); native plan/schedule (P5) is C05-C06
+    evidence: Realization/BuildReceipt/NativePlan exist in the pilot; not the ecosystem-wide artifact protocol.
+    acceptance: deterministic builds + receipts; authorization/dependency drift caught; all compiler outcomes serializable; full-vs-incremental compare is an eventual optimization
+    subtasks:
+      - {id: C04-C05a, title: "serializable pinned build receipts + dependency-drift detection", status: done, pr: "vivarium-collective/viva-compiler#14 MERGED. BuildReceipt.to_dict/from_dict (JSON round-trip, object-equal, all 3 statuses incl blocked counterexample); BuildPin fingerprint per parsed build = request_digest + rules_digest + dependency_identities ({handler:<draft>, address:<path>:<X>} -> module:qualname) + tool_versions (bs/pb/vc) + graph_digest (deterministic, stable across rebuilds incl minted-edge paths); check_drift(pin, request, core, *, rules) -> DriftReport catches request/rules/dependency-class/tool-version drift WITHOUT rebuild. Adversarial review caught+fixed: vacuous round-trip test hiding tuple->list counterexample loss (now normalized at construction, object-equal), unstable pin on blocked-minting path (canonicalize before pin), and a false-negative in drift for directly-addressed (non-handler) process classes (now pinned). NOT DONE: native plan/schedule (-> C05-C06), full-vs-incremental compare (eventual)."}
+
+  - id: C05-C06
+    title: "Native execution: numerical and structural semantics (7-stage tick, parity)"
+    part: II-core
+    repos: [process-bigraph, viva-compiler]
+    prereqs: [C04-C05]
+    status: pilot
+    evidence: >
+      viva_module ABI v1 + C++ host + compile_native run to EXECUTOR-parity on LAMMPS/Tellurium/
+      Spatio-Flux (pb #311/#312/#313, vc #3/#5/#6/#8, ALL DRAFT/do-not-merge). Linux-only; restrictive
+      subset (overwrite/float64/int64/single-clock/acyclic-steps/scalar-observables). PARITY NOT SPEED:
+      measured speedup <=1.4x -> 1.0x at scale (same provider .so both paths). See
+      project_native_execution_performance_reality memory.
+    acceptance: Core exit gate C06 — native Composite runs the pilot with no standalone scheduler in production and no hidden reinterpretation; if exact parity unachievable, diagnose clock/stochastic/merge/solver and agree tolerances before declaring conformance
+
+# -------------------------------------------------------- MODEL LIBRARIES (III)
+  - id: D01
+    title: First native pilot — prove the vertical slice on the spatial tissue model
+    part: III-libraries
+    repos: [pbml-spatial-v0.1, viva-compiler, process-bigraph]
+    prereqs: [C05-C06]
+    status: pilot
+    evidence: PBML Spatial v0.1 standalone reference VERIFIED (2x 48h scenarios, 15 tests, 360x360um/72x72/3 cells/5 fields; ledger exchange-balance ~1.68e-12). Native paired-run integration is the draft pilot above.
+    acceptance: verify same initial arrays, per-stage/fate events, measured trajectories within stated tolerances; persist build/run pins; different solvers not expected to match per-event
+
+  - id: D02
+    title: "viva-multicell-blueprint-sim: migrate the existing seam"
+    part: III-libraries
+    repos: [viva-multicell-blueprint-sim]
+    sources: [actors/compile.py, compile/builders.py, composites/pipeline.py]
+    prereqs: [C04, D01]
+    status: proposed
+    acceptance: cell+field actor open graph, exact rewrite trace, scoped interfaces, translated initial state; replay a representative study per mechanics substrate + the coupled intracellular/dividing-tissue case
+
+  - id: D03
+    title: Spatial schemas, Spatio-Flux and reusable mechanisms
+    part: III-libraries
+    repos: [spatio-flux, viva-multicell-blueprint-sim]
+    prereqs: [D01]
+    status: proposed
+    evidence: spatio-flux has 19 composition scenarios (existing). Native PBML manifests proposed beside legacy generators.
+    acceptance: migrate diffusion-only, particle-field exchange, division, then a mixed dFBA/particles case; positivity + ledger tests; no new spatial-simulator repo
+
+  - id: D04
+    title: Convert domain wrappers into contract-bearing providers
+    part: III-libraries
+    repos: [viva-cpm, viva-grammar, viva-expressions, viva-tellurium, viva-smoldyn, viva-maboss, viva-openmm, viva-readdy, viva-fenics, viva-compucell3d, viva-artistoo, viva-showcase]
+    prereqs: [D01]
+    status: proposed
+    evidence: >
+      evidence anchors (viva-cpm/grammar/expressions/showcase) are proposed adoption work, not a claim
+      of audited internals. Note most wrappers are backend-bound (native lowering helps executor overhead only).
+    acceptance: publish contract manifests + typed faces per provider; verify same outputs/motifs in existing studies; provider conformance gate before catalog promotion; do NOT assert trajectory equivalence across formalisms
+
+# ------------------------------------------------------------- ECOSYSTEM (IV)
+  - id: E01
+    title: "bigraph-builder & bigraph-viz: make the algebra visible"
+    part: IV-ecosystem
+    repos: [bigraph-builder, bigraph-viz]
+    prereqs: [C04]
+    status: proposed
+    acceptance: one fixture via YAML/Python/approved-import -> equivalent canonical native graph; render failed/blocked receipts without showing an invalid graph as executable; structural-diff highlights validated against the actual trace
+
+  - id: E02
+    title: "viva-catalog: one discoverable component manifest"
+    part: IV-ecosystem
+    repos: [viva-catalog]
+    prereqs: [C04]
+    status: proposed
+    evidence: catalog exists (builds ledger from repo topics/scans). Typed static manifest protocol proposed. Shared connector-capability contract shipped in viva-core 0.0.20 (adjacent).
+    acceptance: static discovery without import; declared capability vs exercised evidence vs unresolved metadata distinguished; schema + exact pin + runtime-registry + contract-signature consistency validated in CI
+
+  - id: E03
+    title: "viva-core & viva-workspace: one artifact lifecycle"
+    part: IV-ecosystem
+    repos: [viva-core, viva-workspace]
+    prereqs: [C04-C05]
+    status: in_progress
+    evidence: >
+      viva-core extraction + executor seam exist. Shared scientific-evidence + connector-capability
+      contract shipped: viva-core 0.0.20 -> vivarium-workbench #2161 -> viva-mcp #45 (ALL MERGED
+      2026-12-25). Full realization_ref/plan_ref study linkage + immutable-artifact lookup proposed.
+    acceptance: local & hosted executors resolve the same pinned source under their authorized env; immutable builds persist after restart; legacy & new study views agree on historical results; no second worker service
+
+  - id: E04
+    title: "viva-emitters & viva-uq: typed observation surfaces"
+    part: IV-ecosystem
+    repos: [viva-emitters, viva-uq]
+    prereqs: [E03]
+    status: proposed
+    acceptance: roundtrip native spatial pilot + large array via XArray/Parquet/RunReader; UQ consumes exact parameter/condition pins, reuses cache only under full semantic key; prior emitter results stay readable
+
+  - id: E05
+    title: "Workbench & viva-superpowers: one compiler surface"
+    part: IV-ecosystem
+    repos: [vivarium-workbench, viva-superpowers]
+    prereqs: [E03]
+    status: proposed
+    acceptance: agent + Workbench + Python construct the same native graph and inspect identical receipts; block running an unknown handler or failed build; compare model revisions; AI lives outside Workbench/compiler and uses the same typed protocol
+
+  - id: E06-E07
+    title: Hosted execution and optimized backends
+    part: IV-ecosystem
+    repos: [viva-api, compose-api, viva-mcp, viva-rust-core]
+    prereqs: [E03, C05-C06]
+    status: proposed
+    evidence: viva-rust-core exists (mirrors PBG 1.8.3; reconcile to 1.13.1). Hosted native execution + Rust optimization proposed. Rust not required for the core milestone — it is an optimization behind the executable contract.
+    acceptance: executor protocol advertises supported stages/engines/limits; one request/receipt shape independent of compute target; a specialized backend returns a clear unsupported condition or falls back under explicit policy
+
+  - id: E08
+    title: "Discovery Engine: integrate only on a validated core"
+    part: IV-ecosystem
+    repos: [discovery-engine]
+    sources: [ADR-0002, evidence_record.py, model_inspect.py, phases/model_architect.py]
+    prereqs: [E03, C05-C06]
+    status: in_progress
+    evidence: per-arm Observation adapter merged (#354). Native build-request integration + post-run materialization/linkage proposed.
+    acceptance: Gate E08 — two complete discovery cycles on independent/sealed synthetic reference evidence; localized mechanism revision; retained failed prediction + new question; replay earlier anomaly-misresolution tests; do not claim old failures persist unchanged
+
+# --------------------------------------------------------------- ROLLOUT (V)
+rollout:
+  - {id: R0, title: Baseline, prereqs: [], gate: pin versions + inventory APIs/studies + run suites + replay spatial reference; no production change, status: in_progress, maps: [B00]}
+  - {id: R1, title: Core algebra, prereqs: [R0], gate: checked assembly/rewrites + static contracts + hardened binding; laws + conformance negatives in native packages; old tests pass, status: done, maps: [C01, C02, C03]}
+  - {id: R2, title: Compile & execute, prereqs: [R1], gate: PBML loader/elaboration + immutable build artifacts + native plan/schedule + pilot; two native spatial realizations + build/run receipts; parity/conservation, status: pilot, maps: [C04, C04-C05, C05-C06, D01], note: "core compiler DONE + PUBLISHED: viva-compiler 0.2.0 on PyPI (C04a parser + C04-C05a realization/pin/drift + C04b load_model front end; added release.yml trusted-publisher + PyPI pending publisher). Remaining R2 = native only: C04-C05 native plan/schedule (P5), C05-C06 native execution, D01 native pilot."}
+  - {id: R3, title: Domain adoption, prereqs: [R2], gate: pilot multicell + Spatio-Flux; register spatial profile + provider contracts; prior studies reproduce; model transformations shown, status: proposed, maps: [D02, D03, D04]}
+  - {id: R4, title: Tool/service adoption, prereqs: [R3], gate: catalog/builders/viz/workspace/executor/emitters-uq/workbench-skills/hosted; one source + receipt across authoring and run surfaces, status: proposed, maps: [E01, E02, E03, E04, E05, E06-E07]}
+  - {id: R5, title: Optimization, prereqs: [R2], gate: measured backend speed/memory improvements at zero unapproved semantic drift; profile after R2; merge optimizations only after parity, status: proposed, maps: [E06-E07], note: "native speedup ceiling is <=1.4x->1.0x; see native-execution-performance-reality memory"}
+  - {id: R6, title: Scientific integration, prereqs: [R4], gate: exact model/plan/run/evidence refs through six operations; two closed cycles; previously failing provenance/anomaly cases addressed; accept negative outcomes, status: proposed, maps: [E08]}
+
+testing_strategy:   # T1-T7; every record pins fixture/seed/source/realization/plan/version, labels passed|failed|blocked|skipped|not-run
+  - {id: T1, suite: Algebra/property tests, repos: [bigraph-schema]}
+  - {id: T2, suite: Language and binding, repos: [viva-compiler]}
+  - {id: T3, suite: Native execution, repos: [process-bigraph]}
+  - {id: T4, suite: Domain migration, repos: [viva-multicell-blueprint-sim, spatio-flux]}
+  - {id: T5, suite: UI/service/artifacts, repos: [vivarium-workbench, viva-core, viva-api, viva-mcp]}
+  - {id: T6, suite: Scale and differential, repos: [process-bigraph, viva-compiler]}
+  - {id: T7, suite: Scientific closure, repos: [discovery-engine]}
+
+adrs:   # see plugins/viva/docs/adr/  (Proposed; ratify before building on them)
+  - {id: A1, title: Native abstract/executable representation, file: adr-pbml-a1-native-executable-representation.md}
+  - {id: A2, title: Ownership of model envelopes, compiler & contract semantics, file: adr-pbml-a2-ownership-of-envelopes-and-semantics.md}
+  - {id: A3, title: Deterministic transformation selection & receipt, file: adr-pbml-a3-deterministic-transformation-and-receipt.md}
+  - {id: A4, title: Numerical & structural runtime conformance, file: adr-pbml-a4-runtime-conformance.md}
+  - {id: A5, title: Version, registry & compatibility policy, file: adr-pbml-a5-version-and-compatibility-policy.md}
+  - {id: A6, title: Exact model-to-evidence boundary, file: adr-pbml-a6-model-to-evidence-boundary.md}
