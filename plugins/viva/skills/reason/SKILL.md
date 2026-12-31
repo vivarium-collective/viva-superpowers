@@ -117,7 +117,7 @@ so the artifact fields must match what that op expects:
 The `produces` column is the engine contract the filled artifact must satisfy —
 it must stay identical to `discovery_engine.phases.generation_emit._PRODUCES`
 (the contract test `tests/test_reason_kinds_contract.py` fails loudly if this table
-drifts from the engine). These seven are the **filler-owned** kinds; the engine's
+drifts from the engine). These eight are the **filler-owned** kinds; the engine's
 own authoring skills own the remaining two engine KINDS (`hypothesize`, `critique`).
 
 | kind | produces | artifact | apply op (engine) | notes |
@@ -127,6 +127,7 @@ own authoring skills own the remaining two engine KINDS (`hypothesize`, `critiqu
 | `explain` | `explanation/v1` | `{study, finding, explanation}` | finding prose | Plain-language meaning of a promoted claim + its caveats. |
 | `propose_study` | `study.yaml/v4` | a `study.yaml/v4` spec (purpose/question, baseline composite, behavior_tests) | `build_seeded_study` | Ground in the frontier `context`; use only REAL registered composites. *(Note: under a drive this kind is applied, not generated — see Apply mode.)* |
 | `author_tests` | `behavior_tests[]` | `{study, behavior_tests: [...]}` | writes `behavior_tests[]` | Each test: `name`, `measure{kind,path}`, `pass_if` band with provenance. |
+| `author_design_arms` | `study.yaml/variants` | `{study, arms: [{name, hypothesis?, params, control?}], control?}` | writes the study's `variants[]` (sets each arm's `params`/`when`, clears `needs_author`) | One discriminating arm per live hypothesis plus a control arm. Each arm's `params` are REAL declared composite parameters from `context` — choose the VALUES, never invent a parameter or a measured number. An arm with no `params` is dropped. |
 | `visualize` | `viz_spec/v1` | a `viz_spec/v1` over the run's recorded observables | viz declare/build | Chart only recorded observables. *(Under a drive this is applied — see Apply mode.)* |
 | `acquire_model` | `model_spec/v1` | a `model_spec/v1` (route reuse/wrap/build + composite) | model-version binder | Prefer reuse of a catalogued composite; build only when nothing provides the mechanism. |
 
